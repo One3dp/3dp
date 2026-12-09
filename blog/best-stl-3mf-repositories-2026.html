@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 最值得逛的 STL/3MF 模型库 · 一言3D汇</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:15px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../index.html#workspace">首页总览</a>
+      <a href="../new3dp.html">New3DP</a>
+      <a href="../blog.html" class="active">一言3D汇</a>
+      <a href="../index.html#tools">打印工具</a>
+      <a href="../index.html#resources">资源中心</a>
+      <a href="../index.html#community">社区交流</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>2026 最值得逛的 STL/3MF 模型库：免费与付费文件去哪找</h1>
+  <div class="sub">一言3D汇 · 模型玩法 · 2026-12-09 · 中文编译</div>
+  <div class="statbar"><div class="stat"><b>9+</b><span>模型库与平台</span></div><div class="stat"><b>STL / 3MF</b><span>免费与付费文件</span></div><div class="stat"><b>AI + 扫描</b><span>新来源一并盘点</span></div></div>
+  <div class="btns"><a class="pbtn" href="../blog.html">← 返回一言3D汇</a></div>
+</header>
+
+<div class="notice">
+  本文为中文编译，原文：<i>The Best STL/3MF Repositories 2026: Free and Paid Files for 3D Printing</i>，
+  原作者 / 出处：Max Funkner（3DWithUs 主编）/ <a href="https://3dwithus.com/free-stl-files-for-3d-printing-best-sharing-platforms" target="_blank" rel="noopener">3DWithUs</a>，
+  原文发布于 2026-12-07、更新于 2026-12-08。版权归原作者与 3DWithUs 所有，完整内容请以原文为准。
+</div>
+
+<div class="article">
+  <p>想找能直接打印的 STL、3MF 文件，现在的选择比几年前多得多：有老牌模型库、设计师付费市场，也有厂商自建的生态站、AI 生成社区，甚至专门放 3D 扫描件的平台。这篇盘点把主流去处按类型过了一遍，并点出各家的看家本领——创作者奖励、打印配置、订阅制，还是搜索聚合。</p>
+  <p>先说清一个前提：有些平台（比如 Sketchfab、CGTrader）本来不是为 3D 打印而建的，但存量里能打印的模型依然很多。下面这些库，文件主要面向桌面 FDM 和光固化打印机，少数也覆盖激光切割。</p>
+
+  <h2 class="sec"><span class="no">1</span>主流模型库</h2>
+
+  <h3 class="platform">Bambu Lab MakerWorld</h3>
+  <div class="facts"><span class="chip">模型：免费</span><span class="chip">格式：STL / 3MF / G-code 等</span><span class="chip"><a href="https://makerworld.com" target="_blank" rel="noopener">makerworld.com ↗</a></span></div>
+  <p>拓竹生态的一部分，模型库增长很快，还把打印流程、模型定制工具和创作者奖励揉在了一起。三个亮点值得单独说：</p>
+  <ul>
+    <li><b>MakerLab</b>：一组生成与定制可打印模型的小工具，含 AI 生成器。不会建模也能做出个性化设计，AI 生成这条线值得持续盯。</li>
+    <li><b>打印配置（Print Profiles）</b>：社区实测过、打过分的配置可以直接下载套用，省去自己调切片参数的时间；多色打印尤其受益，颜色分配和参数都预先配好了。</li>
+    <li><b>奖励体系</b>：分享原创设计能攒积分，换礼品卡和部分产品；独家模型计划还能拿到现金奖励，但附带更多要求和限制，参加前建议先读官方细则。</li>
+  </ul>
+
+  <h3 class="platform">Cults</h3>
+  <div class="facts"><span class="chip">模型：免费 / 付费</span><span class="chip">格式：STL / OBJ 等</span><span class="chip"><a href="https://cults3d.com" target="_blank" rel="noopener">cults3d.com ↗</a></span></div>
+  <p>一体成型关节龙的爆火把 Cults 推成了头部模型市场之一。它更像独立设计师的舞台：不少创作者靠卖设计赚到了可观收入，也让更多人意识到自己的作品值得标价。</p>
+  <ul>
+    <li><b>GIF 展示</b>：很多模型用动图展示，关节类、可动类作品一目了然，有些设计师全店都做了动画。</li>
+    <li><b>设计师榜单</b>：站内有按粉丝、点赞、销量、下载排的设计师页，翻一翻就能摸清哪些细分品类有需求。</li>
+    <li><b>卖模型方便</b>：流程简单直接。社区虽然偏开源、不太爱为 STL 付费，但 2–3 美元这个价位的模型卖得不错。</li>
+    <li><b>自由定价（Open Price）</b>：买家可以自己出价，用愿意付的金额支持创作者。</li>
+    <li><b>激光与 CNC</b>：3D 打印文件和激光切割文件都能发，盒子、杯垫这类可按材料选工艺的作品很方便。</li>
+  </ul>
+
+  <h3 class="platform">Printables</h3>
+  <div class="facts"><span class="chip">模型：免费 / 订阅</span><span class="chip">格式：STL / G-code 等</span><span class="chip"><a href="https://www.printables.com" target="_blank" rel="noopener">printables.com ↗</a></span></div>
+  <p>Prusa 团队一直强调自家模型库要保持中立、少带品牌色彩，后来也确实从 PrusaPrinters 更名为 Printables，并加入了游戏化机制。</p>
+  <ul>
+    <li><b>徽章与 Prusameters</b>：发布模型、分享成品、收获点赞都能升级拿徽章，攒下的积分可以换实物，包括耗材。</li>
+    <li><b>G-code 分享</b>：少见地鼓励直接分享 G-code。带 FFF 标签的文件用之前要格外小心，确认机型和耗材与推荐一致再打。</li>
+    <li><b>竞赛</b>：面向所有人开放，偶尔也有指定机型或耗材的专场。</li>
+    <li><b>Club</b>：类似 Patreon 的订阅制，帮设计师管理文件和粉丝。</li>
+  </ul>
+
+  <h3 class="platform">Thingiverse 与 MyMiniFactory</h3>
+  <div class="facts"><span class="chip">模型：免费 / 付费 / 订阅</span><span class="chip">格式：STL / OBJ 等</span><span class="chip"><a href="https://www.thingiverse.com" target="_blank" rel="noopener">thingiverse.com ↗</a></span><span class="chip"><a href="https://www.myminifactory.com" target="_blank" rel="noopener">myminifactory.com ↗</a></span></div>
+  <p>2026 年 2 月，MyMiniFactory 从 UltiMaker 手里收购了 Thingiverse，两个最老牌的模型库归到同一屋檐下。Thingiverse 以海量免费模型和社区氛围著称；MyMiniFactory 则是独立设计师的市场，尤其在桌面战棋、微缩模型和「打印上色」圈子里根基很深。</p>
+  <ul>
+    <li><b>开源与混搭（Remix）</b>：Thingiverse 鼓励用知识共享（CC）协议发布，按协议可下载、修改、再创作；它的混搭系统会保留与原作的关联，有些混搭版的人气甚至超过原作。</li>
+    <li><b>社区小组</b>：按兴趣、爱好、工艺和打印机品牌分的讨论组不少。</li>
+    <li><b>众筹</b>：MyMiniFactory 帮独立设计师和工作室跑众筹，规模不及 Kickstarter，但在战棋和上色圈存在感很强。</li>
+    <li><b>Scan The World</b>：用 3D 扫描保存文化遗产的公益项目，社区共建的雕塑、文物、艺术品库都已处理成可打印版本。</li>
+    <li><b>店铺与 Tribes</b>：设计师有自己的店铺和订阅社区，粉丝可单买模型或订阅拿独占设计；高细节微缩模型很多是为光固化优化的。</li>
+  </ul>
+
+  <h3 class="platform">Thangs</h3>
+  <div class="facts"><span class="chip">模型：免费 / 订阅</span><span class="chip">格式：STL / OBJ 等</span><span class="chip"><a href="https://thangs.com" target="_blank" rel="noopener">thangs.com ↗</a></span></div>
+  <ul>
+    <li><b>3D 查看器</b>：做得很出色，第一眼甚至像浏览器里的建模软件。</li>
+    <li><b>每周排行榜</b>：滚动周榜，奖品不错，能覆盖前 15–25 名；上传模型、社交分享、攒点赞和粉丝都有助于冲榜。</li>
+    <li><b>订阅制</b>：同样是 Patreon 式的设计师订阅工具。</li>
+    <li><b>AR</b>：模型可下到安卓和 iOS 设备上当增强现实物件看。</li>
+    <li><b>搜索</b>：能搜到其他模型库的模型，相当于聚合搜索。</li>
+    <li><b>工作区</b>：支持分享与协作。</li>
+  </ul>
+
+  <h3 class="platform">Creality Cloud（创想云）</h3>
+  <div class="facts"><span class="chip">模型：免费 / 付费 / 订阅</span><span class="chip">格式：8 种以上</span><span class="chip"><a href="https://www.crealitycloud.com" target="_blank" rel="noopener">crealitycloud.com ↗</a></span></div>
+  <ul>
+    <li><b>模型库</b>：40 万+ 模型，既是交易市场，也是好用的模型搜索引擎，找文件和下文件都方便。</li>
+    <li><b>云切片</b>：手机上就能切片生成 G-code，还能自定义参数、多模型同时切。</li>
+    <li><b>远程控制</b>：远程操控创想打印机，还能看延时摄影回放。</li>
+    <li><b>比赛</b>：有品牌赞助的打印比赛，包括「打印 + 上色」类。</li>
+  </ul>
+
+  <h3 class="platform">Anycubic Makeronline</h3>
+  <div class="facts"><span class="chip">模型：免费</span><span class="chip">格式：STL / 3MF 等</span><span class="chip"><a href="https://www.makeronline.com" target="_blank" rel="noopener">makeronline.com ↗</a></span></div>
+  <p>纵维立方生态的模型库，免费文件在持续增长。有意思的是它同时照顾 FDM 和光固化玩家，两类都有各自的热门分类。</p>
+  <ul>
+    <li><b>打印配置</b>：鼓励随模型分享实测过的配置，纵维立方用户套用起来省事。</li>
+    <li><b>奖励与比赛</b>：上传原创模型、分享配置都有奖励，也有主题设计赛和独家模型计划的现金奖励。</li>
+    <li><b>社区与 AI 工具</b>：有论坛，还有 AnyLab——用文字或图片生成 3D 模型的 AI 工具。</li>
+  </ul>
+
+  <h3 class="platform">Nexprint</h3>
+  <div class="facts"><span class="chip">模型：免费</span><span class="chip"><a href="https://www.nexprint.com" target="_blank" rel="noopener">nexprint.com ↗</a></span></div>
+  <p>带着 100 万美元创作者基金入场的新玩家，免费模型从摆件、玩具到功能件、配件都有，合格投稿的现金奖励目前还在发，资格和规则在基金页面有写。</p>
+  <p>原作者亲测奖励是真的：把自己 10 个已有原创模型搬过去，拿到了 60 美元。手里已有作品集的设计师，值得把 Nexprint 列入考虑。</p>
+
+  <h3 class="platform">Snapmaker Space</h3>
+  <div class="facts"><span class="chip">模型：免费</span><span class="chip">格式：STL / 3MF 等</span><span class="chip"><a href="https://space.snapmaker.com" target="_blank" rel="noopener">space.snapmaker.com ↗</a></span></div>
+  <p>快造自家的模型库，最初围绕四头打印机 Snapmaker U1 搭建，重点自然放在多色、多材料打印上。</p>
+  <ul>
+    <li><b>打印配置</b>：不少模型带为 U1 优化的配置，颜色分配和参数都预设好了；也可以只下模型，用自己的切片软件处理。</li>
+    <li><b>奖励体系</b>：除了原创投稿和打印配置，社区成员打印你的模型所花的合格打印时长也计入奖励——对做复杂多色、多材料作品的设计师，这条尤其友好。</li>
+  </ul>
+
+  <h3 class="platform">其他平台</h3>
+  <p>3DExport、Free3D、GrabCAD、3DModels 等也各有存量，找特定文件时可以顺手扫一圈。</p>
+
+  <h2 class="sec"><span class="no">2</span>AI 生成模型库：Meshy AI</h2>
+  <div class="facts"><span class="chip">模型：免费 / 生成 / 订阅</span><span class="chip">格式：8 种以上</span><span class="chip"><a href="https://www.meshy.ai" target="_blank" rel="noopener">meshy.ai ↗</a></span></div>
+  <p>AI 生成正在开辟一条新路：除了用文字或图片生成模型，Meshy AI 这类平台还允许把作品发布出来与社区分享。翻它的社区库，能看到大量个性化创作——人物、宠物、爱车、玩具和日常物件，灵感密度很高；不过有些模型打印前还需要再修一修。</p>
+  <p>原作者的实测例子：用「照片转 3D」多色工作流生成并打印了一辆经典蓝色大众甲壳虫敞篷车，模型也发布在了 Meshy AI 社区里供人查看下载。</p>
+
+  <h2 class="sec"><span class="no">3</span>3D 扫描模型库</h2>
+  <p>扫描越来越便宜易用，专门分享实物数字化模型的平台也开始有分量：雕塑、文物、收藏品、功能件、自然标本都在里面。要注意，并非所有扫描件拿来就能直接打印。</p>
+  <ul>
+    <li><b>ShiningSpace</b>：思看（SHINING 3D）做的浏览器端平台，存、管、看、分享扫描资产一条龙，支持多种查看模式，创作者对文件呈现和访问权限的控制也更细。原作者还参加过它的一次万圣节比赛，从创作者视角体验了一把。</li>
+    <li><b>Sketchfab</b>：最大、历史最久的 3D 模型分享平台之一，本行是带纹理的交互式 3D 可视化，扫描雕塑、博物馆藏品、历史物件存量巨大。随着多色打印和切片软件对纹理模型的支持变好，它对打印玩家的价值在上升；但它终究不是为打印而建，下手前先核对几何、能否下载和授权条款。</li>
+  </ul>
+
+  <h2 class="sec"><span class="no">4</span>模型搜索引擎</h2>
+  <p>最大的库也未必有你要的那个文件。这时专用搜索引擎能省很多事：<a href="https://www.yeggi.com" target="_blank" rel="noopener">Yeggi</a> 和 <a href="https://www.stlfinder.com" target="_blank" rel="noopener">STLfinder</a> 会索引多个分享站，免费付费一起搜，不用逐个站翻。</p>
+  <p><a href="https://www.3dfindit.com" target="_blank" rel="noopener">3Dfindit</a> 则偏工程向：技术零部件和厂商 CAD 模型为主，免费 CAD / BIM 文件格式齐全，适合建筑师、设计师、工程师，以及需要功能件的打印用户。</p>
+
+  <h2 class="sec"><span class="no">5</span>其他找文件的方式</h2>
+  <ul>
+    <li><b>Patreon</b>：很多设计师先免费分享，再在会员平台建粉丝社群。订到合适档位能拿到独占模型、月度合集、抢先版，有时还含商用授权，也是直接支持独立设计师的好办法。</li>
+    <li><b>Kickstarter</b>：众筹平台上常有整套模型合集和独占设计，价格往往划算，尤其对桌面战棋玩家和微缩收藏者。照例：先看创作者履历和交付条款再掏钱。</li>
+  </ul>
+
+  <h2 class="sec"><span class="no">6</span>结语</h2>
+  <p>从传统 STL 分享站，到 AI 生成社区，再到扫描件库，发现、创作和分享打印文件的方式前所未有地多。这份盘点以桌面 FDM 和光固化打印机为出发点，平台格局一变还会继续更新。</p>
+
+  <div class="notice">
+    出处与版权：本文中文编译自 Max Funkner / 3DWithUs 的
+    <a href="https://3dwithus.com/free-stl-files-for-3d-printing-best-sharing-platforms" target="_blank" rel="noopener">《The Best STL/3MF Repositories 2026: Free and Paid Files for 3D Printing》</a>
+    （2026-12-07 发布，2026-12-08 更新）。原文版权归原作者与 3DWithUs 所有；如需转载或商用，请联系原作者取得授权。
+  </div>
+</div>
+
+<footer>
+一言3D汇 · 模型玩法 · 中文编译自 3DWithUs（Max Funkner），原文链接见正文出处说明</footer>
+</div>
+<div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
+  <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
