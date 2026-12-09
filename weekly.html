@@ -65,6 +65,8 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; }
   .card .imgbox { height:170px; background:#eef1f4; position:relative; overflow:hidden; }
+  .card-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .tag { position:absolute; left:10px; top:10px; background:rgba(13,43,62,.85); color:#fff; font-size:12px; padding:2px 9px; border-radius:20px; }
   .card .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .card h3 { font-size:15px; line-height:1.4; }
   .card .date { font-size:12px; color:var(--accent2); }
@@ -72,10 +74,42 @@
   .card .pts { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
   .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
   .card a.src { margin-top:6px; font-size:12px; color:var(--accent); text-decoration:none; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); }
+  .mcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:14px;}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s;}
+  .mcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10);}
+  .mimg{position:relative;height:150px;background:#eef1f4;}
+  .mimg-src{width:100%;height:100%;object-fit:cover;display:block;}
+  .mrank{position:absolute;left:8px;top:8px;background:rgba(13,43,62,.85);color:#fff;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .mbody{padding:11px 13px;display:flex;flex-direction:column;gap:7px;flex:1;}
+  .mbody h4{font-size:13.5px;line-height:1.4;min-height:38px;}
+  .mstats{display:flex;flex-wrap:wrap;gap:5px;}
+  .mstats span{font-size:11px;background:var(--blue-soft);color:var(--accent2);border:1px solid var(--line);padding:1px 7px;border-radius:12px;}
+  .mauthor{font-size:11.5px;color:var(--muted);margin-top:auto;}
+  .video-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .vcard { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; gap:12px; padding:12px; }
+  .vcard img { width:118px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .vcard .info { flex:1; min-width:0; }
+  .vcard .t { font-size:13px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .vcard .meta { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .vcard .meta b { color:var(--ink); }
+  .vcard a { color:var(--accent2); font-size:11.5px; text-decoration:none; }
+  .rank { background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-right:6px; }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .method { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:12.5px; color:var(--ink); margin-top:14px; }
+  .method b { color:var(--ink); }
+
+  /* 0912 additions: restricted stat + red notice, theme-aware */
+  .stat.restricted{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.6);}
+  .notice.red{background:#fdeceb;border:1px solid #f3c0bd;border-left:4px solid #e03131;color:#6b211e;}
+  body[data-theme="dark"] .notice.red{background:rgba(224,49,49,.15);border-color:rgba(224,49,49,.4);border-left-color:#f87171;color:#fca5a5;}
+
+  /* brand-color title blocks (replace photo placeholder when no real cover) */
   .ph-img{width:100%;height:100%;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center;color:#fff;}
   .ph-img .ph-cat{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);padding:2px 11px;border-radius:999px;white-space:nowrap;}
-  .ph-img .ph-title{font-size:15.5px;font-weight:800;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.28);}
-  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .ph-img .ph-title{font-size:15.5px;font-weight:800;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.28);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .ph-img.ph-m .ph-title{font-size:13px;-webkit-line-clamp:5;font-weight:700;}
+  .vcard .ph-v{width:118px;height:72px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;font-size:11px;font-weight:700;line-height:1.4;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
@@ -103,39 +137,931 @@
 <header class="hero">
   <h1>每周热点</h1>
   <div class="sub">家用 / 消费级 3D 打印 · 每周六更新 · 北京时间 UTC+8 · 国内与国际分开看</div>
-  <div class="statbar"><div class="stat"><b>国内</b><span>动态 · 模型榜 · B站 / 抖音 / 小红书</span></div><div class="stat"><b>国际</b><span>资讯 · 模型榜 · YouTube / TikTok</span></div></div>
+  <div class="statbar"><div class="stat"><b>42</b><span>国内条目（动态 · 模型榜 · 视频）</span></div><div class="stat"><b>54</b><span>国际条目（资讯 · 模型榜 · 视频）</span></div></div>
   <div class="btns"><a class="pbtn" href="index.html">← 返回工作站</a></div>
 </header>
 
-<h2 class="sec"><span class="no">1</span>国内</h2>
-<div class="lead">国内媒体与厂商动态、MakerWorld 国内区模型榜，以及 B站、抖音、小红书的热门视频。</div>
+<h2 class="sec"><span class="no">国</span>国内每周热点</h2>
+<div class="lead">国内媒体与厂商动态、MakerWorld 国内区模型榜，以及 B站、抖音、小红书热门视频。</div>
+<h2 class="sec"><span class="no">1</span>硬件 / 软件 / 技术 / 应用动态（近一周 · 家用 / 桌面级）</h2>
+<div class="lead">只收录 2026-11-28 00:00 ~ 2026-12-05 00:00（近一周） 窗口内、面向家用与桌面场景的事件：硬件（消费级 FDM / 树脂 / UV / 激光 / 扫描、桌面级专业机、家用龙头零售与资本动态）、软件（切片软件与 AI 建模工具更新、APP / 固件 / 云服务）、技术（桌面级新工艺 / 新材料 / 新方法）、应用（消费级文创 / 教育 / 医疗 / 材料工艺等落地案例）；工业金属粉末、军工、航天、汽车量产等工业内容已按要求排除。共 9 条（3 列网格；本期 软件 2 / 硬件 2 / 行业动态 1 / 应用 3 / 技术 1）。配图已下载存入站点本地；每条均配真实图片。</div>
 <div class="grid">
-  <article class="card">
-    <div class="imgbox"><div class="ph-img"><span class="ph-cat">国内</span><span class="ph-title">国内每周热点</span></div></div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-01.jpg" alt="一部手机，卸下三维扫描的算力背包：先临智星EINSTAR打通移动扫描最后一环" loading="lazy"><span class="tag">软件</span></div>
     <div class="body">
-      <div class="date">每周六更新</div>
-      <h3><a href="daily-report.html">国内每周热点</a></h3>
-      <p>南极熊、3D打印资源网等国内媒体与厂商官方动态，MakerWorld 国内区热门模型，B站 / 抖音 / 小红书一周热门视频。</p>
-      <div class="pts"><span class="chip">动态</span><span class="chip">模型榜</span><span class="chip">视频</span></div>
-      <a class="src" href="daily-report.html">查看本期 →</a>
+      <div class="date">📅 2026-12-04</div>
+      <h3>一部手机，卸下三维扫描的算力背包：先临智星EINSTAR打通移动扫描最后一环</h3>
+      <p>先临三维旗下消费级扫描品牌先临智星EINSTAR宣布，移动端三维扫描应用EXStar Mobile的Android与iOS双端版本正式上线。EINSTAR Rockit、EINSTAR 2、EINSTAR EZ GO三款机型可无线直连手机与平板，借移动终端算力完成实时预览、数据采集与后处理，外勤扫描不必再背电脑。</p>
+      <div class="pts"><span class="chip">三款主力机型无线直连手机/平板，无需路由器与额外供电</span><span class="chip">移动端可完成扫描、编辑、输出全流程，复杂数据可导出EXStar Hub</span><span class="chip">支持3D高斯泼溅渲染，数据可同步先临三维数字云衔接3D打印</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183954-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
     </div>
-  </article>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-02.webp" alt="新消费级FDM全彩3D打印机：UV上色，1秒换料，FA3D全彩3D工作站" loading="lazy"><span class="tag">硬件·消费级</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>新消费级FDM全彩3D打印机：UV上色，1秒换料，FA3D全彩3D工作站</h3>
+      <p>深圳迈造科技FA3D推出FDM+UV同步上色的复合工艺工作站：FDM构筑白模基体，UV喷头逐层喷涂CMYK墨水并即时固化，兼顾全彩外观与FDM件的抗摔、可装配特性。厂商称其双头4嘴DIO X架构同材质与跨材质切换均可做到1秒，并配有自动传送带热床支持无人值守连续产出，成熟商用版本正在推进、尚未正式发布。</p>
+      <div class="pts"><span class="chip">FDM做骨架、UV做皮肤，全彩件可装配把玩不再易碎</span><span class="chip">双头4嘴架构，厂商称换料1秒，可同件组合PLA/PETG/TPU</span><span class="chip">模块化工具头可换激光、切纸刀，传送带热床自动出料</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183949-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-03.webp" alt="八路豪杰跨界入局消费级3D打印" loading="lazy"><span class="tag">行业动态</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-02</div>
+      <h3>八路豪杰跨界入局消费级3D打印</h3>
+      <p>南极熊梳理消费级3D打印的跨界入局名单：汉王友基、荣耀、科力尔、得力、安克创新、xTool、致尚科技、奥比中光等至少七八家公司正以展出真机、开启众筹或招聘研发团队等方式进入这一赛道。文章称2026年中国消费级3D打印机出货量全年有望达800万台甚至1000万台，跨界者的打法分别落在儿童教育、供应链下沉、全彩切片算法与多头硬件等不同方向。</p>
+      <div class="pts"><span class="chip">荣耀S01六喷头FDM原型机已在Formnext 2026展出，尚未官宣</span><span class="chip">汉王友基儿童机Funbox已落地销售，得力全链条招聘做文具化3D打印</span><span class="chip">安克时隔一年重招切片与RIP算法人才，押注全彩软件层</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183920-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-04.jpg" alt="弹性体3D打印让中小鞋履品牌敢于创新，黑格携手中欧汇" loading="lazy"><span class="tag">应用</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-02</div>
+      <h3>弹性体3D打印让中小鞋履品牌敢于创新，黑格携手中欧汇</h3>
+      <p>黑格科技新一代光固化设备Reflex 2 Max与弹性体3D打印方案被鞋履设计师平台中欧汇用于成品级鞋履的试穿验证与小批量生产。免开模的按需生产把一轮产品验证周期缩短至3至5天，单台设备每天可打印约24只鞋，设计定稿后2至3天即可交付，帮助中小鞋履品牌降低新品试错与库存风险。</p>
+      <div class="pts"><span class="chip">同时验证3至6款鞋型，一轮省下数十万元开模费用</span><span class="chip">弹性体晶格数万次弯折后仍回弹，缓震与足弓支撑可按区域调密度</span><span class="chip">印履智造借黑格方案最快5天完成成品鞋设计与制作</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183929-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-05.webp" alt="9000元的桌面级全彩3D打印机来了，Lynxel把热发泡喷头做成耗材" loading="lazy"><span class="tag">硬件·消费级</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-01</div>
+      <h3>9000元的桌面级全彩3D打印机来了，Lynxel把热发泡喷头做成耗材</h3>
+      <p>百世达旗下品牌Lynxel在Formnext 2026展出桌面全彩方案：用转印膜铺树脂、600dpi线激光固化的LMS分层覆膜立体光刻工艺替代传统树脂槽，再外挂CMYK上色模组，标称可处理最高30万cP的高粘度材料。其全彩整机众筹价定为1299美元，并把热发泡喷头与墨盒做成约50欧元、两周多更换一次的一次性耗材，项目已开启众筹预热。</p>
+      <div class="pts"><span class="chip">无树脂槽的转印膜工艺，中空气垫样品无需留排料口</span><span class="chip">众筹价1299美元，单色主机999美元加300美元上色模组</span><span class="chip">团队坦言RGB预览与CMYK成品的色彩管理仍在完善</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183917-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-06.jpg" alt="DWS Systems推出HYBRID SLA：将高粘度树脂纳入多材料光固化体系" loading="lazy"><span class="tag">技术</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-01</div>
+      <h3>DWS Systems推出HYBRID SLA：将高粘度树脂纳入多材料光固化体系</h3>
+      <p>意大利光固化厂商DWS Systems在Formnext 2026推出专有立体光刻技术HYBRID SLA，目标是在保留SLA分辨率与表面质量的同时，把工艺扩展到不同性能与粘度的材料，包括高粘度配方，让材料属性与几何形状一起进入组件设计。DWS尚未披露该技术支持的最大材料粘度、单次构建可组合的材料数量、兼容平台与商业可用性。</p>
+      <div class="pts"><span class="chip">保留SLA精细细节与高质量曲面，扩展多材料加工</span><span class="chip">面向生成式设计与AI生成的复杂几何与功能配置</span><span class="chip">最大粘度、材料组合数与上市信息均未披露</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183912-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-07.webp" alt="印度“3D打印第一股”老板邀请我去印度，月卖4000台拓竹创想智能派" loading="lazy"><span class="tag">应用</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-30</div>
+      <h3>印度“3D打印第一股”老板邀请我去印度，月卖4000台拓竹创想智能派</h3>
+      <p>南极熊在Formnext 2026采访印度3D打印上市公司WOL3D负责人Rahul Chandalia：其渠道每月卖出约4000台3D打印机并自有6条耗材生产线，旗下Brahma 3D部署约300台设备做玩具与定制礼品打印。受访者表示印度本土只有耗材工厂、没有消费级打印机制造能力，设备主要来自中国，拓竹、创想三维、智能派等中国品牌在当地份额很高。</p>
+      <div class="pts"><span class="chip">WOL3D月销约4000台设备，300台农场主打玩具与定制礼品</span><span class="chip">印度占全球3D打印份额约2%，应用活跃但制造端依赖进口</span><span class="chip">受访者称其公司已在印度上市，市值约2000万美元</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183892-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-08.jpg" alt="开源设计助力残障运动：首批36套运动装备方案免费开放" loading="lazy"><span class="tag">应用</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-28</div>
+      <h3>开源设计助力残障运动：首批36套运动装备方案免费开放</h3>
+      <p>Tikkun Olam Makers（TOM）推出“古特曼作品集”，首批收录36套可直接投入生产的残障人士运动装备设计文件，全部以开源协议免费开放，使用者可下载后按个人需求改造并借助3D打印机等简易工具自行制作。首批方案包括篮球专用假肢、冲浪适配装置与腿部截肢者单蹼，作品集面向全球开放征集，计划在2028年洛杉矶残奥会期间向残奥运动界推介。</p>
+      <div class="pts"><span class="chip">36套方案开源免费下载，可本地改造与3D打印制作</span><span class="chip">单蹼假肢已由自由潜水员实际使用并获创新挑战赛奖项</span><span class="chip">未来两年将与高校、企业及残奥委员会合作扩充至数百套</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183881-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-09.webp" alt="OrcaSlicer 2.5.3正式发布：修复多色冲料倍率误重置" loading="lazy"><span class="tag">软件</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-28</div>
+      <h3>OrcaSlicer 2.5.3正式发布：修复多色冲料倍率误重置</h3>
+      <p>开源切片软件OrcaSlicer发布2.5.3维护版，修复查看G-code文件会把冲料倍率误设为1、导致后续多色打印多冲数倍耗材的问题。新版还修正拓竹机型开启Arc fitting时的时间预估，修复校准页与切换打印机后的崩溃，并为闪铸Creator 5与5 Pro新增发送前流量校准选项。</p>
+      <div class="pts"><span class="chip">查看G-code不再重置冲料倍率，多色用户建议更新</span><span class="chip">大平面装配体切片恢复快速，G-code与打印结果不变</span><span class="chip">新增Prusa MK4S MMU3与Anycubic Kobra 3 Max V2机型配置</span></div>
+      <a class="src" href="https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+</div>
+<h2 class="sec"><span class="no">2</span>模型榜 · 本周热门（MakerWorld 官方热门榜 · 国内区）</h2>
+<div class="lead">数据源：MakerWorld 国内区官方<b>热门（Trending）榜</b>（<code>makerworld.com.cn</code>，快照 2026-12-05）。<b>MakerWorld 无独立「周榜」页面，其官方热门榜即平台「本周热度」的最接近口径</b>，本报告按「本周热门」标注，取前 12。封面已下载校验后存入站点本地。<br>国际区 MakerWorld 与 Printables 榜单见站点「<b>国际 3D 打印热点</b>」（intl-report.html），本国内日报不再重复收录。</div>
+
+<h3 style="margin:20px 0 10px;font-size:16px;">🇨🇳 国内区（makerworld.com.cn） · 本周热门（前 12）</h3>
+<div class="mcard-grid">
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-01.webp" alt="猫猫不倒翁" loading="lazy"><span class="mrank">#1</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3277186-mao-mao-bu-dao-weng" target="_blank" rel="noopener">猫猫不倒翁</a></h4>
+      <div class="mstats"><span>⬇ 10.6 k</span><span>❤ 2.1 k</span></div>
+      <div class="mauthor">作者：菜包包菜</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-02.webp" alt="过家家雪糕盒玩具（无胶水全拆件）" loading="lazy"><span class="mrank">#2</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3261080-guo-jia-jia-xue-gao-he-wan-ju-wu-xiao-shui-quan-ch" target="_blank" rel="noopener">过家家雪糕盒玩具（无胶水全拆件）</a></h4>
+      <div class="mstats"><span>⬇ 4 k</span><span>❤ 2.3 k</span></div>
+      <div class="mauthor">作者：麦大米</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-03.webp" alt="纯拼并且不需要五金的显微镜" loading="lazy"><span class="mrank">#3</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3247186-chun-pin-bing-qie-bu-xu-yao-wu-jin-de-xian-wei-jin" target="_blank" rel="noopener">纯拼并且不需要五金的显微镜</a></h4>
+      <div class="mstats"><span>⬇ 1.9 k</span><span>❤ 1.4 k</span></div>
+      <div class="mauthor">作者：又是麟七</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-04.webp" alt="扶摇-2合1抽纸盒（下沉式抽纸盒/遥控器底座/小物件收纳）" loading="lazy"><span class="mrank">#4</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3223170-fu-yao-2he-1chou-zhi-he-xia-chen-shi-chou-zhi-he-y" target="_blank" rel="noopener">扶摇-2合1抽纸盒（下沉式抽纸盒/遥控器底座/小物件收纳）</a></h4>
+      <div class="mstats"><span>⬇ 4 k</span><span>❤ 794</span></div>
+      <div class="mauthor">作者：RK_MK</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-05.webp" alt="机甲风AMS弹药舱收纳装甲（适配AMS&amp;AMS2 PRO）" loading="lazy"><span class="mrank">#5</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3211640-ji-jia-feng-amsdan-yao-cang-shou-na-zhuang-jia-gua" target="_blank" rel="noopener">机甲风AMS弹药舱收纳装甲（适配AMS&amp;AMS2 PRO）</a></h4>
+      <div class="mstats"><span>⬇ 476</span><span>❤ 695</span></div>
+      <div class="mauthor">作者：东吉叔叔的奇妙屋</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-06.webp" alt="【原创】奶酪化妆刷笔筒文具开盖自动升降收纳盒" loading="lazy"><span class="mrank">#6</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3268656-yuan-chuang-nai-luo-hua-zhuang-shua-bi-tong-wen-ju" target="_blank" rel="noopener">【原创】奶酪化妆刷笔筒文具开盖自动升降收纳盒</a></h4>
+      <div class="mstats"><span>⬇ 2.4 k</span><span>❤ 849</span></div>
+      <div class="mauthor">作者：萝卜头fufu</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-07.webp" alt="按压骰子，色子，喝酒吹牛防作弊，带盖子，无需支撑、五金" loading="lazy"><span class="mrank">#7</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3205270-an-ya-tou-zi-se-zi-he-jiu-chui-niu-fang-zuo-bi-dai" target="_blank" rel="noopener">按压骰子，色子，喝酒吹牛防作弊，带盖子，无需支撑、五金</a></h4>
+      <div class="mstats"><span>⬇ 1.9 k</span><span>❤ 872</span></div>
+      <div class="mauthor">作者：星帆</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-08.jpg" alt="三角洲行动-黑伤（影之刃零联名）" loading="lazy"><span class="mrank">#8</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3202122-san-jiao-zhou-xing-dong-hei-shang-ying-zhi-ren-lin" target="_blank" rel="noopener">三角洲行动-黑伤（影之刃零联名）</a></h4>
+      <div class="mstats"><span>⬇ 2.7 k</span><span>❤ 1.1 k</span></div>
+      <div class="mauthor">作者：智绘尉来</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-09.webp" alt="宜家洞洞板一次多张——基于余火大神的方案" loading="lazy"><span class="mrank">#9</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3205643-yi-jia-dong-dong-ban-yi-ci-duo-zhang-ji-yu-yu-huo" target="_blank" rel="noopener">宜家洞洞板一次多张——基于余火大神的方案</a></h4>
+      <div class="mstats"><span>⬇ 663</span><span>❤ 481</span></div>
+      <div class="mauthor">作者：荏苒</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-10.webp" alt="自复位开关—奶酪化妆刷升降收纳盒（可定制工具格）收纳桶筒" loading="lazy"><span class="mrank">#10</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3263205-zi-fu-wei-kai-guan-nai-luo-hua-zhuang-shua-sheng-j" target="_blank" rel="noopener">自复位开关—奶酪化妆刷升降收纳盒（可定制工具格）收纳桶筒</a></h4>
+      <div class="mstats"><span>⬇ 1.4 k</span><span>❤ 531</span></div>
+      <div class="mauthor">作者：不吃鸭梨</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-11.webp" alt="不倒翁猫猫-2种猫猫姿势" loading="lazy"><span class="mrank">#11</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3324021-bu-dao-weng-mao-mao-2chong-mao-mao-zi-shi" target="_blank" rel="noopener">不倒翁猫猫-2种猫猫姿势</a></h4>
+      <div class="mstats"><span>⬇ 2.3 k</span><span>❤ 467</span></div>
+      <div class="mauthor">作者：菜包包菜</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/domestic-20261205/mw-12.webp" alt="擒纵机构机械沙漏，时间可视化" loading="lazy"><span class="mrank">#12</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com.cn/zh/models/3263224-qin-zong-ji-gou-ji-jie-sha-lou-shi-jian-ke-shi-hua" target="_blank" rel="noopener">擒纵机构机械沙漏，时间可视化</a></h4>
+      <div class="mstats"><span>⬇ 1.1 k</span><span>❤ 500</span></div>
+      <div class="mauthor">作者：Leng入瑶</div>
+    </div>
+  </div>
+</div>
+<h2 class="sec"><span class="no">3</span>视频热点 · B站 近一周最火</h2>
+<div class="lead">通过B站搜索接口（关键词「3D打印」、一周内、按播放量排序）采集并按家用/桌面级相关性筛选，播放 / 点赞 / 弹幕取搜索接口实测字段（逐条详情接口本期受风控，未能用该接口复核）（快照 2026-12-05）；封面已下载校验后存入站点本地。窗口为 2026-11-28 00:00 ~ 2026-12-05 00:00（近一周），按播放量排序取前 9。</div>
+<div class="video-list">
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-01.jpg" alt="【毕导】困扰男性100年的问题？？小便池飞溅被终结了！" loading="lazy">
+    <div class="info">
+      <div class="t">🥇【毕导】困扰男性100年的问题？？小便池飞溅被终结了！</div>
+      <div class="meta"><b>63.7万</b> 播放 · <b>5.3万</b> 赞 · <b>4068</b> 弹幕</div>
+      <div class="meta">UP主：毕导 · 发布 12-03 17:00 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV1DKkkz4EHN" target="_blank" rel="noopener">BV1DKkkz4EHN ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-02.jpg" alt="耗时100天，我搞了一场四驱车拉力赛！" loading="lazy">
+    <div class="info">
+      <div class="t">🥈耗时100天，我搞了一场四驱车拉力赛！</div>
+      <div class="meta"><b>47.1万</b> 播放 · <b>1.2万</b> 赞 · <b>409</b> 弹幕</div>
+      <div class="meta">UP主：黑人黑科技 · 发布 11-28 11:00 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV1tW1xzQEfn" target="_blank" rel="noopener">BV1tW1xzQEfn ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-03.jpg" alt="最不解压的解压玩具诞生了..." loading="lazy">
+    <div class="info">
+      <div class="t">🥉最不解压的解压玩具诞生了...</div>
+      <div class="meta"><b>45.3万</b> 播放 · <b>1.4万</b> 赞 · <b>193</b> 弹幕</div>
+      <div class="meta">UP主：闪铸科技3D打印机 · 发布 11-29 18:03 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV1cr1xzgEzP" target="_blank" rel="noopener">BV1cr1xzgEzP ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-04.jpg" alt="这种纹理感居然是3D打印出来的？？？" loading="lazy">
+    <div class="info">
+      <div class="t">4这种纹理感居然是3D打印出来的？？？</div>
+      <div class="meta"><b>37.8万</b> 播放 · <b>1844</b> 赞 · <b>4</b> 弹幕</div>
+      <div class="meta">UP主：闪铸科技3D打印机 · 发布 11-28 19:03 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV16W14z6Eef" target="_blank" rel="noopener">BV16W14z6Eef ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-05.jpg" alt="最失败的奶制品" loading="lazy">
+    <div class="info">
+      <div class="t">5最失败的奶制品</div>
+      <div class="meta"><b>24.0万</b> 播放 · <b>1.6万</b> 赞 · <b>104</b> 弹幕</div>
+      <div class="meta">UP主：墨成次元工坊 · 发布 11-28 13:23 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV1yq1NzHEjZ" target="_blank" rel="noopener">BV1yq1NzHEjZ ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-06.jpg" alt="神奇的3D打印" loading="lazy">
+    <div class="info">
+      <div class="t">6神奇的3D打印</div>
+      <div class="meta"><b>16.1万</b> 播放 · <b>3561</b> 赞 · <b>48</b> 弹幕</div>
+      <div class="meta">UP主：大肉面有面 · 发布 11-28 14:41 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV19L1NziEmu" target="_blank" rel="noopener">BV19L1NziEmu ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-07.jpg" alt="【开箱】1万块的3D打印机...到底能干什么？" loading="lazy">
+    <div class="info">
+      <div class="t">7【开箱】1万块的3D打印机...到底能干什么？</div>
+      <div class="meta"><b>15.6万</b> 播放 · <b>6415</b> 赞 · <b>723</b> 弹幕</div>
+      <div class="meta">UP主：陈抱一 · 发布 12-04 17:30 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV19ckyzBEhv" target="_blank" rel="noopener">BV19ckyzBEhv ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-08.jpg" alt="3D打印太有意思了！连夜做了这期【超全3D打印机选购指南】，5台机器，从1k 到 2w，你看就完事儿了！" loading="lazy">
+    <div class="info">
+      <div class="t">83D打印太有意思了！连夜做了这期【超全3D打印机选购指南】，5台机器，从1k 到 2w，你看就完事儿了！</div>
+      <div class="meta"><b>11.0万</b> 播放 · <b>2621</b> 赞 · <b>326</b> 弹幕</div>
+      <div class="meta">UP主：橙红Iris · 发布 12-03 17:28 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV157krzcEYh" target="_blank" rel="noopener">BV157krzcEYh ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/bili-09.jpg" alt="神秘的战斗服 到底是做什么用的呀" loading="lazy">
+    <div class="info">
+      <div class="t">9神秘的战斗服 到底是做什么用的呀</div>
+      <div class="meta"><b>7.9万</b> 播放 · <b>1202</b> 赞 · <b>8</b> 弹幕</div>
+      <div class="meta">UP主：魔界工业 · 发布 11-30 10:49 · 关键词：3D打印</div>
+      <a href="https://www.bilibili.com/video/BV1Kg1SzUE6q" target="_blank" rel="noopener">BV1Kg1SzUE6q ↗</a>
+    </div>
+  </div>
+</div>
+<h2 class="sec"><span class="no">4</span>视频热点 · 抖音 近一周实测（登录后搜索，近一周）</h2>
+<div class="lead">抖音开放 CLI 本期授权过期且视频搜索 API 已下线，改走浏览器登录态在抖音搜索「3D打印」视频页；站点「最新发布 + 一周内」筛选面板未生效，逐条打开视频页核对准确发布时间后筛选（快照 2026-12-05），仅保留家用 / 桌面级内容（已排除金属 3D 打印、工厂 / 制造业类），按搜索卡片实测点赞排序取前 6。<b>抖音网页版不暴露播放量，本板块仅收录卡片实测点赞，未编造播放数据。</b>封面已下载校验后存入站点本地。</div>
+<div class="video-list">
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-01.jpg" alt="女生勿进！我造出了永不飞溅的小便池！ #拓竹#拓竹H3C#3D打印机#3D打印#MakerWorld" loading="lazy">
+    <div class="info">
+      <div class="t">🥇女生勿进！我造出了永不飞溅的小便池！ #拓竹#拓竹H3C#3D打印机#3D打印#MakerWorld</div>
+      <div class="meta"><b>7.4万</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：毕导 · 发布 2026-12-03 17:01 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7714927024137145638" target="_blank" rel="noopener">7714927024137145638 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-02.jpg" alt="【开箱】1万块的3D打印机...到底能干什么？ #开箱 #评测 #拓竹H3C #拓竹P3C #3D打印" loading="lazy">
+    <div class="info">
+      <div class="t">🥈【开箱】1万块的3D打印机...到底能干什么？ #开箱 #评测 #拓竹H3C #拓竹P3C #3D打印</div>
+      <div class="meta"><b>4175</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：陈抱一 · 发布 2026-12-04 17:30 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7715017939337989403" target="_blank" rel="noopener">7715017939337989403 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-03.jpg" alt="1K-2W，5台机器，3D 打印入门指南，看这一期就够了！" loading="lazy">
+    <div class="info">
+      <div class="t">🥉1K-2W，5台机器，3D 打印入门指南，看这一期就够了！</div>
+      <div class="meta"><b>2738</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：橙红Iris · 发布 2026-12-03 17:46 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7715011819714219264" target="_blank" rel="noopener">7715011819714219264 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-04.jpg" alt="谁说3d打印都是玩具？ 这次艾普创狠狠扳回一城 力压碳纤维机架！#艾普创#艾普创PPACF#穿越机fpv" loading="lazy">
+    <div class="info">
+      <div class="t">4谁说3d打印都是玩具？ 这次艾普创狠狠扳回一城 力压碳纤维机架！#艾普创#艾普创PPACF#穿越机fpv</div>
+      <div class="meta"><b>1268</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：ZeFPV · 发布 2026-12-03 14:02 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7714954199192096027" target="_blank" rel="noopener">7714954199192096027 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-05.jpg" alt="3D打印歼-10 阵风假想敌涂装 全3D打印90mm函道歼-10，自创阵风假想敌涂装，历时五周，一次试飞成功！#3d打印 #航模 #DIY #飞机" loading="lazy">
+    <div class="info">
+      <div class="t">53D打印歼-10 阵风假想敌涂装 全3D打印90mm函道歼-10，自创阵风假想敌涂装，历时五周，一次试飞成功！#3d打印 #航模 #DIY #飞机</div>
+      <div class="meta"><b>134</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：深冷 · 发布 2026-12-02 21:26 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7714697451369663744" target="_blank" rel="noopener">7714697451369663744 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/douyin-06.jpg" alt="我用3D打印机加AI，让所有的手机平板都变成了游戏掌机 #3d打印 #拓竹" loading="lazy">
+    <div class="info">
+      <div class="t">6我用3D打印机加AI，让所有的手机平板都变成了游戏掌机 #3d打印 #拓竹</div>
+      <div class="meta"><b>112</b> 赞 · 搜索卡片实测</div>
+      <div class="meta">作者：科技禁锢 · 发布 2026-12-03 13:37 · 关键词：3D打印</div>
+      <a href="https://www.douyin.com/video/7714947570182753590" target="_blank" rel="noopener">7714947570182753590 ↗</a>
+    </div>
+  </div>
+</div>
+<h2 class="sec"><span class="no">5</span>视频热点 · 小红书 近一周实测（登录后搜索，视频分类）</h2>
+<div class="lead">在<b>小红书登录态</b>下搜索「3D打印」，视频分类 + 一周内筛选、按点赞排序实测采集（快照 2026-12-05），逐条核验发布时间在窗口内后取 6 条；点赞为搜索页卡片实测值，网页版不暴露精确播放量，封面为笔记封面图（已下载存入站点本地），未编造数据。</div>
+<div class="video-list">
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-01.webp" alt="做了一个小提琴头饰|纯享版" loading="lazy">
+    <div class="info">
+      <div class="t">🥇做了一个小提琴头饰|纯享版</div>
+      <div class="meta">赞 <b>28,907</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：钟小兽 · 发布 2026-12-02</div>
+      <a href="https://www.xiaohongshu.com/explore/6b0fea46000000002400d394" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-02.webp" alt="不敢想小时候要是有这个过家家得多爽啊" loading="lazy">
+    <div class="info">
+      <div class="t">🥈不敢想小时候要是有这个过家家得多爽啊</div>
+      <div class="meta">赞 <b>13,080</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：一只速报君 · 发布 2026-11-30</div>
+      <a href="https://www.xiaohongshu.com/explore/6b0d5b240000000009021ca1" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-03.webp" alt="挑战3D打印手搓一条芭比裙！圆小时候的梦🎀" loading="lazy">
+    <div class="info">
+      <div class="t">🥉挑战3D打印手搓一条芭比裙！圆小时候的梦🎀</div>
+      <div class="meta">赞 <b>10,373</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：詹秋怡 · 发布 2026-12-03</div>
+      <a href="https://www.xiaohongshu.com/explore/6b0ff62400000000230388c2" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-04.webp" alt="耗时100天，我搞了一场四驱车拉力赛！" loading="lazy">
+    <div class="info">
+      <div class="t">4耗时100天，我搞了一场四驱车拉力赛！</div>
+      <div class="meta">赞 <b>9,723</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：黑人黑科技 · 发布 2026-11-28</div>
+      <a href="https://www.xiaohongshu.com/explore/6b0966c4000000001802a7e3" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-05.webp" alt="能说下你用几倍数看吗" loading="lazy">
+    <div class="info">
+      <div class="t">5能说下你用几倍数看吗</div>
+      <div class="meta">赞 <b>6,867</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：安仔の童趣屋 · 发布 2026-11-28</div>
+      <a href="https://www.xiaohongshu.com/explore/6b0a34990000000018028057" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/domestic-20261205/xhs-06.webp" alt="还是最简单的好" loading="lazy">
+    <div class="info">
+      <div class="t">6还是最简单的好</div>
+      <div class="meta">赞 <b>6,259</b>（搜索页实测值 · 网页版不暴露播放量）</div>
+      <div class="meta">作者：伎傀（JK） · 发布 2026-12-03</div>
+      <a href="https://www.xiaohongshu.com/explore/6b101a55000000001f0390ab" target="_blank" rel="noopener">原帖 ↗</a>
+    </div>
+  </div>
 </div>
 
-<h2 class="sec"><span class="no">2</span>国际</h2>
+<div</div>
+
+<h2 class="sec"><span class="no">际</span>国际每周热点</h2>
 <div class="lead">海外家用 3D 打印资讯、MakerWorld 国际区与 Printables 模型榜，以及 YouTube、TikTok 热门视频。</div>
+<h2 class="sec"><span class="no">1</span>家用3D打印热点（2026-11-28 ~ 12-05）</h2>
+<div class="lead">以下内容精选自 <b>3D Printing Industry</b>、<b>3DBite</b>、<b>3DPrint.com</b>、<b>Tom&#x27;s Hardware</b>、<b>makers101</b> 等国际媒体，<b>只收录家用 / 消费级 3D 打印</b>相关：新品发布、品牌动态、社区活动与实用玩法。窗口为过去 7 天（11 月 28 日 09:00 起），每条卡片标注实际发布日期。</div>
 <div class="grid">
-  <article class="card">
-    <div class="imgbox"><div class="ph-img"><span class="ph-cat">国际</span><span class="ph-title">国际每周热点</span></div></div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n01-bambu-sale.jpg" alt="拓竹年末大促开启：美国站打印机 199 美元起" loading="lazy"><span class="tag">品牌动态</span></div>
     <div class="body">
-      <div class="date">每周六更新</div>
-      <h3><a href="intl-report.html">国际每周热点</a></h3>
-      <p>过去一周的家用 3D 打印热点资讯，MakerWorld 国际区 + Printables 模型榜，YouTube / TikTok 模型与 DIY 热门视频。</p>
-      <div class="pts"><span class="chip">资讯</span><span class="chip">模型榜</span><span class="chip">视频</span></div>
-      <a class="src" href="intl-report.html">查看本期 →</a>
+      <div class="date">📅 2026-12-04</div>
+      <h3>拓竹年末大促开启：美国站打印机 199 美元起</h3>
+      <p>3D Printing Industry 12 月 4 日报道：拓竹年末大促 12 月 1 日开启、至 2027 年 1 月 5 日 08:00（UTC）结束，美国站桌面打印机 199 美元起，</p>
+      <div class="pts"><span class="chip">分区起价：加拿大 259 加元、欧盟 179 欧元、英国 139 英镑、</span><span class="chip">四款圣诞套装：A1 mini 配红绿 PLA Basic，</span><span class="chip">耗材活动：买 10 卷最高 35% 折扣且可叠加买 10 送 1（库存有限），</span></div>
+      <a class="src" href="https://3dprintingindustry.com/news/bambu-lab-launches-year-end-sale-with-3d-printers-starting-at-199-257708/" target="_blank" rel="noopener">来源 ↗</a>
     </div>
-  </article>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n02-futurewave.jpg" alt="无屏健身手环整条 SLS 打印：Futurewave 的 Lattice 概念" loading="lazy"><span class="tag">品牌动态</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>无屏健身手环整条 SLS 打印：Futurewave 的 Lattice 概念</h3>
+      <p>3D Printing Industry 12 月 4 日介绍比利时工作室 Futurewave 的 Lattice：一条用 SLS 以 TPU 一体打印的晶格腕带，装上无屏健身追踪器；</p>
+      <div class="pts"><span class="chip">结构卖点：整条腕带单一材料打印、无胶水无缝合，晶格透气省料，金色锁销固定，</span><span class="chip">功能不新：PPG 全天心率监测，触摸带上金属触点可测 ECG；</span><span class="chip">按人定制：数字几何可调晶格密度与贴合度、免逐码开模，单一材料也便于回收分类</span></div>
+      <a class="src" href="https://3dprintingindustry.com/news/futurewave-prints-a-screenless-fitness-tracker-band-257695/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n03-sensors.jpg" alt="自动调平靠不靠谱？接近传感器实测门道" loading="lazy"><span class="tag">实用玩法</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>自动调平靠不靠谱？接近传感器实测门道</h3>
+      <p>3DPrint.com 12 月 4 日以打印农场运营视角拆解自动调平：探针测的是触发点、不是耗材关心的真实间隙，温度、湿度、电压都会让触发点漂移；结论不是不用自动调平，而是要尊重每种传感器的边界。</p>
+      <div class="pts"><span class="chip">电感式只认金属：标称感应距离以低碳钢为准，不锈钢约 0.7 倍、</span><span class="chip">电容式能测玻璃、G10 等非金属，但水的介电常数约 80、空气约 1，</span><span class="chip">接触式探针（BLTouch 类）什么面都能碰，但探针会卡、会弯、撞头后会失准；</span></div>
+      <a class="src" href="https://3dprint.com/337910/how-proximity-sensors-enable-automated-build-plate-calibration/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n04-snapmaker.jpg" alt="Snapmaker 现在只卖两台机器：U1 与 Artisan" loading="lazy"><span class="tag">品牌动态</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>Snapmaker 现在只卖两台机器：U1 与 Artisan</h3>
+      <p>3DBite 12 月 4 日梳理 Snapmaker 现状：这家以三合一模块机起家的深圳公司已把未来押在四头换头机 U1 上，10 月 29 日停产 2.0 系列、J1/J1s 与 Ray 激光线；</p>
+      <div class="pts"><span class="chip">U1：270×270×270mm 开放式 CoreXY，</span><span class="chip">Artisan：双喷头打印 + 10W/40W 蓝激光 + 200W CNC 三…</span><span class="chip">停产安排：2.0、J1/J1s、Ray 不再生产、只卖库存，</span></div>
+      <a class="src" href="https://3dbite.com/snapmaker-company-and-lineup-explained/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n05-michaels.jpg" alt="创想进驻 Michaels：北美手工商店上架打印机" loading="lazy"><span class="tag">品牌动态</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-03</div>
+      <h3>创想进驻 Michaels：北美手工商店上架打印机</h3>
+      <p>3DPrint.com 12 月 3 日报道创想宣布：其 3D 打印机、扫描仪与耗材已进入北美部分 Michaels 门店；Michaels 在美国 49 个州与加拿大有 1300 多家店。</p>
+      <div class="pts"><span class="chip">渠道意义：把 3D 打印带进熟悉的手工零售环境，</span><span class="chip">品类范围：参与门店有精选打印机、扫描仪与耗材，具体型号与售价原文未列</span><span class="chip">创想口径：北美区域负责人称让 3D 打印更易被发现、更亲民是其使命，</span></div>
+      <a class="src" href="https://3dprint.com/338012/creality-arrives-at-michaels-bringing-3d-printing-to-makers-and-diy-creators/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n06-saturn.jpg" alt="Saturn 4 Ultra 12K 降到 279 英镑：冷房间更该买 16K" loading="lazy"><span class="tag">实用玩法</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-02</div>
+      <h3>Saturn 4 Ultra 12K 降到 279 英镑：冷房间更该买 16K</h3>
+      <p>3DBite 12 月 2 日以英国店价格算账：Saturn 4 Ultra 12K 用码后 279 英镑很香，但同体的 16K 版只贵 80 英镑且带加热料槽；</p>
+      <div class="pts"><span class="chip">12K 本体：10 寸 12K 屏、像素 19 微米，</span><span class="chip">16K 差异：屏 15120×6230（14×19 微米），</span><span class="chip">为什么加热更重要：树脂低于约 22°C 首层易粘不牢、出现条纹，</span></div>
+      <a class="src" href="https://3dbite.com/elegoo-saturn-4-ultra-12k-uk-price-worth-it/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n07-largeformat.jpg" alt="大尺寸 FDM 怎么选：88 升不到 400 英镑，代价在别处" loading="lazy"><span class="tag">实用玩法</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-01</div>
+      <h3>大尺寸 FDM 怎么选：88 升不到 400 英镑，代价在别处</h3>
+      <p>3DBite 12 月 1 日横评 2026 年大尺寸 FDM（英国价口径）：88 升成型空间已能 379 英镑买到，但大机器的账要算在占地、翘边、噪音与多日打印上；</p>
+      <div class="pts"><span class="chip">性价比极端：Anycubic Kobra 3 Max V2 为 420×420×…</span><span class="chip">省心路线：拓竹 H2S 为 340×320×340mm、65°C 主动加热仓、</span><span class="chip">大立方体：Sovol SV08 Max 为 500×500×500mm、</span></div>
+      <a class="src" href="https://3dbite.com/large-format-fdm-3d-printers-2026-uk-guide/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n08-pocketwatch.jpg" alt="能走的 3D 打印怀表：擒纵机构和游丝全是打的" loading="lazy"><span class="tag">实用玩法</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-30</div>
+      <h3>能走的 3D 打印怀表：擒纵机构和游丝全是打的</h3>
+      <p>Tom&amp;#x27;s Hardware 11 月 30 日报道创客 Lucas（Nerdy3D）自研的 3D 打印怀表：正常尺寸打不了，他把表放大到苹果大小，</p>
+      <div class="pts"><span class="chip">最难的是擒纵：把发条的势能变成稳定滴答，摆轮用螺丝微调，</span><span class="chip">续航口径：金属发条下整表可走约 40 分钟（作者在 Reddit 的说法），</span><span class="chip">表盘细节：指针与表盘用白色耗材，局部夜光耗材；只报时、无其他复杂功能，零件更少</span></div>
+      <a class="src" href="https://www.tomshardware.com/3d-printing/maker-designs-a-working-3d-printed-pocket-watch-packs-a-tunable-escapement-glow-in-the-dark-dial-and-clear-exhibition-windows" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n09-pp.jpg" alt="PP 耗材为什么没人打：粘不住床、还爱翘边" loading="lazy"><span class="tag">实用玩法</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-29</div>
+      <h3>PP 耗材为什么没人打：粘不住床、还爱翘边</h3>
+      <p>3DBite 11 月 29 日梳理聚丙烯（PP）耗材：它轻、韧、耐化学、能反复弯折不裂，却因表面能极低而几乎什么都不粘；原文基于多家厂商数据表与打印指南，参数为典型范围、非保证值。</p>
+      <div class="pts"><span class="chip">粘床靠同类：纹理 PEI 与裸玻璃通常失败，标准做法是在光面 PEI 上贴 PP…</span><span class="chip">翘边靠填充料：PP 结晶收缩大、角部易翘，碳纤/玻纤填充 PP 明显更稳，</span><span class="chip">参数各家不一：Prusa 建议喷嘴 220–270°C、热床 85–100°C，</span></div>
+      <a class="src" href="https://3dbite.com/what-is-polypropylene-pp-filament-why-so-few-print-it/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/n10-x3c.jpg" alt="P3C 拆机发现预留加热位：X3C 只是社区猜测" loading="lazy"><span class="tag">品牌动态</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-28</div>
+      <h3>P3C 拆机发现预留加热位：X3C 只是社区猜测</h3>
+      <p>makers101 11 月 28 日汇总社区拆机线索：P3C 机身左侧内壁有四个未用安装点、位置像预留给主动加热模块，加上拓竹 Wiki 曾出现「X3C」「AMS 3X」字样，</p>
+      <div class="pts"><span class="chip">P3C 的取舍：七工具换头、256mm 成型体积，无主动加热仓，</span><span class="chip">社区推演：按 P2S 到 X2D 的节奏，有人猜 X3C 在 P3C 后 6–1…</span><span class="chip">一条已辟谣：11 月 27 日流传的「X3D 5T」切片截图源自澳大利亚耗材品牌…</span></div>
+      <a class="src" href="https://makers101.com/bambu-lab-x3c-rumors-p3c-teardowns/" target="_blank" rel="noopener">来源 ↗</a>
+    </div>
+  </div>
 </div>
+<h2 class="sec"><span class="no">2</span>模型榜 · 本周热门（MakerWorld 国际区 + Printables）</h2>
+<div class="notice">ℹ <b>口径说明：</b>MakerWorld 无独立「周榜」页面，其官方热门（Trending）榜即平台「本周热度」的最接近口径。Printables 官方 Trending 榜默认近 30 天排序。两榜数据均为接口/页面实时抓取，快照时间见各子榜标题。Printables 网页版不暴露模型详情直链，卡片链接为作者主页 + 站内搜索入口。</div>
+
+<h3 style="font-size:16px;margin:18px 0 10px;color:#1565c0;">🇬🇧 MakerWorld 国际区 · Trending Top 12（快照 2026-12-05 08:59）</h3>
+<div class="mcard-grid">
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw01.jpg" alt="FloraGlow – Spiral Lotus LED Tealight Holder" loading="lazy"><span class="mrank">#1</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3705790-floraglow-spiral-lotus-led-tealight-holder" target="_blank" rel="noopener">FloraGlow – Spiral Lotus LED Tealight Holder</a></h4>
+      <div class="mstats"><span>⬇ 1,406</span><span>❤ 839</span><span>🖨 561</span></div>
+      <div class="mauthor">作者：3D Kev</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw02.jpg" alt="Shelf Support" loading="lazy"><span class="mrank">#2</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3697505-shelf-support" target="_blank" rel="noopener">Shelf Support</a></h4>
+      <div class="mstats"><span>⬇ 803</span><span>❤ 1,050</span><span>🖨 373</span></div>
+      <div class="mauthor">作者：3DRF.GR</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw03.jpg" alt="XXL Windowsill Winter Village for LED Tealights" loading="lazy"><span class="mrank">#3</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3689311-xxl-windowsill-winter-village-for-led-tealights" target="_blank" rel="noopener">XXL Windowsill Winter Village for LED Tealights</a></h4>
+      <div class="mstats"><span>⬇ 2,063</span><span>❤ 1,341</span><span>🖨 975</span></div>
+      <div class="mauthor">作者：3D2K</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw04.jpg" alt="Steal Christmas. Sip Coffee. Repeat (No AMS)" loading="lazy"><span class="mrank">#4</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3706064-steal-christmas-sip-coffee-repeat-no-ams" target="_blank" rel="noopener">Steal Christmas. Sip Coffee. Repeat (No AMS)</a></h4>
+      <div class="mstats"><span>⬇ 1,243</span><span>❤ 970</span><span>🖨 448</span></div>
+      <div class="mauthor">作者：krackO</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw05.jpg" alt="Snowflake collection 27 pcs." loading="lazy"><span class="mrank">#5</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3699368-snowflake-collection-27-pcs" target="_blank" rel="noopener">Snowflake collection 27 pcs.</a></h4>
+      <div class="mstats"><span>⬇ 1,919</span><span>❤ 547</span><span>🖨 912</span></div>
+      <div class="mauthor">作者：Epiq3D</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw06.jpg" alt="Spiky Clicky Ball 6X" loading="lazy"><span class="mrank">#6</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3706934-spiky-clicky-ball-6x" target="_blank" rel="noopener">Spiky Clicky Ball 6X</a></h4>
+      <div class="mstats"><span>⬇ 966</span><span>❤ 576</span><span>🖨 482</span></div>
+      <div class="mauthor">作者：Kong 3D</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw07.jpg" alt="Tool Holder - Universal" loading="lazy"><span class="mrank">#7</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3709960-tool-holder-universal" target="_blank" rel="noopener">Tool Holder - Universal</a></h4>
+      <div class="mstats"><span>⬇ 854</span><span>❤ 475</span><span>🖨 351</span></div>
+      <div class="mauthor">作者：VC_design</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw08.jpg" alt="【NO AMS】Victor von Doom（毁灭博士）" loading="lazy"><span class="mrank">#8</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3702540-no-ams-victor-von-doom-doctor-doom" target="_blank" rel="noopener">【NO AMS】Victor von Doom（毁灭博士）</a></h4>
+      <div class="mstats"><span>⬇ 840</span><span>❤ 745</span><span>🖨 151</span></div>
+      <div class="mauthor">作者：我是奶龙</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw09.jpg" alt="Jumping Frog" loading="lazy"><span class="mrank">#9</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3723578-jumping-frog" target="_blank" rel="noopener">Jumping Frog</a></h4>
+      <div class="mstats"><span>⬇ 910</span><span>❤ 299</span><span>🖨 522</span></div>
+      <div class="mauthor">作者：C47_3D</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw10.jpg" alt="Santa Claus with wedgie Christmas tree ornament" loading="lazy"><span class="mrank">#10</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3720104-santa-claus-with-wedgie-christmas-tree-ornament" target="_blank" rel="noopener">Santa Claus with wedgie Christmas tree ornament</a></h4>
+      <div class="mstats"><span>⬇ 777</span><span>❤ 331</span><span>🖨 383</span></div>
+      <div class="mauthor">作者：Hesic</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw11.jpg" alt="Rudolph Polo – 30 cm | AMS &amp; NO AMS Versions" loading="lazy"><span class="mrank">#11</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3717071-rudolph-polo-30-cm-ams-no-ams-versions" target="_blank" rel="noopener">Rudolph Polo – 30 cm | AMS &amp; NO AMS Versions</a></h4>
+      <div class="mstats"><span>⬇ 509</span><span>❤ 396</span><span>🖨 133</span></div>
+      <div class="mauthor">作者：Arcadium.3D</div>
+    </div>
+  </div>
+  <div class="mcard">
+    <div class="mimg"><img class="mimg-src" src="assets/img/intl-20261205/mw12.jpg" alt="Christmas Santa Hat Candy Box" loading="lazy"><span class="mrank">#12</span></div>
+    <div class="mbody">
+      <h4><a href="https://makerworld.com/en/models/3711984-christmas-santa-hat-candy-box" target="_blank" rel="noopener">Christmas Santa Hat Candy Box</a></h4>
+      <div class="mstats"><span>⬇ 605</span><span>❤ 384</span><span>🖨 242</span></div>
+      <div class="mauthor">作者：SW_Design</div>
+    </div>
+  </div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr01.jpg" alt="SolderMate - Fully 3D Printed Desk Soldering Companion" loading="lazy"></div>
+  <div class="mrank">#1</div>
+  <div class="mtitle">SolderMate - Fully 3D Printed Desk Soldering Companion</div>
+  <div class="mmeta">作者：Leonic · 发布 2026-11-04</div>
+  <div class="mstats">
+    <span>⬇ 5.9K</span>
+    <span>⭐ 4.6</span>
+    <span>❤ 2.1K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@leonic_4855504" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=SolderMate%20-%20Fully%203D%20Printed%20Desk%20Soldering%20Companion" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr02.jpg" alt="Silicone Cartridge Cap" loading="lazy"></div>
+  <div class="mrank">#2</div>
+  <div class="mtitle">Silicone Cartridge Cap</div>
+  <div class="mmeta">作者：VC Design · 发布 2026-10-25</div>
+  <div class="mstats">
+    <span>⬇ 10.5K</span>
+    <span>⭐ 5.0</span>
+    <span>❤ 2.5K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@VC_Design" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Silicone%20Cartridge%20Cap" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr03.jpg" alt="Gravity - Locking Towel Hanger | Auto-Locking" loading="lazy"></div>
+  <div class="mrank">#3</div>
+  <div class="mtitle">Gravity - Locking Towel Hanger | Auto-Locking</div>
+  <div class="mmeta">作者：klworx · 发布 2026-10-27</div>
+  <div class="mstats">
+    <span>⬇ 7K</span>
+    <span>⭐ 4.7</span>
+    <span>❤ 2K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@klworx" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Gravity%20-%20Locking%20Towel%20Hanger%20%7C%20Auto-Locking" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr04.jpg" alt="Cable Organizer" loading="lazy"></div>
+  <div class="mrank">#4</div>
+  <div class="mtitle">Cable Organizer</div>
+  <div class="mmeta">作者：VC Design · 发布 2026-11-01</div>
+  <div class="mstats">
+    <span>⬇ 8.4K</span>
+    <span>⭐ 5.0</span>
+    <span>❤ 1.6K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@VC_Design" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Cable%20Organizer" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr05.jpg" alt="Handi-Clamp" loading="lazy"></div>
+  <div class="mrank">#5</div>
+  <div class="mtitle">Handi-Clamp</div>
+  <div class="mmeta">作者：LoboCNC · 发布 2023-10-15</div>
+  <div class="mstats">
+    <span>⬇ 8.5K</span>
+    <span>⭐ 4.8</span>
+    <span>❤ 4.2K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@LoboCNC" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Handi-Clamp" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr06.jpg" alt="1300 Miniature People Low Poly - 8 Scales" loading="lazy"></div>
+  <div class="mrank">#6</div>
+  <div class="mtitle">1300 Miniature People Low Poly - 8 Scales</div>
+  <div class="mmeta">作者：José Pedro · 发布 2026-11-16</div>
+  <div class="mstats">
+    <span>⬇ 4.1K</span>
+    <span>⭐ 4.4</span>
+    <span>❤ 1.4K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@marjers" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=1300%20Miniature%20People%20Low%20Poly%20-%208%20Scales" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr07.jpg" alt="LED Noodle Earrings - cr1025 battery holder" loading="lazy"></div>
+  <div class="mrank">#7</div>
+  <div class="mtitle">LED Noodle Earrings - cr1025 battery holder</div>
+  <div class="mmeta">作者：BethFromAbove · 发布 2026-11-06</div>
+  <div class="mstats">
+    <span>⬇ 781</span>
+    <span>⭐ 3.0</span>
+    <span>❤ 1.3K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@BethFrmAbove_5352987" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=LED%20Noodle%20Earrings%20-%20cr1025%20battery%20holder" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr08.jpg" alt="Clean Storage Boxes | 16 Sizes" loading="lazy"></div>
+  <div class="mrank">#8</div>
+  <div class="mtitle">Clean Storage Boxes | 16 Sizes</div>
+  <div class="mmeta">作者：Moonyx · 发布 2026-11-10</div>
+  <div class="mstats">
+    <span>⬇ 4K</span>
+    <span>⭐ 5.0</span>
+    <span>❤ 1.3K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@Moonyx" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Clean%20Storage%20Boxes%20%7C%2016%20Sizes" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr09.jpg" alt="HOLECOPY v3 — Hole and Top-Edge Transfer Jig (new version)" loading="lazy"></div>
+  <div class="mrank">#9</div>
+  <div class="mtitle">HOLECOPY v3 — Hole and Top-Edge Transfer Jig (new version)</div>
+  <div class="mmeta">作者：Torii Creative Studio · 发布 2026-11-07</div>
+  <div class="mstats">
+    <span>⬇ 1.5K</span>
+    <span>⭐ 3.0</span>
+    <span>❤ 1.2K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@Allen_157997" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=HOLECOPY%20v3%20%E2%80%94%20Hole%20and%20Top-Edge%20Transfer%20Jig%20%28new%20version%29" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr10.jpg" alt="Battery Boxes | AA/AAA/9V/Button Cell and more!" loading="lazy"></div>
+  <div class="mrank">#10</div>
+  <div class="mtitle">Battery Boxes | AA/AAA/9V/Button Cell and more!</div>
+  <div class="mmeta">作者：Moonyx · 发布 2026-11-10</div>
+  <div class="mstats">
+    <span>⬇ 3.4K</span>
+    <span>⭐ 5.0</span>
+    <span>❤ 1.2K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@Moonyx" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Battery%20Boxes%20%7C%20AA/AAA/9V/Button%20Cell%20and%20more%21" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr11.jpg" alt="Modular Stackable Shelf Brackets – 3D Printed" loading="lazy"></div>
+  <div class="mrank">#11</div>
+  <div class="mtitle">Modular Stackable Shelf Brackets – 3D Printed</div>
+  <div class="mmeta">作者：GentleDesign · 发布 2026-10-23</div>
+  <div class="mstats">
+    <span>⬇ 2.4K</span>
+    <span>⭐ 5.0</span>
+    <span>❤ 1.6K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@GentleDesign" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Modular%20Stackable%20Shelf%20Brackets%20%E2%80%93%203D%20Printed" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+<div class="mcard">
+  <div class="mimg"><img src="assets/img/intl-20261205/pr12.jpg" alt="Custom Road-Legal Electric Car (3D Printed PETG + Carbon Fiber Body)" loading="lazy"></div>
+  <div class="mrank">#12</div>
+  <div class="mtitle">Custom Road-Legal Electric Car (3D Printed PETG + Carbon Fiber Body)</div>
+  <div class="mmeta">作者：Kevin Kuehn · 发布 2026-11-08</div>
+  <div class="mstats">
+    <span>⬇ 1.2K</span>
+    <span>⭐ —</span>
+    <span>❤ 1.1K</span>
+  </div>
+  <div class="mlink"><a href="https://www.printables.com/@KevinKuehn_3697265" target="_blank" rel="noopener">作者主页 ↗</a> · <a href="https://www.printables.com/search/models?q=Custom%20Road-Legal%20Electric%20Car%20%283D%20Printed%20PETG%20%2B%20Carbon%20Fiber%20Body%29" target="_blank" rel="noopener">站内搜索 ↗</a></div>
+</div>
+</div>
+
+<h2 class="sec"><span class="no">3</span>视频热点 · YouTube（模型 / DIY 热门）</h2>
+<div class="notice">ℹ <b>数据说明：</b>3D 打印频道近 30 天内的模型 / DIY 类视频，按真实播放量排序（yt-dlp 实测 view_count）。点击标题跳转至对应视频。</div>
+<div class="video-list">
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v01.jpg" alt="30 Hacks and Facts EVERY 3D Printer Should Know!" loading="lazy">
+    <div class="info">
+      <div class="t">🥇30 Hacks and Facts EVERY 3D Printer Should Know!</div>
+      <div class="meta">UP：Zack Freedman · 3周前 · 播放 632.3K</div>
+      <a href="https://www.youtube.com/watch?v=ct-n2lI0I9g" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v02.jpg" alt="Bambu Lab P3C Review: Half the Price, Almost as Good!" loading="lazy">
+    <div class="info">
+      <div class="t">🥈Bambu Lab P3C Review: Half the Price, Almost as Good!</div>
+      <div class="meta">UP：CNC Kitchen · 1周前 · 播放 518K</div>
+      <a href="https://www.youtube.com/watch?v=_JglpJQn95Q" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v03.jpg" alt="This Is NOT Your Average 3D Printer!" loading="lazy">
+    <div class="info">
+      <div class="t">🥉This Is NOT Your Average 3D Printer!</div>
+      <div class="meta">UP：3D Printing Nerd · 1周前 · 播放 414.5K</div>
+      <a href="https://www.youtube.com/watch?v=G2rIKvi0-MM" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v04.jpg" alt="Don&#x27;t make these 3D print design mistakes!" loading="lazy">
+    <div class="info">
+      <div class="t">Don't make these 3D print design mistakes!</div>
+      <div class="meta">UP：Maker's Muse · 3周前 · 播放 393K</div>
+      <a href="https://www.youtube.com/watch?v=KBkqJZ9JPc8" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v05.jpg" alt="The Prusa INDX Is a Mess… But I Love It!" loading="lazy">
+    <div class="info">
+      <div class="t">The Prusa INDX Is a Mess… But I Love It!</div>
+      <div class="meta">UP：CNC Kitchen · 2周前 · 播放 287K</div>
+      <a href="https://www.youtube.com/watch?v=uBuj87HsWt0" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v06.jpg" alt="The Threadless Ballscrew Mechanism" loading="lazy">
+    <div class="info">
+      <div class="t">The Threadless Ballscrew Mechanism</div>
+      <div class="meta">UP：Maker's Muse · 3周前 · 播放 239.8K</div>
+      <a href="https://www.youtube.com/watch?v=O6T0xFj_LAk" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v07.jpg" alt="Polymaker G-Flex: The PETG That Flexes Like TPU" loading="lazy">
+    <div class="info">
+      <div class="t">Polymaker G-Flex: The PETG That Flexes Like TPU</div>
+      <div class="meta">UP：3D Printing Nerd · 2周前 · 播放 236.5K</div>
+      <a href="https://www.youtube.com/watch?v=4k5TMPisGX4" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v08.jpg" alt="InfiMech MX Pro: The Cheapest 8-Toolhead 3D Printer Ever, $249 for 6 Toolheads, $499 for 8!" loading="lazy">
+    <div class="info">
+      <div class="t">InfiMech MX Pro: The Cheapest 8-Toolhead 3D Printer Ever, $249 for 6 Toolheads, $499 for 8!</div>
+      <div class="meta">UP：Aurora Tech · 3周前 · 播放 178.5K</div>
+      <a href="https://www.youtube.com/watch?v=hnxC7Mju5cI" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v09.jpg" alt="Bambu Lab P3C vs Snapmaker U1 - You HAVE to See This!" loading="lazy">
+    <div class="info">
+      <div class="t">Bambu Lab P3C vs Snapmaker U1 - You HAVE to See This!</div>
+      <div class="meta">UP：The 3D Printing Zone · 1周前 · 播放 162.7K</div>
+      <a href="https://www.youtube.com/watch?v=PQSbnUcVPO8" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v10.jpg" alt="Full Color 3D Printing! And It ACTUALLY Works! Flashforge CJ270" loading="lazy">
+    <div class="info">
+      <div class="t">Full Color 3D Printing! And It ACTUALLY Works! Flashforge CJ270</div>
+      <div class="meta">UP：Uncle Jessy · 2周前 · 播放 161.2K</div>
+      <a href="https://www.youtube.com/watch?v=S-IA6v1O2KM" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v11.jpg" alt="Bambu H3C CMYK + W IS MAGIC #3dprinting" loading="lazy">
+    <div class="info">
+      <div class="t">Bambu H3C CMYK + W IS MAGIC #3dprinting</div>
+      <div class="meta">UP：3D Printing Nerd · 4周前 · 播放 142.9K</div>
+      <a href="https://www.youtube.com/watch?v=m95h6v7DnbE" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v12.jpg" alt="I gave 3D prints hair... then tried to destroy them!" loading="lazy">
+    <div class="info">
+      <div class="t">I gave 3D prints hair... then tried to destroy them!</div>
+      <div class="meta">UP：Maker's Muse · 1周前 · 播放 96.1K</div>
+      <a href="https://www.youtube.com/watch?v=yY3ZyM7z6lk" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v13.jpg" alt="Does this printer design make sense?" loading="lazy">
+    <div class="info">
+      <div class="t">Does this printer design make sense?</div>
+      <div class="meta">UP：Made With Layers · 1周前 · 播放 94.6K</div>
+      <a href="https://www.youtube.com/watch?v=FwSnjR8ndwM" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v14.jpg" alt="I 3D printed running shoes on the Bambu Lab H3C!? ￼#bambulab #H3C #3dprinting @BambuLab" loading="lazy">
+    <div class="info">
+      <div class="t">I 3D printed running shoes on the Bambu Lab H3C!? ￼#bambulab #H3C #3dprinting @BambuLab</div>
+      <div class="meta">UP：The 3D Printing Zone · 3周前 · 播放 80.1K</div>
+      <a href="https://www.youtube.com/watch?v=F8GSNUYSFW0" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v15.jpg" alt="More Printheads, More Problems? The Reality of Tool-Changing 3D Printers" loading="lazy">
+    <div class="info">
+      <div class="t">More Printheads, More Problems? The Reality of Tool-Changing 3D Printers</div>
+      <div class="meta">UP：Ricky Impey · 3周前 · 播放 70.5K</div>
+      <a href="https://www.youtube.com/watch?v=jUVf9kahOCY" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v16.jpg" alt="Testing the Bambu P2S against the Competition! Which 3D Printer is the BEST???" loading="lazy">
+    <div class="info">
+      <div class="t">Testing the Bambu P2S against the Competition! Which 3D Printer is the BEST???</div>
+      <div class="meta">UP：Frankly Built · 2周前 · 播放 65.2K</div>
+      <a href="https://www.youtube.com/watch?v=iX2OEXkNp6s" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v17.jpg" alt="I Tested the 8-Color Infimech MX Pro: Here’s What Happened" loading="lazy">
+    <div class="info">
+      <div class="t">I Tested the 8-Color Infimech MX Pro: Here’s What Happened</div>
+      <div class="meta">UP：The 3D Printing Zone · 4天前 · 播放 49.6K</div>
+      <a href="https://www.youtube.com/watch?v=WSAWUzA0zMg" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v18.jpg" alt="Bambu Lab P3C Is Here! 7 Tools, Full-Color Prints &amp; Super-Soft TPU!" loading="lazy">
+    <div class="info">
+      <div class="t">Bambu Lab P3C Is Here! 7 Tools, Full-Color Prints &amp; Super-Soft TPU!</div>
+      <div class="meta">UP：BV3D: Bryan Vines · 1周前 · 播放 31.7K</div>
+      <a href="https://www.youtube.com/watch?v=J5E5JYFqmr4" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v19.jpg" alt="Filament Winder Tower | BigMacks3D | 3D Printing Ideas" loading="lazy">
+    <div class="info">
+      <div class="t">Filament Winder Tower | BigMacks3D | 3D Printing Ideas</div>
+      <div class="meta">UP：Prusa 3D · 2周前 · 播放 29.1K</div>
+      <a href="https://www.youtube.com/watch?v=J4dlVpRqhgA" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+  <div class="vcard">
+    <img src="assets/img/intl-20261205/v20.jpg" alt="FlashForge Creator 5: Four Toolheads, One Big Problem" loading="lazy">
+    <div class="info">
+      <div class="t">FlashForge Creator 5: Four Toolheads, One Big Problem</div>
+      <div class="meta">UP：BV3D: Bryan Vines · 3周前 · 播放 20.1K</div>
+      <a href="https://www.youtube.com/watch?v=xK6WXiFmy-Y" target="_blank" rel="noopener">观看 ↗</a>
+    </div>
+  </div>
+</div>
+<h2 class="sec"><span class="no">4</span>视频热点 · TikTok（模型 / DIY 热门）</h2>
+<div class="notice">⚠ <b>本期 TikTok 受限：</b>yt-dlp 的 TikTok 提取器已失效（站点功能被标记为 broken，返回「No working app info is available」），标签页与搜索页均无法采集真实视频数据。本期条数记 0，不编造视频、播放量或封面；待用户在自己浏览器登录/操作后采集。</div>
 
 <footer>
 每周热点 · 国内与国际分开更新 · 由 一言智造One3DP 每周六生成，配图存入站点本地</footer>
