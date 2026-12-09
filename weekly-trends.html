@@ -3,87 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每周趋势 · 2026-12-05 · 3D打印工作台</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<title>每周趋势 · 2026-11-28 ~ 2026-12-05 · 3D打印工作台</title>
 <style>
-:root{--bg:#f6f6f3;--surface:#fff;--ink:#141414;--muted:#8b8b84;--line:#deded7;--line-soft:#eaeae4;--accent:#e64b23;--accent-soft:#fceee9;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-body[data-theme="dark"]{--bg:#0e0e0d;--surface:#161615;--ink:#f2f2ed;--muted:#8d8d86;--line:#2c2c29;--line-soft:#232321;--accent:#ff6a3d;--accent-soft:#2a1811}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.topnav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
-.topnav .inner{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px;margin:0 auto;padding:0 40px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;white-space:nowrap}
-.logo .mark{width:22px;height:22px;border:2px solid var(--accent);display:inline-block;position:relative}
-.logo .mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--accent);opacity:.55}
-.navtabs{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
-.navtabs::-webkit-scrollbar{display:none}
-.navtabs a{font-size:13.5px;color:var(--muted);padding:6px 0;white-space:nowrap;position:relative}
-.navtabs a:hover,.navtabs a.active{color:var(--ink);font-weight:600}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:6px}
-.tbtn{width:26px;height:26px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--muted);font-size:12px;line-height:1}
-.tbtn.on{color:var(--accent);border-color:var(--accent)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px 40px}
-.page-hero{border-bottom:1px solid var(--ink);padding:46px 0 30px;margin-bottom:34px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.page-hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1.05}
-.page-hero .sub{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.8;max-width:820px}
-.page-hero .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pbtn{border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:600;padding:9px 15px;transition:.16s;white-space:nowrap}
-.pbtn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0 0 28px}
-.stats div{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
-.stats b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;font-family:var(--mono);color:var(--accent)}
-.stats span{font-size:11.5px;color:var(--muted);line-height:1.55;display:block;margin-top:6px}
-h2.sec{font-size:24px;font-weight:700;letter-spacing:-.035em;border-bottom:1px solid var(--ink);padding-bottom:12px;margin:42px 0 20px;display:flex;align-items:center;gap:12px}
-h2.sec .no{background:var(--accent);color:#fff;width:26px;height:26px;font-size:12px;font-family:var(--mono);display:inline-flex;align-items:center;justify-content:center;flex:none}
-h2.sec .note{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);font-family:var(--mono);letter-spacing:0}
-.lead{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--accent);padding:16px 20px;font-size:14px;color:var(--ink);margin-bottom:28px;line-height:1.9}
-.lead b{font-weight:700}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
-.grid3 > div{background:var(--surface);border:1px solid var(--line);padding:18px 20px;transition:border-color .16s;height:100%;display:flex;flex-direction:column}
-.grid3 > div:hover{border-color:var(--accent)}
-.grid3 h3{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.5;min-height:3em}
-.grid3 p{font-size:12.5px;color:var(--muted);line-height:1.75}
-.grid3 .k{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.5px;display:block;margin-bottom:8px}
-.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px;align-items:stretch}
-.trend{background:var(--surface);border:1px solid var(--line);padding:18px 20px;margin:0;display:flex;flex-direction:column;gap:8px;height:100%;transition:border-color .16s}
-.trend > div:last-child{display:flex;flex-direction:column;flex:1}
-.trend:hover{border-color:var(--accent)!important}
-.trend .idx{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);padding:2px 9px;justify-self:start;align-self:flex-start;letter-spacing:.5px}
-.trend h3{font-size:16px;font-weight:700;letter-spacing:-.03em;line-height:1.5;min-height:4.5em}
-.trend .meta{display:flex;gap:7px;flex-wrap:wrap;align-content:flex-start;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:2px 0 4px;letter-spacing:.2px;min-height:58px}
-.trend .meta span{background:var(--line-soft);border:1px solid var(--line);padding:2px 8px}
-.trend .meta .d{color:var(--accent);background:var(--accent-soft)}
-.trend p{font-size:13.3px;line-height:1.85}
-.trend .why{border-top:1px solid var(--line-soft);margin-top:2px;padding-top:10px;font-size:12.8px;line-height:1.8;color:var(--ink)}
-.trend .why b{color:var(--accent)}
-.trend .src{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line-soft);word-break:break-all}
-.trend .src a:hover{color:var(--accent);text-decoration:underline}
-.radar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.radar a{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);font-size:12.8px;align-items:baseline;transition:border-color .16s}
-.radar a:hover{border-color:var(--accent);background:var(--accent-soft)}
-.radar .dt{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);padding:2px 7px;flex:none}
-.radar .tx{color:var(--ink);line-height:1.75}
-.note-box{border:1px solid var(--line);border-left:2px solid var(--accent);background:var(--surface);padding:18px 22px;font-size:13px;color:var(--muted);line-height:1.9;margin-top:26px}
-footer{border-top:1px solid var(--ink);margin-top:70px;padding:26px 0 10px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.credit{text-align:center;color:var(--muted);font-size:11.5px;margin:18px auto 8px;line-height:1.9;font-family:var(--mono)}
-@media(max-width:1100px){
-  .trends,.radar{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:900px){
-  .grid3,.trends,.radar{grid-template-columns:1fr}
-  .trend{gap:8px}
-  .trend h3{min-height:0}
-  .trend .meta{min-height:0}
-  .grid3 h3{min-height:0}
-  .trend .idx{font-size:11px}
-  .topnav .inner{height:auto;flex-wrap:wrap;row-gap:4px;padding:12px 16px 8px}
-  .navtabs{order:3;width:100%;flex:none}
-  .wrap{padding:0 16px 30px}
-  .page-hero{padding:28px 0 22px}
-  .page-hero .acts{margin-left:0}
-}
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:15px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; }
+  .card .imgbox { height:170px; background:#eef1f4; position:relative; overflow:hidden; }
+  .card-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .tag { position:absolute; left:10px; top:10px; background:rgba(13,43,62,.85); color:#fff; font-size:12px; padding:2px 9px; border-radius:20px; }
+  .card .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { font-size:15px; line-height:1.4; }
+  .card .date { font-size:12px; color:var(--accent2); }
+  .card p { font-size:13px; color:var(--ink); }
+  .card .pts { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .card a.src { margin-top:6px; font-size:12px; color:var(--accent); text-decoration:none; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); }
+  .mcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:14px;}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s;}
+  .mcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10);}
+  .mimg{position:relative;height:150px;background:#eef1f4;}
+  .mimg-src{width:100%;height:100%;object-fit:cover;display:block;}
+  .mrank{position:absolute;left:8px;top:8px;background:rgba(13,43,62,.85);color:#fff;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .mbody{padding:11px 13px;display:flex;flex-direction:column;gap:7px;flex:1;}
+  .mbody h4{font-size:13.5px;line-height:1.4;min-height:38px;}
+  .mstats{display:flex;flex-wrap:wrap;gap:5px;}
+  .mstats span{font-size:11px;background:var(--blue-soft);color:var(--accent2);border:1px solid var(--line);padding:1px 7px;border-radius:12px;}
+  .mauthor{font-size:11.5px;color:var(--muted);margin-top:auto;}
+  .video-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .vcard { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; gap:12px; padding:12px; }
+  .vcard img { width:118px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .vcard .info { flex:1; min-width:0; }
+  .vcard .t { font-size:13px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .vcard .meta { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .vcard .meta b { color:var(--ink); }
+  .vcard a { color:var(--accent2); font-size:11.5px; text-decoration:none; }
+  .rank { background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-right:6px; }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .method { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:12.5px; color:var(--ink); margin-top:14px; }
+  .method b { color:var(--ink); }
+
+  /* 0912 additions: restricted stat + red notice, theme-aware */
+  .stat.restricted{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.6);}
+  .notice.red{background:#fdeceb;border:1px solid #f3c0bd;border-left:4px solid #e03131;color:#6b211e;}
+  body[data-theme="dark"] .notice.red{background:rgba(224,49,49,.15);border-color:rgba(224,49,49,.4);border-left-color:#f87171;color:#fca5a5;}
+
+  /* brand-color title blocks (replace photo placeholder when no real cover) */
+  .ph-img{width:100%;height:100%;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center;color:#fff;}
+  .ph-img .ph-cat{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);padding:2px 11px;border-radius:999px;white-space:nowrap;}
+  .ph-img .ph-title{font-size:15.5px;font-weight:800;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.28);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .ph-img.ph-m .ph-title{font-size:13px;-webkit-line-clamp:5;font-weight:700;}
+  .vcard .ph-v{width:118px;height:72px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;font-size:11px;font-weight:700;line-height:1.4;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+.review{border-left:3px solid #e64b23;padding:2px 0 2px 10px;margin:10px 0;font-size:14px;line-height:1.75}
+.review b{color:#e64b23}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-theme="light">
@@ -100,199 +131,90 @@ footer{border-top:1px solid var(--ink);margin-top:70px;padding:26px 0 10px;font-
       <a href="index.html#community">社区交流</a>
     </div>
     <div class="nav-right">
-      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式">☀</button>
-      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式">☾</button>
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
     </div>
   </div>
 </nav>
-
 <div class="wrap">
-  <div class="page-hero">
-    <div>
-      <h1>每周趋势</h1>
-      <div class="sub">近一周 · 每周更新 · 北京时间 UTC+8 · 覆盖窗口：2026-11-29 ~ 12-05<br>只看方向：本周 5 条硬件趋势 + 5 条模型趋势。与「国内 / 国际每周热点」互补——热点看数量，趋势看变化。</div>
-    </div>
-    <div class="acts">
-      <a class="pbtn" href="daily-report.html">国内每周热点 →</a>
-      <a class="pbtn" href="intl-report.html">国际每周热点 →</a>
-      <a class="pbtn" href="index.html">← 返回工作站</a>
-    </div>
-  </div>
+<header class="hero">
+  <h1>每周趋势</h1>
+  <div class="sub">覆盖窗口：2026-11-28 ~ 2026-12-05（近一周）· 每周六更新 · 北京时间 UTC+8</div>
+  <div class="statbar"><div class="stat"><b>2</b><span>硬件 / 软件点评</span></div><div class="stat"><b>2</b><span>模型点评</span></div></div>
+  <div class="btns"><a class="pbtn" href="weekly.html">每周热点 →</a><a class="pbtn" href="index.html">← 返回工作站</a></div>
+</header>
 
-  <div class="stats">
-    <div><b>860 亿元</b><span>2026 年中国增材制造产业规模预计（《报告》口径，2030 目标 1500 亿）</span></div>
-    <div><b>€1.5 亿</b><span>Stark Future 融资额（估值 €12 亿，欧洲首个电动摩托独角兽）</span></div>
-    <div><b>5 万件</b><span>AI 服务器金属 3D 打印液冷歧管累计订单（易加 × 特普创，厂商披露）</span></div>
-    <div><b>7,529</b><span>Printmas 2026 参赛模型数（一周 +2,100，12-11 截止）</span></div>
-  </div>
-
-  <div class="lead">本周一句话：<b>关键词是「从卖设备到用设备」——《中国增材制造产业发展报告(2026)》用 860 亿元规模和 1500 亿目标给行业定调，Stark Future 拿 €1.5 亿融资 + 华曙 FS4X 专用产线、液冷歧管破 5 万件、一汽装机 17 台把「金属量产」从口号变成订单；模型侧，AI 3D 半年吸金超 80 亿并密集迭代，Printables Awards 取消现金只送打印机、Nothing 耳机赛为「AI 作品该不该参赛」吵起来——工具和规则，正在同时被重写。</b></div>
-
-  <div class="grid3">
-    <div class="card"><span class="k">MAIN LINE 01</span><h3>判断换挡：从「卖设备」到「用设备」</h3><p>《中国增材制造产业发展报告(2026)》给出 860 亿元规模、2030 年 1500 亿目标，首次把「服务化」写进竞争主线，并明确未来 2~3 年是批产放量窗口——行业评价指标要从「卖了多少台」换成「打出了多少件、多少服务收入」。</p></div>
-    <div class="card"><span class="k">MAIN LINE 02</span><h3>金属量产三锚点：资本、订单、装机同周兑现</h3><p>Stark Future €1.5 亿融资绑定华曙 FS4X 专用产线、液冷歧管破 5 万件、一汽装机 17 台、东莞一炉 20 万件——「金属量产」从口号变成可核对的资本动作与订单数字，竞争重心从设备移到工艺包与验证体系。</p></div>
-    <div class="card"><span class="k">MAIN LINE 03</span><h3>工具与规则同时换挡</h3><p>AI 3D 半年吸金超 80 亿、迭代到「Agent 串起生成→可打印→切片」，Printables Awards 取消现金奖只送打印机、只奖免费原创，Nothing 耳机赛为「AI 作品该不该参赛」争吵——生成门槛越低，赛事与激励规则越要重写。</p></div>
-  </div>
-
-  <h2 class="sec"><span class="no">01</span>本周硬件趋势<span class="note">设备 · 材料 · 产能</span></h2>
-
-  <div class="trends">
-  <div class="trend card">
-    <div class="idx">01</div>
-    <div>
-      <h3>趋势判断换挡：《中国增材制造产业发展报告(2026)》——860 亿元规模、「从卖设备到用设备」</h3>
-      <div class="meta"><span class="d">11-26 发布 · 11-27~30 集中解读</span><span>产业报告</span><span>860 亿 · 2030 目标 1500 亿 · 出口额翻番</span></div>
-      <p>2026 增材制造大会（11-25~27 泸州）发布的《中国增材制造产业发展报告(2026)》本周（11-27~30 中新社/中证网/环球网/四川日报集中解读）披露完整判断：2020~2025 年产业规模由 208 亿增至 700 亿元、CAGR 约 27%、连续五年全球第二，预计 <b>2026 年约 860 亿元、2030 年突破 1500 亿元</b>；2025 年出口额 113.54 亿元（+39.1%）首破百亿，<b>2026 年前 10 个月出口额已达 175.3 亿元、同比翻番</b>。报告核心判断：全球竞争正<b>从「卖设备」转向「用设备」，服务化成为关键变量</b>；未来 2~3 年是批产放量的确定性窗口期、预计年均增速 20% 左右；建议政策从「给补贴」转向「给市场、给验证、给标准、给底座」。应用点名：折叠屏钛合金铰链规模量产、人形机器人灵巧手/传动件批量交付、低空经济零部件小批量装机。</p>
-      <div class="why"><b>为什么值得关注：</b>上期写的是产量 +85.9%、出口 681 万台（台数口径）；本周的增量是《报告》给出的<b>产业结构判断</b>——「服务化」四个字第一次写进官方产业报告的竞争主线，意味着行业评价指标要从「卖了多少台」换成「用这些台打出了多少件、多少服务收入」。「给市场、给验证、给标准、给底座」是对上期四川 147 项供需清单（给市场）的更高一层概括，可视为 2027 年政策工具的方向盘。风险项也首次被官方列入：产能与需求节奏匹配、出海合规、技术路线替代、现金流。</div>
-      <div class="src">来源：<a href="https://www.cs.com.cn/xwzx/01/2026/11/27/detail_2026112710055101.html" target="_blank" rel="noopener">中证网 11-27</a></div>
+<h2 class="sec"><span class="no">1</span>硬件 / 软件点评</h2>
+<div class="lead">本周只挑两个真正值得说的：全彩路线分家，扫描算力进手机。</div>
+<div class="grid">
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-02.webp" alt="全彩两条路线同周亮相：FA3D 走 FDM+UV，Lynxel 把喷头做成耗材" loading="lazy"><span class="tag">硬件 · 全彩</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>全彩两条路线同周亮相：FA3D 走 FDM+UV，Lynxel 把喷头做成耗材</h3>
+      <p>深圳迈造 FA3D 用 FDM 打白模、UV 喷头逐层喷 CMYK 即时固化，双头 4 嘴切换 1 秒级；宁波 Lynxel 全彩机众筹 $1,299（约 9000 元内），热发泡喷头 + 一次性墨盒约 €50、两周一换。</p>
+      <div class="review"><b>一言点评：</b>这周全彩的看点不是谁颜色更准，而是成型和上色彻底分家了。FA3D 保住 FDM 的强度和可装配，Lynxel 干脆把最容易堵、最贵的喷头变成耗材——堵了就换，不修。$1,299 直接打进多色 FDM 的价格带，拓竹、创想的多色方案要开始回答一个问题：用户要的是换料多色，还是真全彩？短板也明摆着：色彩管理还没做到所见即所得，手办文创先别急着下单，工程原型可以先试。</div>
+      <div class="pts"><span class="chip">FA3D：FDM 骨架 + UV 皮肤，1 秒切换</span><span class="chip">Lynxel：$1,299，喷头耗材化 €50/盒</span><span class="chip">共同短板：色彩管理未闭环</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183949-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
     </div>
   </div>
-
-  <div class="trend card">
-    <div class="idx">02</div>
-    <div>
-      <h3>金属量产里程碑：Stark Future 成欧洲首个电动摩托独角兽，绑定华曙 FS4X 专用产线</h3>
-      <div class="meta"><span class="d">11-29 VoxelMatters · 12-01 南极熊</span><span>金属 · 资本 + 产线</span><span>€1.5 亿 · 估值 €12 亿 · FS4X</span></div>
-      <p>VoxelMatters 11-29 报道、南极熊 12-01 跟进：西班牙电动车企 Stark Future 完成 <b>超 €1.5 亿股权融资、投前估值 €12 亿</b>（较 2025-09 的 €7.5 亿涨 60%），Highland Europe 领投、摩根士丹利 1GT 与 Axon 参与，成为欧洲首家独角兽电动摩托企业。融资公布次日即与华曙高科在 Formnext 签约：以多台 <b>FS4X</b> 金属 LPBF 系统建<b>专用系列量产线</b>，共同开发材料/参数—构建准备—热处理—精加工—质检—可追溯—验证全流程，目标替代传统工艺（部分零件减重 50%）。此前 2024 年起采用 FS721M-H-8-CAMS，KLINGA 项目已验证 1000+ 件钛件的可重复生产（单炉 248 小时 188 件、单件 &lt;80 分钟）。公司 2026 营收预计约 €1.5 亿（+30%）、EBIT 转正，占全球越野摩托市场 5%。</p>
-      <div class="why"><b>为什么值得关注：</b>这条把上周「从研发打样向批量生产延伸」的官方表述落成了<b>资本动作</b>——融资叙事不是「买台机器试试」，而是「融资建专用量产线」，且签约对象是国产金属机厂商。FS4X 的开放式架构允许按零件调参，正对应量产线上的工艺固化需求。VoxelMatters 的观察很到位：公告里大部分流程（热处理、精加工、质检、追溯）都与打印机本身无关——<b>金属 AM 的竞争重心已经从设备移到工艺包与验证体系</b>。</div>
-      <div class="src">来源：<a href="https://www.voxelmatters.com/?p=446789" target="_blank" rel="noopener">VoxelMatters 11-29</a></div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/news-01.jpg" alt="EXStar Mobile 上线：三维扫描的算力搬进手机" loading="lazy"><span class="tag">软件 · 扫描</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-04</div>
+      <h3>EXStar Mobile 上线：三维扫描的算力搬进手机</h3>
+      <p>先临智星 EINSTAR 移动端扫描应用 EXStar Mobile 双端上线，Rockit、EINSTAR 2、EZ GO 三款机型无线直连手机/平板，预览、采集、后处理全在移动端完成，复杂数据再导出 EXStar Hub。</p>
+      <div class="review"><b>一言点评：</b>扫描仪这两年拼线数、拼精度，这一步拼的是「少带一台电脑」。外勤扫描的真实痛点从来不是 0.01mm，是背着笔记本+电源+线缆爬现场。手机算力接管实时预览和拼接后，入门扫描的门槛从「配台好电脑」降到「掏出手机」——这对 Revopoint、创想的消费级扫描是直接压力。下一步就看移动端拼接质量和大场景稳定性，发布稿没给实测数据，先打个问号。</div>
+      <div class="pts"><span class="chip">三款机型无线直连，无需路由器</span><span class="chip">扫描—编辑—输出移动端闭环</span><span class="chip">待验证：拼接质量与大场景稳定性</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-183954-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
     </div>
   </div>
-
-  <div class="trend card">
-    <div class="idx">03</div>
-    <div>
-      <h3>金属 AM 的「真量产」三锚点：液冷歧管破 5 万件、一汽装机 17 台、一炉 20 万件</h3>
-      <div class="meta"><span class="d">12-02 / 12-04</span><span>金属 · 应用落地</span><span>5 万件 · 17 台 · 20 万件/炉</span></div>
-      <p>三个独立数字同一周出现——（1）易加增材（Eplus3D）× 特普创 12-04 披露：面向 <b>AI 服务器的金属 3D 打印液冷歧管累计订单达 50,000 件</b>，特普创 3 条线 15 台设备月产约 1,000 件、已追加采购 5 台，采用「大层厚」工艺提速并联合开发材料/参数/后处理以保气密性（厂商自述口径）；（2）中国一汽宣布<b>再增购 12 台 Stratasys F900、装机达 17 台</b>（南极熊 12-02）；（3）东莞粘结剂喷射（BJ）工厂实地探访：<b>一炉 20 万个金属小件</b>，另有面向 AI 的纯铜打印散热件（南极熊 12-04）。</p>
-      <div class="why"><b>为什么值得关注：</b>这三组数字分别对应金属 AM 最被看好的三个落地场景——<b>AI 算力散热、汽车、批量小件</b>。液冷歧管的关键不是「能打」，而是「5 万件的一致性」：内部流道一体化成形省掉分段钎焊，把泄漏隐患从生产检测前移到设计阶段——这是 3D 打印相对 CNC 的真正价值主张。一汽 17 台 F900 说明工业级 FDM 在汽车厂已从试制线进入稳定装机；一炉 20 万件则是 BJ 路线在「小件海量」场景的成本答案。三者共同支撑《报告》「2~3 年批产放量窗口」的判断，也都需按厂商自述口径看待。</div>
-      <div class="src">来源：<a href="https://news.qq.com/rain/a/20261204A0BK9000" target="_blank" rel="noopener">南极熊（腾讯新闻）12-04</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">04</div>
-    <div>
-      <h3>消费级全彩价格破位：Lynxel $1,299 把喷头做成耗材，FA3D 走 FDM+UV 同步上色</h3>
-      <div class="meta"><span class="d">12-01 南极熊 · 12-04 smzdm</span><span>消费级 · 新机</span><span>$1,299 · 喷头耗材化 · LMS</span></div>
-      <p>南极熊 Formnext 现场采访（12-01）：宁波百世达旗下 <b>Lynxel</b> 全彩整机众筹价 <b>$1,299（&lt;9000 元）</b>、单色主机 $999、全彩模块 $300，约为主流 UV 全彩机的 1/3~1/4。工艺为 LMS（分层覆膜立体光刻）：转印膜蘸树脂铺料、600dpi 线激光固化、<b>无树脂槽</b>，标称可处理 5 万 cP 粘度、极限 30 万 cP（厂商自述）；最激进的是用<b>热发泡喷头 + 一次性墨盒（约 €50、连续打印两周多一换）</b>，把最贵最娇贵的喷头变成耗材，从工作流里删掉堵头清洗。背后投资方为高瓴创投、静水湖创投（曾投 Snapmaker/ELEGOO/Polymaker）。同期深圳迈造 <b>FA3D</b> 推出 FDM 白模 + UV 逐层喷墨 CMYK 即时固化的复合工作站，双头 4 嘴架构、同材质多色与跨材质切换均 1 秒级，可在同一模型内组合 PLA/PETG/TPU；闪铸、黑格、INKERA 同台竞技。</p>
-      <div class="why"><b>为什么值得关注：</b>桌面全彩 2026 的核心变化是<b>成型与着色解耦</b>，各家从「改造喷头」转向「在成型之外另加一道上色」，Lynxel 更把售后黑洞（喷头）改造成耗材收入。$1,299 把入门门槛从四五千美元直接打到一千三——这是对多色 FDM 价格带的降维打击。<b>口径说明</b>：30 万 cP 粘度、色彩表现均为厂商/现场自述；现场团队坦言色彩管理仍在完善（切片显示 RGB、实打 CMYK，「所见非所得」未完全解决），工程原型可用、手办文创有硬伤；材料生态（是否有可调得好、价格合理的工程树脂跟进）是能否跑通的关键。</div>
-      <div class="src">来源：<a href="https://www.163.com/dy/article/LD33IDKG051186GP.html" target="_blank" rel="noopener">南极熊（网易号）12-01</a> / <a href="https://post.m.smzdm.com/p/a70goqoo" target="_blank" rel="noopener">什么值得买社区 12-02</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">05</div>
-    <div>
-      <h3>资本一周密集下注：红杉领投 Rangeview、汉邦激光 C 轮、加拿大补金属粉末产能</h3>
-      <div class="meta"><span class="d">11-30 / 12-02 / 12-04</span><span>产能 · 融资</span><span>$4,300 万 · C 轮 · CA$400 万</span></div>
-      <p>一周内多笔方向各异的融资/产能动作——（1）12-04 南极熊：加州精密铸造初创 <b>Rangeview 完成 $4,300 万 A 轮、红杉领投</b>，走「3D 打印陶瓷模具 + 机器人自动化 + 机器学习」旁路：打的是模具不是金属件，金属仍按传统浇注（免重新认证），新件从设计到投产压到数周，现有工厂订单<b>排满两年</b>；（2）11-30 汉邦激光（H3D）完成 <b>C 轮</b>，策源资本 + 成都科创投入股，注册资本增至 5,126 万元（前轮为 2022 年近 4 亿 A 轮、2024 年数亿 B 轮）；（3）12-02 加拿大政府给渥太华 <b>Equispheres CA$400 万</b>扩金属粉末产能；（4）12-02 印度 <b>Astrobase $7,500 万 A 轮</b>扩「大部分 3D 打印」的火箭发动机。</p>
-      <div class="why"><b>为什么值得关注：</b>这一周的资本动作共同说明两件事：其一，钱正在从「直接打印金属零件」的单一叙事里<b>分流到旁路工艺</b>——Rangeview 绕开金属 AM 在大尺寸高温合金件上的量产瓶颈，先解决模具与首件速度，是一条更务实的商业化路径，能否复制到第二第三座工厂是看点；其二，<b>国资与地方产业资本持续进场金属设备</b>（汉邦 C 轮），与加拿大、印度用政府资金补关键材料/航天产能形成全球对照——金属 AM 的产能竞争已经是国家层面的供应链议题。</div>
-      <div class="src">来源：<a href="https://dy.163.com/article/LDAE2H68051186GP.html" target="_blank" rel="noopener">南极熊（网易号）12-04</a></div>
-    </div>
-  </div>
-  </div>
-
-  <h2 class="sec"><span class="no">02</span>本周模型趋势<span class="note">平台 · 品类 · 玩法</span></h2>
-
-  <div class="trends">
-  <div class="trend card">
-    <div class="idx">01</div>
-    <div>
-      <h3>AI 3D 密集迭代 + 半年吸金超 80 亿：从「能生成」转向「进生产流程」</h3>
-      <div class="meta"><span class="d">12-02 / 12-04</span><span>AI · 建模工具</span><span>Seed3D 3.0 · Meshy 7.5 · 融资超 80 亿</span></div>
-      <p>12-04 钛媒体/定焦 One 长文梳理：12-02 即梦 AI 全球首发 <b>Seed3D 3.0</b>（多视角图片生成 3D，资产可直接接入 3D 导演台）；此前一周 VAST、Meshy、腾讯混元相继发布新一代模型——VAST Tripo <b>H3.5 Preview</b> 最高支持 500 万三角面（高精度几何），Meshy <b>7.5</b> 一次生成高模 + 低模并保留视觉细节、上线 3D Agent 对话建模，影眸 Rodin Gen-2.5 主打分件/局部重做/骨骼绑定。资本面：VAST、Meshy、影眸等半年累计融资<b>超 80 亿元</b>，VAST 估值 20 亿美元、Meshy 估值 15 亿美元且 ARR 破 1 亿美元；9 月 Meshy/Rodin/Tripo 网页月访问 1560 万/1010 万/1000 万。消费端同步：Meshy 接入 DeepSeek Harness（dsh 插件，聊天→文/图生 3D→纹理→格式转换→切片交接）、Hi3D「一张图直接出模」实测本周集中上线（smzdm 12-02 日报）。</p>
-      <div class="why"><b>为什么值得关注：</b>AI 3D 的评价标准正在从「能不能生成一个能转的模型」变成「<b>生成的东西能不能进实际生产流程</b>」——低模保细节、分件、骨骼绑定、Agent 拆解任务，都是在补「从生成到可打印/可用」这一段。对 3D 打印而言，最相关的增量是 Agent 化工具链：Meshy dsh 插件已经把「文/图生 3D → 可打印文件 → 切片交接」串成一条 Agent 命令流，零基础用户「不学 Blender 也能打」的门槛正在被抹平。但文章标题「等一个 Seedance 时刻」也是清醒结论：AI 3D 仍以专业创作市场为主、尚未出现大众级爆款，生成模型的<b>可打印性与尺寸精度依任务而变、导出后进切片前的修复环节目前省不掉</b>。</div>
-      <div class="src">来源：<a href="https://news.qq.com/rain/a/20261204A08KJQ00" target="_blank" rel="noopener">钛媒体·定焦 One（腾讯新闻）12-04</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">02</div>
-    <div>
-      <h3>Printables Awards 2026：取消现金奖、纯社区投票、只奖免费原创</h3>
-      <div class="meta"><span class="d">12-03 启动</span><span>平台政策 · 赛事</span><span>8 台 Prusa · 无评审团 · 免费原创</span></div>
-      <p>Prusa 12-03 开启第三届 Printables Awards：取消评审团、社区提名 + 社区投票决定一切；奖池 <b>$18,500+ 全部以硬件发放</b>——8 台 Prusa 打印机（Designer of the Year 与 Model of the Year 各得 5 头 XL+，Home &amp; Organization / Tools &amp; Workshop / Toys &amp; Games 三个品类各得 CORE One L+，另 3 台 CORE One+ 随机抽给投票者）。资格限制严格：仅 <b>2025-12-01~2026-11-30 首次发布、免费公开、非转载、无 NSFW/政治内容</b>的模型可参评。提名 12-03 起（每账号最多 5 模型 + 3 设计师），短名单 12-18、投票至 2027-01-19，获奖者 2027-02 底公布。</p>
-      <div class="why"><b>为什么值得关注：</b>这是本周模型侧最清晰的<b>平台政策变化</b>——对照上期 MakerWorld 生成器众筹包场、SnapFrames 做到 $27.5 万的「创作者变现」叙事，Printables 反向操作：取消 $10,000 现金大奖、把奖品全部换成打印机回流社区，并明确「只奖免费原创、禁付费墙」。这是一个立场选择：在平台争相用付费创作者计划抢供给的 2026 年，Printables 选择加固<b>免费模型公域飞轮</b>（免费模型驱动打印机销售，奖励再以硬件回到社区）。对创作者的现实含义：在 Printables 上，「持续稳定产出」比「单个爆款变现」更容易被这个奖项体系看见。</div>
-      <div class="src">来源：<a href="https://filamentfeed.com/article/printables-awards-2026-how-to-nominate-vote-december-2026" target="_blank" rel="noopener">FilamentFeed 12-03</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">03</div>
-    <div>
-      <h3>MakerWorld 赛事换挡：Printmas 冲到 7,529 件，创作者自办赛登场</h3>
-      <div class="meta"><span class="d">12-05 赛事页实抓</span><span>赛事 · 内容基建</span><span>7,529 件 · 一周 +2,100 · 12-11 截止</span></div>
-      <p>MakerWorld 赛事页实抓（12-05）：<b>Printmas 2026 Design Contest 已达 7,529 件、剩 7 天（12-11 截止）</b>，较上期 11-28 的 5,429 件一周净增约 2,100 件；页面显示累计 7,529 参赛 / 3,467 投稿者 / 419,013 浏览。同期赛制出现新形态——<b>「Hosted By Creators」创作者自办赛</b>开始出现：Jigs Design Challenge（@petesquared23 × @makewithmiles × @PhilMakesStuff_，12-03 起、38 天）、CyberBrick Truck Attachments &amp; Trailers（@Hodorious，剩 16 天）；官方常设赛 Master Challenge: Maker Watch（68 件、37 天，2026-11-26~2027-01-10）；Magnetic Levitation 剩 2 天收官（629 件）。</p>
-      <div class="why"><b>为什么值得关注：</b>三个增量信号：（1）Printmas 一周 +2,100 件再次印证「赛事即内容基建」——低奖金（$300 礼品卡）+ 高参赛量的飞轮仍在加速，12-11 的最终落点值得记；（2）<b>创作者自办赛</b>是平台把赛事组织权部分下放，赛事从平台运营工具变成创作者自增长工具，这与 Printables Awards「社区提名/投票」是同一方向的不同表达；（3）赛事档期已经排到 2027 年 1 月（Maker Watch），说明赛事正在从「节日脉冲」变成「常设内容排期」。</div>
-      <div class="src">来源：<a href="https://makerworld.com/en/contests" target="_blank" rel="noopener">MakerWorld 赛事页（2026-12-05 抓取）</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">04</div>
-    <div>
-      <h3>「下载/赞比」第五周：定制生成器登顶，官方模型首次进场</h3>
-      <div class="meta"><span class="d">12-05 首页实抓</span><span>MakerWorld 英文区</span><span>定制钥匙扣 104.2k / 14.7k（约 7:1）</span></div>
-      <p>MakerWorld 英文首页实抓（12-05，数字读序沿用校正后的「下载 / 点赞」）：<b>Custom Name Keychain Generator 104.2k / 14.7k（约 7:1）登顶</b>，Japandi Tray 67.4k / 16k、Cyber Slim Wallet 38.2k / 12.6k、F-15 Plane Kit Card 26.8k / 13.7k、Seamless Photo Box 20k / 13.8k、Vacuum Nozzle（Customizable）15k / 13k；<b>Bambu Lab Vernier Caliper 官方游标卡尺 21.4k / 6.7k</b> 首次出现在推荐位。反例（赞 &gt; 下载，观赏/致敬型）：Nintendo Switch Cartridges Bookshelf 3.4k / 8.8k、Mini Books 3.7k / 4.9k、Locomotive Building Toy 4.7k / 5.6k。众筹区同步换榜：MakerWorld <b>自营 Merch Collection $61,127</b> 居前（上周的 SnapFrames 已退出 Live 榜），PlayBook'd $75,332、Thermoforming factory $40,300，生成器类（CupGen $10,414 / City Model / Embosser Roller Studio）退居二线。</p>
-      <div class="why"><b>为什么值得关注：</b>比值阶梯本周出现两个新信号。其一，<b>参数化定制生成器第一次坐上市值榜首</b>（104.2k 下载、7:1）——结合上期「众筹区生成器包场」，定制生成器已从「创作者玩法」变成平台头部流量品类；其二，<b>官方模型（游标卡尺）进入推荐位</b>说明「打印机厂商自己做模型」正在成为常态，这既是对第三方创作者的补充，也是官方用模型定义机器能力的营销手段。众筹区从「生成器包场」回落到「平台自营 + 实体服务」居前，提示上周的生成器热潮可能已进入存量期——跟踪指标改为：生成器类在 Live 榜的金额占比能否回升过半。</div>
-      <div class="src">来源：<a href="https://makerworld.com/en" target="_blank" rel="noopener">MakerWorld 英文首页（2026-12-05 抓取）</a></div>
-    </div>
-  </div>
-
-  <div class="trend card">
-    <div class="idx">05</div>
-    <div>
-      <h3>AI 作品进赛事引发规则争议：Nothing 耳机配件赛收官，10 强投票起争执</h3>
-      <div class="meta"><span class="d">12-02 社区帖</span><span>社群 · 赛事规则</span><span>10 强点赞初筛 · AI 使用争议</span></div>
-      <p>Nothing 官方社区 12-02 帖：Headphone Accessory 3D 打印赛收官，官方从 MakerWorld <b>点赞最高的 10 件</b>中开放社区投票选 Community Favourite（Helmet by Cosplus、Cyber Sentinel Nothing Headphone Stand、Voronoi Hand、SoundStation、Tentacle 等），投票 12-03 15:00 GMT 截止。评论区出现公开分歧：用户 Nathanael_N 质疑「部分入围作品用了 AI、不该参赛」并另列他认为的优选；官方 Zac 回复该类别<b>纯粹按 MakerWorld 点赞数产生</b>，他提到的那几件会进入团队评选的其他奖项。</p>
-      <div class="why"><b>为什么值得关注：</b>这是「AI 建模普及 → 赛事评价体系失守」的第一个具象样本。当生成门槛被 Meshy/Seed3D 抹平，<b>「点赞数」这个赛事初筛指标本身就会激励 AI 批量投稿</b>——品牌方要么改规则（人工评审/标注 AI 使用），要么接受 AI 内容成为主流。Nothing 的回应（按点赞不变）实际上默认了前者不成立。这条与本周 AI 3D 融资潮（第 01 条）是一体两面：工具越强，规则越要跟着重写。跟踪点：下一个品牌官方赛是否会出现「AI 使用披露」条款。</div>
-      <div class="src">来源：<a href="https://nothing.community/d/65305-vote-for-your-favourite-3d-headphone-accessory" target="_blank" rel="noopener">Nothing 官方社区 12-02</a></div>
-    </div>
-  </div>
-  </div>
-
-  <h2 class="sec"><span class="no">03</span>本周雷达<span class="note">一句话速览</span></h2>
-  <div class="radar">
-    <a href="https://3dprint.com/338051/3d-systems-gets-9-million-order-for-sla-systems/" target="_blank" rel="noopener"><span class="dt">12-03</span><span class="tx">3D Systems 获 $900 万 SLA 系统订单（航空航天金属铸造用，预计 2027 H1 交付）——老牌厂商靠铸造链条拿单。</span></a>
-    <a href="https://www.nanjixiong.com/thread-183928-1-1.html" target="_blank" rel="noopener"><span class="dt">12-02</span><span class="tx">中国一汽再增购 12 台 Stratasys F900、装机达 17 台——汽车厂工业级 FDM 稳定装机。</span></a>
-    <a href="https://www.panda3dp.com/3dprint-170746-1-1.html" target="_blank" rel="noopener"><span class="dt">12-04</span><span class="tx">东莞一炉 20 万个金属件：粘结剂喷射（BJ）工厂实地探访，另有 AI 用纯铜散热件。</span></a>
-    <a href="https://www.panda3dp.com/3dprint-170752-1-1.html" target="_blank" rel="noopener"><span class="dt">12-04</span><span class="tx">EINSTAR 用手机替代现场电脑的移动 3D 扫描工作流——扫描仪继续向「去电脑化」演进。</span></a>
-    <a href="https://filamentfeed.com/article/mit-lucid-3d-printed-ultrasound-brain-implant-glioblastoma-december-2026" target="_blank" rel="noopener"><span class="dt">12-04</span><span class="tx">MIT LUCID：双光子打印 24 超声换能器阵列 + 蓝牙控释，把药物推入胶质母细胞瘤组织深处（组织体模与小鼠测试，未及人体）。</span></a>
-    <a href="https://www.panda3dp.com/3dprint-170742-1-1.html" target="_blank" rel="noopener"><span class="dt">11-30</span><span class="tx">汉邦激光（H3D）完成 C 轮，策源资本 + 成都科创投入股，注册资本增至 5,126 万元。</span></a>
-    <a href="https://3dprint.com/337934/ottawas-equispheres-gets-ca4m-from-canadian-government-for-metal-powders-capacity/" target="_blank" rel="noopener"><span class="dt">12-02</span><span class="tx">加拿大政府给 Equispheres CA$400 万扩金属粉末产能——西方「非中国关键材料源」继续加码。</span></a>
-    <a href="https://3dprint.com/338123/the-end-of-amt-and-what-comes-next/" target="_blank" rel="noopener"><span class="dt">12-04</span><span class="tx">英国后处理厂商 AMT（装机 900+ 套 / 40 国）进入破产管理——金属 AM 后处理环节开始洗牌。</span></a>
-    <a href="https://cj.sina.com.cn/articles/view/1747383115/6826f34b02003o1l9" target="_blank" rel="noopener"><span class="dt">12-06</span><span class="tx">京东 MALL 上海七宝店「3D 打印全民造物季」：Coser 兔娘穿全套 3D 打印装备，多品牌多头机现场体验——消费级营销走向大众场景。</span></a>
-  </div>
-
-  <h2 class="sec"><span class="no">04</span>下周看点<span class="note">12-06 ~ 12-12</span></h2>
-  <div class="radar">
-    <a href="https://makerworld.com/en/contests" target="_blank" rel="noopener"><span class="dt">12-06</span><span class="tx">Master Challenge: Magnetic Levitation 收官（当前 629 件）——验证收官件数；京东上海七宝店「全民造物季」线下活动落地效果。</span></a>
-    <a href="https://makerworld.com/en/contests" target="_blank" rel="noopener"><span class="dt">12-11/12</span><span class="tx">Printmas 2026 大赛截止（当前 7,529 件）——验证「赛事即内容基建」的纪录最终落点；下期写窗口注意与本期去重。</span></a>
-    <a href="https://www.panda3dp.com/3dprint-170743-1-1.html" target="_blank" rel="noopener"><span class="dt">12-11</span><span class="tx">深圳 3D 打印材料与技术论坛（金发科技/中科三维/远铸智能等，议题含桌面 FDM 2027 趋势、人形机器人与低空经济应用）——观察材料端对全彩/多头路线的响应速度。</span></a>
-    <a href="https://filamentfeed.com/article/printables-awards-2026-how-to-nominate-vote-december-2026" target="_blank" rel="noopener"><span class="dt">12-17</span><span class="tx">Printables Awards 2026 提名截止（12-03 启动）——跟踪免费原创模型的提名分布与创作者自组织情况；投票延至 2027-01-19。</span></a>
-    <a href="https://www.163.com/dy/article/LD33IDKG051186GP.html" target="_blank" rel="noopener"><span class="dt">中旬</span><span class="tx">Lynxel / FA3D 全彩机众筹进度与首批实测口碑，$1,299 能否兑现、RGB-CMYK 色差与材料生态短板是否被解决。</span></a>
-    <a href="https://www.cs.com.cn/xwzx/01/2026/11/27/detail_2026112710055101.html" target="_blank" rel="noopener"><span class="dt">月度数据</span><span class="tx">11 月产量/出口数据是否延续 10 月 +85.9% 的增速；观察《报告》「服务化」判断能否被后续数据验证。</span></a>
-  </div>
-
-  <div class="note-box">
-    <b>阅读说明：</b>本栏目为「每周趋势」，每周六 09:00 更新，只保留能改变判断的信息：硬件侧看设备架构、材料突破与产能落地；模型侧看平台政策、品类轮动与玩法变化。条目均为公开可查信息，厂商自述与众筹早鸟价口径已标注；与「国内 / 国际每周热点」的差别是——热点追求覆盖率，趋势只做筛选与判断。<br>
-    往期日报与周报（2026-09 ~ 11-15）仍保留在 <a href="history.html" style="color:var(--accent)">历史归档</a>。
-  </div>
-
-  <footer>
-    <span>每周趋势 · 2026-12-05 · 第 06 期</span>
-    <span>作者：一言智造 One3DP · 数据来自公开报道与页面实抓</span>
-  </footer>
-  <div class="credit">覆盖窗口 2026-11-29 ~ 12-05 · 北京时间 UTC+8 · 每周六 09:00 更新</div>
 </div>
 
+<h2 class="sec"><span class="no">2</span>模型点评</h2>
+<div class="lead">国内榜和国际榜的第一名，正好照出两种完全不同的用户口味。</div>
+<div class="grid">
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261205/mw-01.webp" alt="猫猫不倒翁登顶国内榜：下载 1.06 万，情绪小物统治桌面" loading="lazy"><span class="tag">模型 · 国内榜 #1</span></div>
+    <div class="body">
+      <div class="date">📅 2026-12-05 快照</div>
+      <h3>猫猫不倒翁登顶国内榜：下载 1.06 万，情绪小物统治桌面</h3>
+      <p>MakerWorld 国内区本周热门第一是菜包包菜的「猫猫不倒翁」，下载 10.6k、点赞 2.1k，压过一众功能件和工具类模型。</p>
+      <div class="review"><b>一言点评：</b>国内榜的规律越来越清楚：能让人顺手打一个放桌上的小东西，比结构多精妙更重要。不倒翁不用支撑、不挑材料、失败率低，还自带「推一下」的互动——这种模型吃的是碎片打印时间。想冲榜的作者别只卷结构复杂度，先想清楚用户打完放哪、给谁看。功能件不是没市场，是传播半径天生小一圈。</div>
+      <div class="pts"><span class="chip">下载 10.6k · 点赞 2.1k</span><span class="chip">作者：菜包包菜</span><span class="chip">低门槛 + 互动感 = 榜单密码</span></div>
+      <a class="src" href="https://makerworld.com.cn/zh/models/3277186-mao-mao-bu-dao-weng" target="_blank" rel="noopener">模型页 ↗</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261205/mw01.jpg" alt="FloraGlow 莲花灯拿下国际榜第一：灯具是模型站的硬通货" loading="lazy"><span class="tag">模型 · 国际榜 #1</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-29 发布</div>
+      <h3>FloraGlow 莲花灯拿下国际榜第一：灯具是模型站的硬通货</h3>
+      <p>MakerWorld 国际区 Trending 第一是 3D Kev 的 FloraGlow 螺旋莲花 LED 茶蜡灯罩，下载 1,406、点赞 839、打印 561，发布不到一周登顶。</p>
+      <div class="review"><b>一言点评：</b>国际榜和国内榜正好镜像：国内爱情绪小物，国际爱「打出来就能用」的氛围件。灯罩这类模型同时满足三件事——半透明材料显高级、拍照出片、送人不出错，打印量 561 说明下载的人真打了，不是只收藏。想做海外向模型，灯具、收纳、桌面氛围件这条线，比手办更稳。</div>
+      <div class="pts"><span class="chip">下载 1,406 · 点赞 839 · 打印 561</span><span class="chip">作者：3D Kev</span><span class="chip">功能 + 氛围 + 可送人</span></div>
+      <a class="src" href="https://makerworld.com/en/models/3705790-floraglow-spiral-lotus-led-tealight-holder" target="_blank" rel="noopener">模型页 ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+每周趋势 · 覆盖窗口 2026-11-28 ~ 2026-12-05 · 只挑重要的点评，硬件/软件 2 条 + 模型 2 条<br>由 一言智造One3DP 每周六生成</footer>
+</div>
+<div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
+  <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
 (function(){
-  var KEY='one3dp_theme';
-  function apply(t){document.body.dataset.theme=t;document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});try{localStorage.setItem(KEY,t);}catch(e){}}
-  document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.t);});});
-  try{var v=localStorage.getItem(KEY);if(v)apply(v);}catch(e){}
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
 })();
 </script>
 <script src="assets/site.js"></script>
