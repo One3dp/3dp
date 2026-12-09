@@ -48,6 +48,7 @@
             '<a href="' + base + 'index.html#workspace">首页总览</a>' +
             '<a href="' + base + 'daily-hotspots.html">热点资讯</a>' +
             '<a href="' + base + 'new3dp.html">New3DP</a>' +
+            '<a href="' + base + 'blog.html">一言3D汇</a>' +
             '<a href="' + base + 'history.html">历史归档</a>' +
             '<a href="' + base + 'price-calculator.html">报价计算器</a>' +
             '<a href="' + base + 'filament-guide.html">耗材资料</a>' +
