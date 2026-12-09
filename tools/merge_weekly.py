@@ -214,6 +214,13 @@ def main():
     d_secs = [balance(s) for s in d_secs]
     _, i_secs = sections(intl)
     i_secs = [balance(transform_intl_section(s)) for s in i_secs]
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", intl.split("</title>")[0])
+    if m:
+        from datetime import date, timedelta
+        end = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        window = f"{(end - timedelta(days=7)).isoformat()} ~ {end.isoformat()}"
+    else:
+        window = "近一周"
     d_count = sum(daily.count(f'class="{c}"') for c in ("card", "mcard", "vcard"))
     i_count = sum(intl.count(f'class="{c}"') for c in ("card", "mcard", "vcard"))
     page = f"""<!DOCTYPE html>
@@ -231,7 +238,7 @@ def main():
 <div class="wrap">
 <header class="hero">
   <h1>每周热点</h1>
-  <div class="sub">家用 / 消费级 3D 打印 · 每周六更新 · 北京时间 UTC+8 · 国内与国际分开看</div>
+  <div class="sub">覆盖窗口：{window}（近一周）· 家用 / 消费级 3D 打印 · 每周六更新 · 北京时间 UTC+8 · 国内与国际分开看</div>
   <div class="statbar"><div class="stat"><b>{d_count}</b><span>国内条目（动态 · 模型榜 · 视频）</span></div><div class="stat"><b>{i_count}</b><span>国际条目（资讯 · 模型榜 · 视频）</span></div></div>
   <div class="btns"><a class="pbtn" href="index.html">← 返回工作站</a></div>
 </header>
