@@ -45,13 +45,13 @@
             '<span class="ws-en">ONE3DP</span>' +
           '</a>' +
           '<nav class="ws-nav" aria-label="主导航">' +
-            '<a href="' + base + 'index.html#workspace">首页总览</a>' +
-            '<a href="' + base + 'daily-hotspots.html">热点资讯</a>' +
-            '<a href="' + base + 'new3dp.html">New3DP</a>' +
+            '<a href="' + base + 'weekly.html">每周热点</a>' +
+            '<a href="' + base + 'weekly-trends.html">每周趋势</a>' +
             '<a href="' + base + 'blog.html">一言3D汇</a>' +
-            '<a href="' + base + 'history.html">历史归档</a>' +
-            '<a href="' + base + 'price-calculator.html">报价计算器</a>' +
-            '<a href="' + base + 'filament-guide.html">耗材资料</a>' +
+            '<a href="' + base + 'new3dp.html">新机速测</a>' +
+            '<a href="' + base + 'index.html#tools">打印工具</a>' +
+            '<a href="' + base + 'index.html#resources">资源中心</a>' +
+            '<a href="' + base + 'index.html#community">社区交流</a>' +
           '</nav>' +
           '<div class="ws-actions">' +
             '<button class="ws-btn" id="wsThemeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>' +
