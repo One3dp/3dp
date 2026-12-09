@@ -3,116 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New3DP · 2026-11-27 · 3D打印工作台</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<title>新机速测 · 3D打印工作台</title>
 <style>
-:root{--bg:#f6f6f3;--surface:#fff;--ink:#141414;--muted:#8b8b84;--line:#deded7;--line-soft:#eaeae4;--accent:#e64b23;--accent-soft:#fceee9;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
-body[data-theme="dark"]{--bg:#0e0e0d;--surface:#161615;--ink:#f2f2ed;--muted:#8d8d86;--line:#2c2c29;--line-soft:#232321;--accent:#ff6a3d;--accent-soft:#2a1811}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.topnav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
-.topnav .inner{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px;margin:0 auto;padding:0 40px}
-.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;white-space:nowrap}
-.logo .mark{width:22px;height:22px;border:2px solid var(--accent);display:inline-block;position:relative}
-.logo .mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--accent);opacity:.55}
-.navtabs{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
-.navtabs::-webkit-scrollbar{display:none}
-.navtabs a{font-size:13.5px;color:var(--muted);padding:6px 0;white-space:nowrap;position:relative}
-.navtabs a:hover,.navtabs a.active{color:var(--ink);font-weight:600}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:6px}
-.tbtn{width:26px;height:26px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--muted);font-size:12px;line-height:1}
-.tbtn.on{color:var(--accent);border-color:var(--accent)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px 40px}
-.page-hero{border-bottom:1px solid var(--ink);padding:46px 0 30px;margin-bottom:34px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.page-hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1.05}
-.page-hero .sub{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.8;max-width:820px}
-.page-hero .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.pbtn{border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:600;padding:9px 15px;transition:.16s;white-space:nowrap}
-.pbtn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.herofig{margin:0 0 30px}
-.herofig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px}
-.herofig figcaption{margin-top:8px;font-size:12px;color:var(--muted)}
-.stats{display:flex;gap:0;margin:0 0 30px;border:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
-.stats div{flex:1;min-width:150px;padding:16px 20px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:none}
-.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-family:var(--mono)}
-.stats span{font-size:11.5px;color:var(--muted)}
-h2.sec{font-size:24px;font-weight:700;letter-spacing:-.035em;border-bottom:1px solid var(--ink);padding-bottom:12px;margin:42px 0 20px;display:flex;align-items:center;gap:12px}
-h2.sec .no{background:var(--accent);color:#fff;width:26px;height:26px;font-size:12px;font-family:var(--mono);display:inline-flex;align-items:center;justify-content:center;flex:none}
-h2.sec .note{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);font-family:var(--mono);letter-spacing:0}
-.lead{border-left:2px solid var(--accent);padding:2px 0 2px 18px;font-size:14.5px;color:var(--ink);margin-bottom:26px;line-height:1.9}
-.lead b{font-weight:700}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--surface);margin-bottom:34px}
-.grid3 > div{padding:20px 22px;border-right:1px solid var(--line)}
-.grid3 > div:last-child{border-right:none}
-.grid3 h3{font-size:14px;font-weight:700;margin-bottom:6px}
-.grid3 p{font-size:12.5px;color:var(--muted);line-height:1.75}
-.grid3 .k{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.5px;display:block;margin-bottom:8px}
-.ptable{width:100%;border:1px solid var(--line);background:var(--surface);border-collapse:collapse;margin-bottom:14px;font-size:13.5px;line-height:1.75}
-.ptable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--ink);white-space:nowrap}
-.ptable td{padding:12px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-.ptable tr:last-child td{border-bottom:none}
-.ptable td.n{font-family:var(--mono);color:var(--muted);white-space:nowrap}
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:15px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; }
+  .card .imgbox { height:170px; background:#eef1f4; position:relative; overflow:hidden; }
+  .card-img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card .tag { position:absolute; left:10px; top:10px; background:rgba(13,43,62,.85); color:#fff; font-size:12px; padding:2px 9px; border-radius:20px; }
+  .card .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { font-size:15px; line-height:1.4; }
+  .card .date { font-size:12px; color:var(--accent2); }
+  .card p { font-size:13px; color:var(--ink); }
+  .card .pts { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .card a.src { margin-top:6px; font-size:12px; color:var(--accent); text-decoration:none; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); }
+  .mcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:14px;}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s;}
+  .mcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10);}
+  .mimg{position:relative;height:150px;background:#eef1f4;}
+  .mimg-src{width:100%;height:100%;object-fit:cover;display:block;}
+  .mrank{position:absolute;left:8px;top:8px;background:rgba(13,43,62,.85);color:#fff;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
+  .mbody{padding:11px 13px;display:flex;flex-direction:column;gap:7px;flex:1;}
+  .mbody h4{font-size:13.5px;line-height:1.4;min-height:38px;}
+  .mstats{display:flex;flex-wrap:wrap;gap:5px;}
+  .mstats span{font-size:11px;background:var(--blue-soft);color:var(--accent2);border:1px solid var(--line);padding:1px 7px;border-radius:12px;}
+  .mauthor{font-size:11.5px;color:var(--muted);margin-top:auto;}
+  .video-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+  .vcard { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; gap:12px; padding:12px; }
+  .vcard img { width:118px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .vcard .info { flex:1; min-width:0; }
+  .vcard .t { font-size:13px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .vcard .meta { font-size:11.5px; color:var(--muted); margin-top:4px; }
+  .vcard .meta b { color:var(--ink); }
+  .vcard a { color:var(--accent2); font-size:11.5px; text-decoration:none; }
+  .rank { background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-right:6px; }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .method { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:12.5px; color:var(--ink); margin-top:14px; }
+  .method b { color:var(--ink); }
+
+  /* 0912 additions: restricted stat + red notice, theme-aware */
+  .stat.restricted{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.6);}
+  .notice.red{background:#fdeceb;border:1px solid #f3c0bd;border-left:4px solid #e03131;color:#6b211e;}
+  body[data-theme="dark"] .notice.red{background:rgba(224,49,49,.15);border-color:rgba(224,49,49,.4);border-left-color:#f87171;color:#fca5a5;}
+
+  /* brand-color title blocks (replace photo placeholder when no real cover) */
+  .ph-img{width:100%;height:100%;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center;color:#fff;}
+  .ph-img .ph-cat{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);padding:2px 11px;border-radius:999px;white-space:nowrap;}
+  .ph-img .ph-title{font-size:15.5px;font-weight:800;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.28);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  .ph-img.ph-m .ph-title{font-size:13px;-webkit-line-clamp:5;font-weight:700;}
+  .vcard .ph-v{width:118px;height:72px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;font-size:11px;font-weight:700;line-height:1.4;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+.ptable{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 20px}
+.ptable th,.ptable td{border:1px solid rgba(128,128,128,.35);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.6}
+.ptable th{font-weight:700}
 .ptable td.item{font-weight:700;white-space:nowrap}
-.tag{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:1px 6px;margin-left:6px;vertical-align:1px}
-.src{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.opp{color:var(--accent);font-weight:600}
-.trend{background:var(--surface);border:1px solid var(--line);padding:24px 26px;margin-bottom:14px;display:grid;grid-template-columns:56px 1fr;gap:20px}
-.trend .idx{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--line);letter-spacing:-.04em;line-height:1}
-.trend h3{font-size:19.5px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
-.trend .meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted);margin:9px 0 12px;letter-spacing:.2px}
-.trend .meta .d{color:var(--accent)}
-.trend p{font-size:14px;line-height:1.9}
-.trend .why{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:13.5px;line-height:1.85}
-.trend .why b{color:var(--accent)}
-.note-box{border:1px solid var(--line);border-left:2px solid var(--accent);background:var(--surface);padding:18px 22px;font-size:13px;color:var(--muted);line-height:1.9;margin-top:26px}
-.log{border:1px solid var(--line);background:var(--surface)}
-.log div{display:flex;gap:16px;padding:13px 20px;border-bottom:1px solid var(--line-soft);font-size:13.5px;align-items:baseline}
-.log div:last-child{border-bottom:none}
-.log .dt{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:110px}
-footer{border-top:1px solid var(--ink);margin-top:70px;padding:26px 0 10px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.credit{text-align:center;color:var(--muted);font-size:11.5px;margin:18px auto 8px;line-height:1.9;font-family:var(--mono)}
-@media(max-width:900px){
-  .grid3{grid-template-columns:1fr}
-  .grid3 > div{border-right:none;border-bottom:1px solid var(--line)}
-  .trend{grid-template-columns:1fr;gap:8px}
-  .trend .idx{font-size:16px}
-  .topnav .inner{height:auto;flex-wrap:wrap;row-gap:4px;padding:12px 16px 8px}
-  .navtabs{order:3;width:100%;flex:none}
-  .wrap{padding:0 16px 30px}
-  .page-hero{padding:28px 0 22px}
-  .page-hero .acts{margin-left:0}
-  .ptable{display:block;overflow-x:auto}
-}
-
-.modeltabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}
-.modeltabs a{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;padding:9px 14px}
-.modeltabs a:hover{border-color:var(--ink)}
-.modelhead{margin:56px 0 22px;border-top:2px solid var(--ink);padding-top:22px}
-.modeltag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.5px;display:block;margin-bottom:8px}
-.modelhead h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.modelhead p{font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:10px;max-width:880px}
-h2.sec .no{width:auto;min-width:26px;padding:0 6px}
-
-.machine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:0 0 34px}
-.mcard{display:block;border:1px solid var(--line);background:var(--surface);overflow:hidden}
-.mcard:hover{border-color:var(--ink)}
-.mcard img{width:100%;height:260px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
-.mcard .body{padding:20px 22px}
-.mcard .top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
-.mcard .brand{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.5px}
-.mcard .status{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent);padding:2px 7px;white-space:nowrap}
-.mcard h2{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.mcard p{font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:10px}
-.mstats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin:16px 0}
-.mstats div{border-top:1px solid var(--line-soft);padding-top:8px}
-.mstats b{display:block;font-family:var(--mono);font-size:15px;letter-spacing:-.02em}
-.mstats span{font-size:11.5px;color:var(--muted)}
-.mcard .verdict{border-left:2px solid var(--accent);padding-left:12px;font-size:13.5px;line-height:1.85}
-.mcard .cta{margin-top:16px;font-weight:700;color:var(--accent);font-size:13.5px}
-@media(max-width:900px){.machine-grid{grid-template-columns:1fr}.mcard img{height:220px}}
+.log{display:grid;gap:8px;font-size:14px;line-height:1.7;margin-bottom:20px}
+.log .dt{font-weight:700;margin-right:10px;white-space:nowrap}
+.notice{font-size:13px;line-height:1.8;opacity:.85;margin:14px 0}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-theme="light">
@@ -129,72 +136,47 @@ h2.sec .no{width:auto;min-width:26px;padding:0 6px}
       <a href="index.html#community">社区交流</a>
     </div>
     <div class="nav-right">
-      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式">☀</button>
-      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式">☾</button>
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
     </div>
   </div>
 </nav>
-
 <div class="wrap">
-  <div class="page-hero">
-    <div>
-      <h1>New3DP</h1>
-      <div class="sub">新机器介绍与评测入口 · 机器卡片跳转子页面 · 持续更新 · 北京时间<br>每台机器一张卡片：定位、价格、关键规格和评测结论先看卡片，优缺点与实测细节进子页面。当前版本 v2.1 · 2026-11-27。</div>
+<header class="hero">
+  <h1>新机速测</h1>
+  <div class="sub">新机器介绍与评测入口 · 每台机器一张卡片 · 持续更新 · 北京时间</div>
+  <div class="statbar"><div class="stat"><b>2</b><span>台机器（H3C / P3C）</span></div><div class="stat"><b>15 / 22</b><span>H3C 优点 / 不足</span></div><div class="stat"><b>10 / 10</b><span>P3C 优点 / 不足</span></div></div>
+  <div class="btns"><a class="pbtn" href="new3dp-h3c.html">H3C 子页面 →</a><a class="pbtn" href="new3dp-p3c.html">P3C 子页面 →</a><a class="pbtn" href="index.html">← 返回工作站</a></div>
+</header>
+
+<h2 class="sec"><span class="no">1</span>机器卡片</h2>
+<div class="lead">先看卡片选机器，再进子页面看评测细节：H3C 是完全体，P3C 是同代闪切下放。选谁先看两件事：常不常打 ABS / ASA 等需仓温的工程料，预算在 13999 元档还是七千档。</div>
+<div class="grid">
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/h3c-hero.jpg" alt="Bambu Lab H3C" loading="lazy"><span class="tag">旗舰完全体</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-03 · BAMBU LAB</div>
+      <h3>H3C</h3>
+      <p>9 头 SwapTek、65°C 主动仓温、75A 软料和混喷嘴混材料，是这代最硬的进步；代价是高、贵、9 槽锁定和工程料受限。</p>
+      <div class="pts"><span class="chip">16,499 元起 · 国补后 13,999 元起</span><span class="chip">9 头 / 9 槽 · 完整换料约 6 秒</span><span class="chip">330×320×325mm · 喷嘴 350°C · 仓温 65°C</span><span class="chip">优点 15 / 不足 22</span><span class="chip">适合：高频多色多材料、软料、ABS/ASA 与大件</span></div>
+      <a class="src" href="new3dp-h3c.html">进入 H3C 子页面 →</a>
     </div>
-    <div class="acts">
-      <a class="pbtn" href="new3dp-h3c.html">H3C 子页面 →</a>
-      <a class="pbtn" href="new3dp-p3c.html">P3C 子页面 →</a>
-      <a class="pbtn" href="index.html">← 返回工作站</a>
+  </div>
+  <div class="card">
+    <div class="imgbox"><img class="card-img" src="assets/img/p3c-hero.jpg" alt="Bambu Lab P3C" loading="lazy"><span class="tag">闪切下放</span></div>
+    <div class="body">
+      <div class="date">📅 2026-11-24 · BAMBU LAB</div>
+      <h3>P3C</h3>
+      <p>把 H3C 的换头体验带到七千档：7 槽标配 5 头，完整换料约 6 秒；代价是无主动仓温、烘干另购和手动上料。</p>
+      <div class="pts"><span class="chip">7,499 元起（媒体报道 · 国补预估 6,374.2 元起）</span><span class="chip">5 头 + 2 空槽 · 7 槽 Swaptek</span><span class="chip">256×256×260mm · 喷嘴 300°C · 无主动仓温</span><span class="chip">优点 10 / 不足 10</span><span class="chip">适合：多色多材料、预算七千档、桌面有限</span></div>
+      <a class="src" href="new3dp-p3c.html">进入 P3C 子页面 →</a>
     </div>
   </div>
+</div>
 
-  <div class="stats">
-    <div><b>2</b><span>台机器（H3C / P3C）</span></div>
-    <div><b>2</b><span>子页面（介绍 + 评测）</span></div>
-    <div><b>15 / 22</b><span>H3C 优点 / 不足</span></div>
-    <div><b>10 / 10</b><span>P3C 优点 / 不足</span></div>
-  </div>
-
-  <div class="lead">先看卡片选机器，再进子页面看评测细节：<b>H3C 是完全体，P3C 是同代闪切下放。</b>选谁先看两件事：常不常打 ABS / ASA 等需仓温的工程料，预算在 13999 元档还是七千档。</div>
-
-  <div class="machine-grid">
-    <a class="mcard" id="h3c" href="new3dp-h3c.html">
-      <img src="assets/img/h3c-hero.jpg" alt="拓竹 H3C 整机：顶部 AMS 3H 九料位，腔内 9 个打印工具头" loading="lazy">
-      <div class="body">
-        <div class="top"><span class="brand">BAMBU LAB · 2026-11-03</span><span class="status">旗舰完全体</span></div>
-        <h2>H3C</h2>
-        <p>9 头 SwapTek、65°C 主动仓温、75A 软料和混喷嘴混材料，是这代最硬的进步；代价是高、贵、9 槽锁定和工程料受限。</p>
-        <div class="mstats">
-          <div><b>16,499 元起</b><span>国补后 13,999 元起</span></div>
-          <div><b>9 头 / 9 槽</b><span>完整换料约 6 秒</span></div>
-          <div><b>330×320×325mm</b><span>喷嘴 350°C · 仓温 65°C</span></div>
-          <div><b>15 / 22</b><span>优点 / 不足</span></div>
-        </div>
-        <div class="verdict">适合：高频多色 / 多材料 / 软料，常打 ABS / ASA 与大件。</div>
-        <div class="cta">进入 H3C 子页面 →</div>
-      </div>
-    </a>
-
-    <a class="mcard" id="p3c" href="new3dp-p3c.html">
-      <img src="assets/img/p3c-hero.jpg" alt="拓竹 P3C 整机：顶部 AMS 3P，腔内 7 个工具工位" loading="lazy">
-      <div class="body">
-        <div class="top"><span class="brand">BAMBU LAB · 2026-11-24</span><span class="status">闪切下放</span></div>
-        <h2>P3C</h2>
-        <p>把 H3C 的换头体验带到七千档：7 槽标配 5 头，完整换料约 6 秒；代价是无主动仓温、烘干另购和手动上料。</p>
-        <div class="mstats">
-          <div><b>7,499 元起</b><span>国内媒体报道 · 国补预估 6,374.2 元起</span></div>
-          <div><b>5 头 + 2 空槽</b><span>7 槽 Swaptek</span></div>
-          <div><b>256×256×260mm</b><span>喷嘴 300°C · 无主动仓温</span></div>
-          <div><b>10 / 10</b><span>优点 / 不足</span></div>
-        </div>
-        <div class="verdict">适合：多色 / 多材料打得多、预算七千档、桌面空间有限。</div>
-        <div class="cta">进入 P3C 子页面 →</div>
-      </div>
-    </a>
-  </div>
-
-<h2 class="sec" id="compare"><span class="no">00</span>对照总览<span class="note">先分清定位，再进子页面看评测</span></h2>
-  <table class="ptable">
+<h2 class="sec" id="compare"><span class="no">2</span>对照总览</h2>
+<div class="lead">先分清定位，再进子页面看评测。</div>
+<table class="ptable">
     <tr><th>项目</th><th>H3C</th><th>P3C</th><th>来源 / 口径</th></tr>
     <tr><td class="item">定位</td><td>旗舰完全体：大尺寸、主动仓温、9 头 9 槽</td><td>同代闪切下放：P 系列尺寸、7 槽、桌面预算</td><td class="src">官方 / 首发实测</td></tr>
     <tr><td class="item">价格</td><td>16499 元起，国补后 13999 元起</td><td>国内标准版首发 7499 元起（媒体报道口径，国补预估 6374.2 元起）</td><td class="src">官方 / 媒体报道</td></tr>
@@ -204,10 +186,13 @@ h2.sec .no{width:auto;min-width:26px;padding:0 6px}
     <tr><td class="item">AMS / 烘干</td><td>AMS 3H 9 槽；6、8 号槽可边打边烘，最高 85°C</td><td>AMS 3P 7 卷密封；无自动上料；烘干另购模块，双槽最高 75°C</td><td class="src">官方 / 首发实测</td></tr>
     <tr><td class="item">适合谁</td><td>高频多色 / 多材料 / 软料，常打 ABS / ASA 与大件</td><td>多色 / 多材料打得多、预算七千档、桌面空间有限</td><td class="src">综合判断</td></tr>
   </table>
-<h2 class="sec"><span class="no">LOG</span>更新日志<span class="note">持续更新 · 每次只改内容，不动皮肤</span></h2>
-  <div class="log">
-    <div><span class="dt">2026-11-27 · v2.1</span><span>New3DP 改为机器卡片入口：H3C / P3C 各做一张卡片，点击跳转到独立子页面；子页面保留新机器介绍、关键规格、优缺点、买不买、第三方机会与总结。旧 h3c.html 改为跳转到 H3C 子页面。</span></div>
-    <div><span class="dt">2026-11-27 · v2.0</span><span>页面由「H3C 主题」改名为 New3DP，暂时分为 H3C / P3C 两个子版块；H3C 原内容保留，P3C 按 H3C 结构补齐关键规格、优点、不足、差价减配、买不买、第三方机会与总结；全站导航入口同步改为 New3DP，旧 h3c.html 跳转到 New3DP 的 H3C 子版块。</span></div>
+
+<h2 class="sec"><span class="no">LOG</span>更新日志</h2>
+<div class="lead">持续更新 · 每次只改内容，不动皮肤。</div>
+<div class="log">
+    <div><span class="dt">2026-12-09 · v2.2</span><span>页面改名「新机速测」，机器卡片改为与每周热点一致的卡片式样。</span></div>
+    <div><span class="dt">2026-11-27 · v2.1</span><span>新机速测 改为机器卡片入口：H3C / P3C 各做一张卡片，点击跳转到独立子页面；子页面保留新机器介绍、关键规格、优缺点、买不买、第三方机会与总结。旧 h3c.html 改为跳转到 H3C 子页面。</span></div>
+    <div><span class="dt">2026-11-27 · v2.0</span><span>页面由「H3C 主题」改名为 新机速测，暂时分为 H3C / P3C 两个子版块；H3C 原内容保留，P3C 按 H3C 结构补齐关键规格、优点、不足、差价减配、买不买、第三方机会与总结；全站导航入口同步改为 新机速测，旧 h3c.html 跳转到 新机速测 的 H3C 子版块。</span></div>
     <div><span class="dt">2026-11-10 · v1.7</span><span>新增实物图：H3C 整机三季度图（拓竹官方宣传图）；全站导航补上「H3C 主题」入口（各页顶栏 + site.js 注入导航）。</span></div>
     <div><span class="dt">2026-11-10 · v1.6</span><span>心得与机会不再单列一节，改为优缺点表内对应列（厂商心得 + 机会，机会橙色字）；章节顺延，更新日志为第 08 节。</span></div>
     <div><span class="dt">2026-11-10 · v1.5</span><span>优点 +#15 喷嘴上下移动切换（INDX 磁吸对比按用户观点写），不足 +#22 AMS 侧面板无处安放；新增第 04 节「心得与机会」（37 条一一对应）、第 08 节「总结」；第三方机会 +第 04 行侧板收纳；章节顺延，更新日志为第 09 节。</span></div>
@@ -219,23 +204,29 @@ h2.sec .no{width:auto;min-width:26px;padding:0 6px}
   </div>
 
   <div class="note-box">
-    <b>阅读说明：</b>New3DP 是新机器介绍与评测入口。每台机器一张卡片，点击进入子页面看关键规格、优缺点、买不买、第三方机会与总结；来源分开标注，未核实的不写成定论。P3C 国内 7499 元为媒体报道口径、6374.2 元为国补预估，仓温写“官方规格未列，首发实测确认无主动仓温”。<br>
+    <b>阅读说明：</b>新机速测 是新机器介绍与评测入口。每台机器一张卡片，点击进入子页面看关键规格、优缺点、买不买、第三方机会与总结；来源分开标注，未核实的不写成定论。P3C 国内 7499 元为媒体报道口径、6374.2 元为国补预估，仓温写“官方规格未列，首发实测确认无主动仓温”。<br>
     更新方式：有新机器就新增卡片和子页面；已有机器有新观测 / 新评测，先核对来源，再追加到对应子页面与更新日志里，版本号 +0.1。
   </div>
 
-  <footer>
-    <span>New3DP · v2.1 · 2026-11-27</span>
-    <span>作者：一言智造 One3DP · 数据来自用户实测与公开报道</span>
-  </footer>
-  <div class="credit">持续更新 · 北京时间 · 有新机器或新评测就补</div>
-</div>
+  
 
+<footer>
+新机速测 · v2.2 · 2026-12-09<br>作者：一言智造 One3DP · 数据来自用户实测与公开报道 · 持续更新 · 北京时间</footer>
+</div>
+<div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
+  <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
 (function(){
-  var KEY='one3dp_theme';
-  function apply(t){document.body.dataset.theme=t;document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});try{localStorage.setItem(KEY,t);}catch(e){}}
-  document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.t);});});
-  try{var v=localStorage.getItem(KEY);if(v)apply(v);}catch(e){}
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
 })();
 </script>
 <script src="assets/site.js"></script>
