@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 款轻松创建 3D 模型的 AI 工具 · 2026 年概览 · 一言3D汇</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:15px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">一言3D汇</a>
+      <a href="../new3dp.html">新机速测</a>
+      <a href="../index.html#tools">打印工具</a>
+      <a href="../index.html#resources">资源中心</a>
+      <a href="../index.html#community">社区交流</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>9 款轻松创建 3D 模型的 AI 工具 · 2026 年概览</h1>
+  <div class="sub">一言3D汇 · 教程 · 2026-12-11 · 转载整理</div>
+  <div class="statbar"><div class="stat"><b>9</b><span>AI 生成工具</span></div><div class="stat"><b>文字 / 图像</b><span>两种生成方式</span></div><div class="stat"><b>开源 2 款</b><span>混元 · TRELLIS.2</span></div></div>
+  <div class="btns"><a class="pbtn" href="../blog.html">← 返回一言3D汇</a></div>
+</header>
+<div class="notice">本文转载整理自 X 用户 <b>gewuerleo</b> 2026-12-10 发布的文章《9款——轻松创建3D模型的AI工具 – 2026年概览》，原文链接：<a href="https://x.com/gewuerleo/status/2130826023910658527" target="_blank" rel="noopener">x.com/gewuerleo/status/2130826023910658527 ↗</a>。内容经排版整理，观点与选型归原作者。</div>
+<div class="article">
+  <p>人工智能如今已能根据文字描述、照片或草图生成 3D 模型。本文梳理 9 款拥有自有 AI 模型的生成器，并说明聚合平台与文字转 CAD 的区别。</p>
+
+  <h2 class="sec"><span class="no">1</span>先说清三件事</h2>
+  <h3 class="platform">聚合平台：一个界面用多个模型</h3>
+  <p>并非每个提供商都开发自己的 3D 模型，一些平台在一个界面汇集多个生成器：同一个物体用不同模型各生成一遍，挑最佳结果，不用在服务之间来回切换。</p>
+  <h3 class="platform">功能件别指望网格生成器</h3>
+  <p>本文的生成器只在一定程度上适用于支架、外壳、替换零件等技术部件——它们生成的是没有精确尺寸的多边形网格。文字转 CAD 工具则能创建可编辑设计，调整后导出 STEP，更适合精确尺寸的功能件。</p>
+  <h3 class="platform">聊天机器人也能建模</h3>
+  <p>ChatGPT、Claude 会写 OpenSCAD 等代码生成 STL，对支架、外壳类技术部件尤其有用；通过扩展插件还能在聊天中直接调用 Meshy、3D AI Studio，Claude 还可经连接器控制 Blender、SketchUp、Fusion。</p>
+
+  <h2 class="sec"><span class="no">2</span>9 款工具</h2>
+
+  <h3 class="platform">01 Meshy</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D | 3D打印</span><span class="chip"><a href="https://www.meshy.ai/" target="_blank" rel="noopener">www.meshy.ai ↗</a></span></div>
+  <p>生成式 3D 模型领域最知名的全能型工具之一：根据文字描述或参考图像创建模型，添加纹理，导出多种 3D 格式。</p>
+
+  <h3 class="platform">02 Tripo AI</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D | 多视角</span><span class="chip"><a href="https://studio.tripo3d.com/" target="_blank" rel="noopener">studio.tripo3d.com ↗</a></span></div>
+  <p>专注极速生成。除了文字和单张图像，还能用物体的多个视角作参考。</p>
+
+  <h3 class="platform">03 Hi3D</h3>
+  <div class="facts"><span class="chip">图像→3D | 多视角 | 3D打印</span><span class="chip"><a href="https://www.hi3d.cn/" target="_blank" rel="noopener">www.hi3d.cn ↗</a></span></div>
+  <p>尤其面向 3D 打印用户：单张图像或多视角创建精细模型，带模型拆分、多色打印与打印准备功能。</p>
+
+  <h3 class="platform">04 Hyper3D / Rodin</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D</span><span class="chip"><a href="https://hyper3d.ai/workspace/rodin" target="_blank" rel="noopener">hyper3d.ai/workspace/rodin ↗</a></span></div>
+  <p>Hyper3D 平台的 3D 生成器 Rodin，根据文字和图像提示创建精细 3D 资产，提供纹理与进一步编辑。</p>
+
+  <h3 class="platform">05 Sloyd</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D | 3D打印</span><span class="chip"><a href="https://www.sloyd.ai/" target="_blank" rel="noopener">www.sloyd.ai ↗</a></span></div>
+  <p>生成式 AI + 可自定义 3D 模板：生成之后还能精确修改，支持 STL 导出，对 3D 打印友好。</p>
+
+  <h3 class="platform">06 Autodesk Wonder 3D</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D</span><span class="chip"><a href="https://www.autodesk.com/" target="_blank" rel="noopener">www.autodesk.com ↗</a></span></div>
+  <p>Autodesk 把生成式 3D 带进 Flow Studio，文字/图像生成资产后可接回 Autodesk 工作流。</p>
+
+  <h3 class="platform">07 Hunyuan 3D（腾讯混元）</h3>
+  <div class="facts"><span class="chip">文字→3D | 图像→3D | 开源</span><span class="chip"><a href="https://3d.hunyuan.tencent.com/" target="_blank" rel="noopener">3d.hunyuan.tencent.com ↗</a></span></div>
+  <p>腾讯的生成式 3D 模型系列，文字和图像都能生成；模型可免费获取、本地运行，对开发者友好。</p>
+
+  <h3 class="platform">08 Microsoft TRELLIS.2</h3>
+  <div class="facts"><span class="chip">图像→3D | 开源</span><span class="chip"><a href="https://microsoft.github.io/TRELLIS.2/" target="_blank" rel="noopener">microsoft.github.io/TRELLIS.2 ↗</a></span></div>
+  <p>微软开源图像转 3D 模型，单张图像生成带真实材质的纹理化资产，MIT 许可证免费，也被其他平台采用。</p>
+
+  <h3 class="platform">09 Kaedim</h3>
+  <div class="facts"><span class="chip">图像→3D | 专业级</span><span class="chip"><a href="https://www.kaedim3d.com/" target="_blank" rel="noopener">www.kaedim3d.com ↗</a></span></div>
+  <p>面向专业 3D 制作流程：自动化 2D 转 3D 生成 + 质量控制与后期处理。</p>
+
+  <h2 class="sec"><span class="no">3</span>常见问题</h2>
+  <h3 class="platform">哪款 AI 适合 3D 打印？</h3>
+  <p>根据图像做手办和模型，Hi3D、Meshy、Sloyd 是不错的选择；精确尺寸的功能部件，文字转 CAD 工具更合适。</p>
+  <h3 class="platform">文字转 3D 和图像转 3D 有什么区别？</h3>
+  <p>文字转 3D 用自然语言描述想要的模型；图像转 3D 用现有图像作参考，多视角系统可组合同一物体的多个视角。</p>
+  <h3 class="platform">AI 生成的模型可以直接打印吗？</h3>
+  <p>不一定。取决于生成器和模型，切片前可能仍需修复或调整几何体。</p>
+
+  <div class="notice">出处：gewuerleo，《9款——轻松创建3D模型的AI工具 – 2026年概览》，2026-12-10，<a href="https://x.com/gewuerleo/status/2130826023910658527" target="_blank" rel="noopener">原文链接 ↗</a>。转载整理，版权归原作者。</div>
+</div>
+<footer>
+一言3D汇 · 模型玩法 · 中文编译自 3DWithUs（Max Funkner），原文链接见正文出处说明</footer>
+</div>
+<div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
+  <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
