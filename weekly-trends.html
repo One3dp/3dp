@@ -3,118 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每周趋势 · 2026-12-05 ~ 2026-12-12 · 3D打印工作台</title>
-<style>
-:root{
-    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
-    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
-    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
-    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
-    --amber:#b45309; --amber-bg:#fef3c7;
-    --shadow-s:0 1px 2px rgba(15,23,42,.05);
-    --shadow-m:0 12px 32px rgba(15,23,42,.08);
-    --r:16px;
-  }
-  body[data-theme="dark"]{
-    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
-    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
-    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
-    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
-    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
-    --shadow-s:0 1px 2px rgba(0,0,0,.35);
-    --shadow-m:0 12px 32px rgba(0,0,0,.4);
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
-  a{color:inherit;text-decoration:none}
-  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
-  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
-  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
-  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-  .navtabs::-webkit-scrollbar{display:none}
-  .navtabs a{font-size:15px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
-  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
-  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
-  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
-  .tbtn:hover{transform:scale(1.12)}
-  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
-  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
-  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
-  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
-  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
-  header.hero .btns{text-align:right;margin-top:10px}
-  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
-  .pbtn:hover{background:rgba(255,255,255,.3)}
-  @media (max-width:640px){
-    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
-    .navtabs{order:3;width:100%;flex:none}
-    .nav-right{gap:8px}
-    .navtabs a{padding:8px 12px}
-  }
-  header.hero h1 { font-size:26px; letter-spacing:.5px; }
-  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
-  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
-  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
-  .stat b { display:block; font-size:18px; }
-  .stat span { font-size:12px; opacity:.8; }
-  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
-  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
-  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; }
-  .card .imgbox { height:170px; background:#eef1f4; position:relative; overflow:hidden; }
-  .card-img { width:100%; height:100%; object-fit:cover; display:block; }
-  .card .tag { position:absolute; left:10px; top:10px; background:rgba(13,43,62,.85); color:#fff; font-size:12px; padding:2px 9px; border-radius:20px; }
-  .card .body { padding:14px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .card h3 { font-size:15px; line-height:1.4; }
-  .card .date { font-size:12px; color:var(--accent2); }
-  .card p { font-size:13px; color:var(--ink); }
-  .card .pts { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
-  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
-  .card a.src { margin-top:6px; font-size:12px; color:var(--accent); text-decoration:none; }
-  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); }
-  .mcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:14px;}
-  .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:transform .15s,box-shadow .15s;}
-  .mcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.10);}
-  .mimg{position:relative;height:150px;background:#eef1f4;}
-  .mimg-src{width:100%;height:100%;object-fit:cover;display:block;}
-  .mrank{position:absolute;left:8px;top:8px;background:rgba(13,43,62,.85);color:#fff;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;}
-  .mbody{padding:11px 13px;display:flex;flex-direction:column;gap:7px;flex:1;}
-  .mbody h4{font-size:13.5px;line-height:1.4;min-height:38px;}
-  .mstats{display:flex;flex-wrap:wrap;gap:5px;}
-  .mstats span{font-size:11px;background:var(--blue-soft);color:var(--accent2);border:1px solid var(--line);padding:1px 7px;border-radius:12px;}
-  .mauthor{font-size:11.5px;color:var(--muted);margin-top:auto;}
-  .video-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
-  .vcard { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; gap:12px; padding:12px; }
-  .vcard img { width:118px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
-  .vcard .info { flex:1; min-width:0; }
-  .vcard .t { font-size:13px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .vcard .meta { font-size:11.5px; color:var(--muted); margin-top:4px; }
-  .vcard .meta b { color:var(--ink); }
-  .vcard a { color:var(--accent2); font-size:11.5px; text-decoration:none; }
-  .rank { background:var(--accent); color:#fff; width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-right:6px; }
-  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
-  .method { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:12.5px; color:var(--ink); margin-top:14px; }
-  .method b { color:var(--ink); }
-
-  /* 0912 additions: restricted stat + red notice, theme-aware */
-  .stat.restricted{background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.6);}
-  .notice.red{background:#fdeceb;border:1px solid #f3c0bd;border-left:4px solid #e03131;color:#6b211e;}
-  body[data-theme="dark"] .notice.red{background:rgba(224,49,49,.15);border-color:rgba(224,49,49,.4);border-left-color:#f87171;color:#fca5a5;}
-
-  /* brand-color title blocks (replace photo placeholder when no real cover) */
-  .ph-img{width:100%;height:100%;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center;color:#fff;}
-  .ph-img .ph-cat{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);padding:2px 11px;border-radius:999px;white-space:nowrap;}
-  .ph-img .ph-title{font-size:15.5px;font-weight:800;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.28);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
-  .ph-img.ph-m .ph-title{font-size:13px;-webkit-line-clamp:5;font-weight:700;}
-  .vcard .ph-v{width:118px;height:72px;border-radius:8px;flex-shrink:0;background:linear-gradient(140deg,var(--blue) 0%,var(--purple) 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;font-size:11px;font-weight:700;line-height:1.4;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-
-.review{border-left:3px solid #e64b23;padding:2px 0 2px 10px;margin:10px 0;font-size:14px;line-height:1.75}
-.review b{color:#e64b23}
-</style>
+<title>每周趋势 · 2026-12-13 · 3D打印工作台</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f6f3;--surface:#fff;--ink:#141414;--muted:#8b8b84;--line:#deded7;--line-soft:#eaeae4;--accent:#e64b23;--accent-soft:#fceee9;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+body[data-theme="dark"]{--bg:#0e0e0d;--surface:#161615;--ink:#f2f2ed;--muted:#8d8d86;--line:#2c2c29;--line-soft:#232321;--accent:#ff6a3d;--accent-soft:#2a1811}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.topnav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+.topnav .inner{display:flex;align-items:center;gap:20px;height:72px;max-width:1280px;margin:0 auto;padding:0 40px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo .mark{width:22px;height:22px;border:2px solid var(--accent);display:inline-block;position:relative}
+.logo .mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--accent);opacity:.55}
+.navtabs{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
+.navtabs::-webkit-scrollbar{display:none}
+.navtabs a{font-size:13.5px;color:var(--muted);padding:6px 0;white-space:nowrap;position:relative}
+.navtabs a:hover,.navtabs a.active{color:var(--ink);font-weight:600}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.tbtn{width:26px;height:26px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--muted);font-size:12px;line-height:1}
+.tbtn.on{color:var(--accent);border-color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px 40px}
+.page-hero{border-bottom:1px solid var(--ink);padding:46px 0 30px;margin-bottom:34px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.page-hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.page-hero .sub{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.8;max-width:820px}
+.page-hero .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pbtn{border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:600;padding:9px 15px;transition:.16s;white-space:nowrap}
+.pbtn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0 0 28px}
+.stats div{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.stats b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;font-family:var(--mono);color:var(--accent)}
+.stats span{font-size:11.5px;color:var(--muted);line-height:1.55;display:block;margin-top:6px}
+h2.sec{font-size:24px;font-weight:700;letter-spacing:-.035em;border-bottom:1px solid var(--ink);padding-bottom:12px;margin:42px 0 20px;display:flex;align-items:center;gap:12px}
+h2.sec .no{background:var(--accent);color:#fff;width:26px;height:26px;font-size:12px;font-family:var(--mono);display:inline-flex;align-items:center;justify-content:center;flex:none}
+h2.sec .note{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted);font-family:var(--mono);letter-spacing:0}
+.lead{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--accent);padding:16px 20px;font-size:14px;color:var(--ink);margin-bottom:28px;line-height:1.9}
+.lead b{font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+.grid3 > div{background:var(--surface);border:1px solid var(--line);padding:18px 20px;transition:border-color .16s;height:100%;display:flex;flex-direction:column}
+.grid3 > div:hover{border-color:var(--accent)}
+.grid3 h3{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.5;min-height:3em}
+.grid3 p{font-size:12.5px;color:var(--muted);line-height:1.75}
+.grid3 .k{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.5px;display:block;margin-bottom:8px}
+.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px;align-items:stretch}
+.trend{background:var(--surface);border:1px solid var(--line);padding:18px 20px;margin:0;display:flex;flex-direction:column;gap:8px;height:100%;transition:border-color .16s}
+.trend > div:last-child{display:flex;flex-direction:column;flex:1}
+.trend:hover{border-color:var(--accent)!important}
+.trend .idx{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);padding:2px 9px;justify-self:start;align-self:flex-start;letter-spacing:.5px}
+.trend h3{font-size:16px;font-weight:700;letter-spacing:-.03em;line-height:1.5;min-height:4.5em}
+.trend .meta{display:flex;gap:7px;flex-wrap:wrap;align-content:flex-start;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:2px 0 4px;letter-spacing:.2px;min-height:58px}
+.trend .meta span{background:var(--line-soft);border:1px solid var(--line);padding:2px 8px}
+.trend .meta .d{color:var(--accent);background:var(--accent-soft)}
+.trend p{font-size:13.3px;line-height:1.85}
+.trend .why{border-top:1px solid var(--line-soft);margin-top:2px;padding-top:10px;font-size:12.8px;line-height:1.8;color:var(--ink)}
+.trend .why b{color:var(--accent)}
+.trend .src{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line-soft);word-break:break-all}
+.trend .src a:hover{color:var(--accent);text-decoration:underline}
+.radar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.radar a{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface);font-size:12.8px;align-items:baseline;transition:border-color .16s}
+.radar a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.radar .dt{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);padding:2px 7px;flex:none}
+.radar .tx{color:var(--ink);line-height:1.75}
+.note-box{border:1px solid var(--line);border-left:2px solid var(--accent);background:var(--surface);padding:18px 22px;font-size:13px;color:var(--muted);line-height:1.9;margin-top:26px}
+footer{border-top:1px solid var(--ink);margin-top:70px;padding:26px 0 10px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.credit{text-align:center;color:var(--muted);font-size:11.5px;margin:18px auto 8px;line-height:1.9;font-family:var(--mono)}
+@media(max-width:1100px){
+  .trends,.radar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .grid3,.trends,.radar{grid-template-columns:1fr}
+  .trend{gap:8px}
+  .trend h3{min-height:0}
+  .trend .meta{min-height:0}
+  .grid3 h3{min-height:0}
+  .trend .idx{font-size:11px}
+  .topnav .inner{height:auto;flex-wrap:wrap;row-gap:4px;padding:12px 16px 8px}
+  .navtabs{order:3;width:100%;flex:none}
+  .wrap{padding:0 16px 30px}
+  .page-hero{padding:28px 0 22px}
+  .page-hero .acts{margin-left:0}
+}
+</style>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-theme="light">
@@ -122,121 +91,207 @@
   <div class="inner">
     <a class="logo" href="index.html"><span class="mark">⬡</span>一言智造</a>
     <div class="navtabs">
-      <a href="weekly.html">每周热点</a>
-      <a href="weekly-trends.html" class="active">每周趋势</a>
-      <a href="blog.html">一言3D汇</a>
-      <a href="new3dp.html">新机速测</a>
+      <a href="index.html#workspace">首页总览</a>
+      <a href="new3dp.html">New3DP</a>
       <a href="index.html#tools">打印工具</a>
       <a href="index.html#resources">资源中心</a>
       <a href="index.html#community">社区交流</a>
     </div>
     <div class="nav-right">
-      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
-      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式">☀</button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式">☾</button>
     </div>
   </div>
 </nav>
+
 <div class="wrap">
-<header class="hero">
-  <h1>每周趋势</h1>
-  <div class="sub">覆盖窗口：2026-12-05 ~ 2026-12-12（近一周）· 每周六更新 · 北京时间 UTC+8</div>
-  <div class="statbar"><div class="stat"><b>3</b><span>硬件 / 软件点评</span></div><div class="stat"><b>3</b><span>模型点评</span></div></div>
-  <div class="btns"><a class="pbtn" href="weekly.html">每周热点 →</a><a class="pbtn" href="index.html">← 返回工作站</a></div>
-</header>
+  <div class="page-hero">
+    <div>
+      <h1>每周趋势</h1>
+      <div class="sub">近一周 · 每周更新 · 北京时间 UTC+8 · 覆盖窗口：2026-12-06 ~ 12-12<br>只看方向：本周 5 条硬件趋势 + 5 条模型趋势。与「国内 / 国际每周热点」互补——热点看数量，趋势看变化。</div>
+    </div>
+    <div class="acts">
+      <a class="pbtn" href="daily-report.html">国内每周热点 →</a>
+      <a class="pbtn" href="intl-report.html">国际每周热点 →</a>
+      <a class="pbtn" href="index.html">← 返回工作站</a>
+    </div>
+  </div>
 
-<h2 class="sec"><span class="no">1</span>硬件 / 软件点评</h2>
-<div class="lead">本周只挑三个真正值得说的：换头机摸到主流机量级，桌面金属众筹爆了，AI 建模成本塌到几厘钱。</div>
-<div class="grid">
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/n01-snapmaker-u1.jpg" alt="Snapmaker U1 全球出货破 20 万台" loading="lazy"><span class="tag">硬件 · 换头机</span></div>
-    <div class="body">
-      <div class="date">📅 2026-12-09 · Snapmaker 官方</div>
-      <h3>Snapmaker U1 出货破 20 万台：换头机第一次摸到主流机量级</h3>
-      <p>Snapmaker 宣布四头换头机 U1 全球出货达 20 万台（官方口径，未公布地区/渠道拆分），成为公司史上最畅销产品；假期价 699 美元（官方店，至 12 月 31 日）。</p>
-      <div class="review"><b>一言点评：</b>换头机过去一直被当成「极客玩具」：结构复杂、价格高、保有量小，耗材和模型生态都绕着它走。20 万台这个量级一到，账就反过来了——第三方耗材、配件、切片预设开始有动力为换头机单独适配，多色少废料从卖点变成默认预期。对拓竹、创想的切料多色方案，这是实打实的压力：用户下一次换机时会直接问「为什么还要冲刷废料」。风险口径也要说清：20 万是出货口径不是激活口径，长期可靠性和售后成本要等这批机器跑满一年才见分晓。</div>
-      <div class="pts"><span class="chip">20 万台为官方出货口径</span><span class="chip">假期价 $699（官方店，至 12-31）</span><span class="chip">看点：生态开始为换头机适配</span></div>
-      <a class="src" href="https://www.snapmaker.com/200k-u1-3d-printers-milestone" target="_blank" rel="noopener">来源 ↗</a>
+  <div class="stats">
+    <div><b>21 台</b><span>ADDMAN 一次性承诺采购的 EOS 金属系统（20×M400-4 + AMCM M4K，2027 装机）</span></div>
+    <div><b>$700 万</b><span>SnowPod 桌面 SLM 众筹首日金额（$5,299 早鸟价，1,170+ 支持者）</span></div>
+    <div><b>-70%</b><span>中国航发 60kg 推力 3D 打印涡喷的单位推力成本降幅（1 月设计、2 月制造）</span></div>
+    <div><b>18 秒 / $0.003</b><span>Hi3D V3.0 Flash 几何生成时间与单模型成本（六家 AI 3D 同周上线）</span></div>
+  </div>
+
+  <div class="lead">本周一句话：<b>关键词是「从堆机器到拼体系」——ADDMAN 一口气承诺 21 台 EOS 把金属机的「军备竞赛」写实、SnowPod 桌面 SLM 众筹首日破 700 万美元把价格打到 $5,299，而航发 60kg 涡喷单位推力成本降 70% 说明「造得出」正在变成「用得起」；政策端美国国防部 849 条 12-18 生效、海关前 11 月 3D 打印机出口「倍增」，供应链正在被重新划线；模型侧 Hi3D V3.0 Flash 把 AI 生模压到 18 秒 / 0.3 美分、Printmas 以约 8,500 件收官——速度、成本、规则，三条线同时被改写。</b></div>
+
+  <div class="grid3">
+    <div class="card"><span class="k">MAIN LINE 01</span><h3>金属从「单台性能」到「机队 + 成本」</h3><p>ADDMAN 一次签 21 台 EOS、机队逼近 70 台，SnowPod 把 SLM 拉到 $5,299 桌面档，航发 60kg 涡喷单位推力成本降 70%——竞争单位从「机器参数」升级为「认证产能 + 用得起的成本」。</p></div>
+    <div class="card"><span class="k">MAIN LINE 02</span><h3>供应链被重新划线</h3><p>美国国防部 849 条 12-18 生效，按主体身份而非产地划定禁购范围；海关前 11 月 3D 打印机出口「倍增」——数字仍高歌猛进，但高端市场准入变成与技术无关的第二套规则，出海转向「输出整套能力」。</p></div>
+    <div class="card"><span class="k">MAIN LINE 03</span><h3>速度、成本、规则同时改写</h3><p>AI 生模被 Hi3D 压到 18 秒 / 0.3 美分、六家模型同周进聚合平台，Printmas 约 8,500 件收官、「No AMS」与多色硬件分叉——生成层正在商品化，壁垒转向可打印性与工作流闭环。</p></div>
+  </div>
+
+  <h2 class="sec"><span class="no">01</span>本周硬件趋势<span class="note">设备 · 材料 · 产能</span></h2>
+
+  <div class="trends">
+  <div class="trend card">
+    <div class="idx">01</div>
+    <div>
+      <h3>金属机「军备竞赛」写实：ADDMAN 一次签 21 台 EOS，机队逼近 70 台</h3>
+      <div class="meta"><span class="d">12-09 VoxelMatters · 12-10 新浪</span><span>金属 · 产能锁定</span><span>20×M400-4 + M4K · 机队 70+</span></div>
+      <p>12-09 VoxelMatters 报道、新浪财经 12-10 跟进：美国先进制造服务商 ADDMAN 承诺采购 <b>21 套 EOS 金属系统（20 台四激光 M 400-4 + 1 台大幅面 AMCM M 4K）</b>，预计 2027 年装机，其中 9 台（含 M 4K）落在北卡 Statesville 工厂，其余分散到其余站点。交易金额与单机价未披露；采购后 ADDMAN 金属机队从此前 50+ 台升至 70+ 台。这是 EOS 今年第三笔北美大单——6 月 Incodema3D 9 台、Beehive 30 台、11 月 VulcanForms 200 台 M4 ONYX。M 400-4 为 400³mm / 4×400W，M 4K 为 450×450×1000mm 大幅面。</p>
+      <div class="why"><b>为什么值得关注：</b>金属 AM 的竞争单位正从「单台设备性能」升级为「<b>机队规模 + 认证产能</b>」。ADDMAN 把理由讲得很直白：航空航天与国防客户要的是「已验证、可投产、批量、交期紧」的零件，扩产是「运营挑战」而非「买设备」——与上周 Stark Future 融资即建专用产线是同一逻辑的第二次出现。今年 EOS 三笔北美订单（9 / 30 / 200 / 21 台）连成一条线：<b>北美金属产能正按客户项目批量锁定，设备订单成了产能预留凭证</b>。跟踪点：这些机队何时转化为可核对的「月产件数」，而非仅仅装机台数。</div>
+      <div class="src">来源：<a href="https://www.voxelmatters.com/addman-commits-to-21-eos-metal-am-systems-for-2027" target="_blank" rel="noopener">VoxelMatters 12-09</a></div>
     </div>
   </div>
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/n02-snowpod.jpg" alt="SnowX SnowPod 桌面金属机众筹" loading="lazy"><span class="tag">硬件 · 桌面金属</span></div>
-    <div class="body">
-      <div class="date">📅 2026-12-09 · 3D Printing Industry</div>
-      <h3>SnowPod 桌面金属机 24 小时众筹破 700 万美元：金属打印开始抢桌面</h3>
-      <p>苏州 SnowX 桌面 SLM 金属机 SnowPod 上 Kickstarter，1 小时破 400 万、24 小时破 700 万美元（媒体报道口径）；众筹价 5299 美元起，计划零售 9299 美元，成型 80×80×100mm，密封粉盒加回收与多级过滤。</p>
-      <div class="review"><b>一言点评：</b>700 万美元说明一件事：愿意为「桌面上打金属件」掏 5000 美元以上的人，比行业以为的多得多。但先别急着喊金属平民化——80mm 的成型空间只够打小零件和首饰件，粉末的存放、回收和安全规范也不是 FDM 用户熟悉的那套，这更像给工作室和小批量卖家的生产工具，不是家用机的新形态。众筹金额验证的是需求，不是交付：SLM 设备的良率、粉末供应和售后，任何一环掉链子都会把口碑打回原形。想尝鲜的等首批交付实测，别拿众筹热度当产品成熟度。</div>
-      <div class="pts"><span class="chip">24 小时破 $700 万（媒体报道）</span><span class="chip">众筹 $5,299 起 · 计划零售 $9,299</span><span class="chip">成型仅 80×80×100mm，定位工作室</span></div>
-      <a class="src" href="https://3dprintingindustry.com/news/snowxs-snowpod-crosses-7m-on-kickstarter-in-24-hours-bringing-metal-3d-printing-to-the-desktop-290140/" target="_blank" rel="noopener">来源 ↗</a>
+
+  <div class="trend card">
+    <div class="idx">02</div>
+    <div>
+      <h3>桌面金属价格破位：SnowPod 众筹首日破 700 万美元，$5,299 把 SLM 拉上工作台</h3>
+      <div class="meta"><span class="d">12-08 上线 · 12-09 报道</span><span>桌面金属 · 众筹</span><span>$5,299 · 首日 $700 万 · SLM</span></div>
+      <p>苏州 SnowX 的桌面 SLM 金属机 <b>SnowPod 12-08 上 Kickstarter，1 小时破 400 万美元、24 小时破 700 万美元 / 1,170+ 支持者</b>（3D Printing Industry / FilamentFeed 12-09），早鸟 $5,299、VIP 订金价 $4,999、计划零售 $9,299（约 43% 折扣）。规格：40µm 光斑、30~60µm 层厚、成型尺寸 80×80×100mm、200W 光纤激光、标称相对密度 99.8%，材料 316L / 17-4PH 不锈钢 + CoCr（限牙科），配封闭粉盒 / 粉回收 / 多级过滤 / PM2.5 监测 + 可选 NitroPod 现场制氮（去掉气瓶）；单相机身 360×360mm、700W 单相电。同周美国 Studio 3e8 的 Mesa 1（$3,500、双粉+内置烧结炉、无激光无粘结剂）也在 12-07 见报。</p>
+      <div class="why"><b>为什么值得关注：</b>这是「桌面金属」从概念众筹走向真机交付的<b>价格锚点</b>——SLM 首次被拉到 $5,000 档、单相机身 + 单相电 + 现场制氮，把卡住小车间的「价格 + 基础设施」两道门槛同时下压。但<b>口径必须说清</b>：700 万美元衡量的是营销触达与早鸟热情，不是交付进度或质量审计；密度 99.8%、0.05mm 精度均为 SnowX 自述；80×80×100mm 只适合首饰 / 小工具 / 卡具 / 牙科，无铝无钛，取件去支撑与粉体安全是 FDM 用户不熟悉的负担。真正的持有成本在粉末与滤芯而非标价。跟踪点：首批交付、独立密度/拉伸实测、耗材定价。</div>
+      <div class="src">来源：<a href="https://filamentfeed.com/article/snowx-snowpod-7-million-kickstarter-desktop-metal-printer-december-2026" target="_blank" rel="noopener">FilamentFeed 12-09</a></div>
     </div>
   </div>
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/n04-hi3d.jpg" alt="Hi3D AI V3.0 Flash" loading="lazy"><span class="tag">软件 · AI 建模</span></div>
-    <div class="body">
-      <div class="date">📅 2026-12-09 · 3D Printing Industry</div>
-      <h3>Hi3D V3.0 Flash：18 秒出模型、单价约 0.3 美分，AI 建模进入「先出形再说」</h3>
-      <p>Hi3D 发布 V3.0 Flash：官方称几何模型平均 18 秒生成，最低档约 0.003 美元/个、带纹理约 0.006 美元，约 20 美元月套餐可生成约 1000 个；以上均为厂商口径，未经第三方验证，细节弱于自家高档模型。</p>
-      <div class="review"><b>一言点评：</b>AI 建模这一步的意义不在质量，在成本结构：当生成一个模型只要几秒和几厘钱，正确用法就从「生成一个就用」变成「一次生成几十个，挑最好的那个精修」。这对桌面 FDM 用户是实打实的解放——打样、摆件、快速原型先出形，值不值得细化打出来再说。但要泼盆冷水：18 秒和 0.3 美分都是厂商自述，Flash 档的细节上限也明说了低于高档模型；功能件、要装配的零件仍然绕不开参数化建模。把它当草图机用，别当成品机用。</div>
-      <div class="pts"><span class="chip">18 秒/个、约 $0.003（厂商口径）</span><span class="chip">适合批量出形、再挑重点精修</span><span class="chip">功能件仍需参数化建模</span></div>
-      <a class="src" href="https://3dprintingindustry.com/news/hi3d-ai-v3-0-flash-generates-3d-models-in-18-seconds-for-under-a-cent-290157/" target="_blank" rel="noopener">来源 ↗</a>
+
+  <div class="trend card">
+    <div class="idx">03</div>
+    <div>
+      <h3>金属应用「造得出→用得起」：航发 60kg 涡喷单位推力成本降 70%</h3>
+      <div class="meta"><span class="d">12-08 湖南日报 · 12-10 新浪</span><span>金属 · 航空应用</span><span>-70% · 1 月设计 · 2 月制造</span></div>
+      <p>中国航发湖南动力机械研究所自主研制的 <b>60kg 推力级低成本 3D 打印涡喷发动机通过整机地面测试、指标全部达标</b>，亮相 11 月底泸州 2026 国际增材制造展（湖南日报 12-08、新浪 12-10）。该型号在去年首飞的 160kg 级 AEJ16-3D 基础上优化，依托一体化增材研制体系<b>仅 1 个月完成整机设计、2 个月完成整机</b>，<b>单位推力成本较此前下降 70%</b>，填补 60kg 级微小推力空白、面向无人机平台。同期 TANIOBIS 实现 C-103 / FS-85 铌合金工业规模 PBF-LB 致密成形（孔隙 &lt;0.1%、光密度 &gt;99.9%、Ø53×100mm 火箭喷嘴无裂纹，12-11）；金属粉末端 Metal Powder Works 募 A$750 万买 8 台 NextGen 单元、计划 2027 年底达 17 台 / 名义约 1,700 吨/年（12-10）。</p>
+      <div class="why"><b>为什么值得关注：</b>金属 AM 的落地叙事本周出现关键换词——从「能打印」换成「<b>用得起</b>」。航发把「1 月设计 / 2 月制造 / 成本 -70%」三个数字同时摆出来，指向的不是材料突破而是<b>研发范式</b>：一体化增材让设计—制造周期压缩到季度内，成本下降到无人机可批量装备的量级。铌合金致密化与粉末产能扩张补上「材料端」——高温/难熔金属的原料与工艺稳定性才是放大规模的前置条件。三者合起来是上周《报告》「2~3 年批产放量窗口」在航空动力场景的具体兑现样本。厂商/机构自述口径已标注。</div>
+      <div class="src">来源：<a href="https://hnrb.voc.com.cn/hnrb_epaper/html/2026-12/08/content_1811183.htm" target="_blank" rel="noopener">湖南日报 12-08</a></div>
     </div>
   </div>
+
+  <div class="trend card">
+    <div class="idx">04</div>
+    <div>
+      <h3>政策红线落地：美国国防部 849 条 12-18 生效，海关前 11 月出口「倍增」</h3>
+      <div class="meta"><span class="d">12-01 解读 · 12-08 海关数据</span><span>政策 · 出口</span><span>849 条 · 12-18 生效 · 出口倍增</span></div>
+      <p>两条政策线本周同向发力——（1）美国 FY2026 NDAA（P.L. 119-60）<b>第 849 条将于 12-18 生效</b>：国防部不得签订采购「受覆盖增材制造设备」合同，覆盖企业按<b>主体身份</b>（综合筛查清单 / 1260H 清单 / 注册地在受覆盖国中、俄、伊朗、朝或受其 FOCI 控制）判定而非只看产地，设备定义含材料沉积 + 后处理的软硬件集成系统；豁免仅限情报 / 电子战 / 信息战 / 测试训练；点名华曙、铂力特。这不是全面进口禁令、不强制民用停购，但把「合规准入」和「技术竞争」拆成两套规则。第 850 条另设分阶段限制（FY2026 10%→2029 100%），GAO 引述评估称转向美欧供应商头两年采购成本或涨 18~24%。（2）海关总署 12-08 数据：前 11 月进出口 49.8 万亿元（+20.8%），<b>集成电路、3D 打印机出口「倍增」</b>（前 10 月 3D 打印机出口 +104.8%）；11 月单月进出口 +27.8%。</p>
+      <div class="why"><b>为什么值得关注：</b>这是本周对「出海」判断影响最大的一条。<b>出口数字仍高歌猛进，但高端市场的准入门槛正被政治化重划</b>——技术性价比不再是充分条件，注册地、控制权、供应链可追溯性变成独立变量。对国产厂商的现实含义：北美国防市场基本关门、粉末订单会被设备受限间接拖累；欧洲 / 中东 / 东南亚成为主攻方向，竞争从「拼性价比」转向「输出设备+材料+培训+服务的一整套能力」，且第三国产能必须是实质本地化（非形式组装）。「倍增」是官方口径未给绝对额，引用时须与媒体转述的前 10 月 175.3 亿元口径区分。</div>
+      <div class="src">来源：<a href="https://www.hifun3d.com/article-22521-77097.html" target="_blank" rel="noopener">汇丰创新 12-01</a> / <a href="http://www.customs.gov.cn/customs/2026-12/09/article_2026120914361123529.html" target="_blank" rel="noopener">海关总署 12-09</a></div>
+    </div>
+  </div>
+
+  <div class="trend card">
+    <div class="idx">05</div>
+    <div>
+      <h3>材料与资本双向流动：高温金浆、Prodways 卖树脂业务、质检软件融资</h3>
+      <div class="meta"><span class="d">12-03 / 12-07 / 12-11</span><span>材料 · 资本结构</span><span>€1,025 万 · $460 万 · 高温材料</span></div>
+      <p>材料与资本两端本周动作密集——（1）Electroninks 12-07 推出无颗粒高温金导电墨水 RAD16-0002：可喷涂于氧化铝 / 氮化硅陶瓷，700℃ 处理后约 2µm 厚、方阻 8~11µΩ·cm、ASTM D3359 附着力 5B（最高级）；（2）BMF 发布 HT300 高温树脂（热变形温度 &gt;300℃@0.45MPa，面向过回流焊的微连接器/工装）；（3）法国 Prodways 12-03 完成以 <b>€1,025 万把树脂材料业务 DeltaMed 卖给美国牙科集团 Pac-Dent</b>，退出自供树脂、专注设备与代工；（4）金属 AM 质检软件商 Nexus Additive 12-11 完成 <b>$460 万种子轮</b>（Empirical Ventures 领投），实时处理打印传感数据标记缺陷，已在英国头部航空国防总包试点、预计 2027 量产；金属粉末端另有 MPW A$750 万扩产（见 03）。</p>
+      <div class="why"><b>为什么值得关注：</b>这几条拼成清晰的产业结构信号——<b>「设备公司卖树脂、牙科公司买树脂、软件公司拿钱做质检」</b>，价值正从「卖机器」向「材料配方 + 质量数据 + 认证体系」转移。Prodways 卖掉自供树脂是「垂直整合不免费」的坦白：把毛利与忠诚度所在的耗材交给更懂需求的牙科资本；Fast3DPrinters 点破风险——此后 Prodways 机器用的树脂路线图归了别人，已认证配方能否稳定供应是生产用户未来两季要盯的事。Nexus Additive 融资说明「实时质检」正成为金属 AM 从打样走向批产的关键缺口。这与上周「竞争重心移到工艺包与验证体系」是同一主线延续。</div>
+      <div class="src">来源：<a href="https://www.fast3dprinters.com/article/prodways-deltamed-pac-dent-sale-complete-eur1025m-dec-2026" target="_blank" rel="noopener">Fast3DPrinters 12-03</a></div>
+    </div>
+  </div>
+  </div>
+
+  <h2 class="sec"><span class="no">02</span>本周模型趋势<span class="note">平台 · 品类 · 玩法</span></h2>
+
+  <div class="trends">
+  <div class="trend card">
+    <div class="idx">01</div>
+    <div>
+      <h3>AI 生模进入「分厘必争」：Hi3D V3.0 Flash 18 秒 / 0.3 美分，六家模型同周上线</h3>
+      <div class="meta"><span class="d">12-08 / 12-09</span><span>AI · 建模工具</span><span>18 秒 · $0.003 · 六家同周</span></div>
+      <p>12-08/09 AI 3D 迎来全年最密集的一次发布：Math Magic 的 <b>Hi3D V3.0 Flash</b>（12-09 PRNewswire）以 DMD2/D-DMD 少步蒸馏 + FP32/BF16 混合 VAE + ASO 几何后处理，把几何生成从「&gt;2,000 GPU 秒」压到<b>平均 18 秒、单模约 $0.003（≈2 分人民币 / 1 积分）</b>，专为桌面 FDM 优化；发布期全球订阅首年 7 折 + 抽 100 台 Snapmaker。同期（12-09）聚合平台 yir.ai 一口气上架 <b>Tripo H3.5（500 万面、$0.30 白模）、Meshy 7.5（$0.80/$1.20）、字节 Seed3D 2.0（$0.40）、影眸 Rodin Gen-2.5（$0.48）、腾讯混元 3D 3.6（$0.45~1.07）</b>；VAST 另推 Agentic Canvas 与面向 3D 打印的 Agent。</p>
+      <div class="why"><b>为什么值得关注：</b>上周判断还是「AI 3D 从能生成转向进生产流程」，本周直接把成本打到 <b>0.3 美分 / 18 秒</b>——按 Hi3D 自述口径，同样约 $20/月会员费能出约 1,000 个模型（竞品约 60/130/200）。竞争坐标从「细节多少」换成「更快、更便宜、拿来就能打」。三点提示：（1）$0.003 与「比友商低 95%」均为官方口径、未经第三方验证，独立评测（Hugging Face 3D Arena 12-07）显示带贴图模型比白模高 144 Elo，榜单偏向会贴图的工具；（2）真的增量在<b>可打印性优化</b>（DMD 蒸馏中轻微几何偏差就会导致破面，Hi3D 把 FDM 适配写进发布稿）；（3）六家以「进聚合平台 API」方式同时可用，开发者切换几乎零迁移成本——<b>模型层正在商品化，壁垒转向工作流与打印闭环</b>。</div>
+      <div class="src">来源：<a href="https://finance.yahoo.com/technology/ai/articles/hi3d-launches-hi3d-ai-v3-173000049.html" target="_blank" rel="noopener">PRNewswire / 雅虎财经 12-09</a></div>
+    </div>
+  </div>
+
+  <div class="trend card">
+    <div class="idx">02</div>
+    <div>
+      <h3>Printmas 收官约 8,500 件：赛事成为「稳定内容基建」而非节日脉冲</h3>
+      <div class="meta"><span class="d">12-11 截止 · 12-10/11 快照</span><span>赛事 · UGC 供给</span><span>约 8,500 件 · 47 万浏览</span></div>
+      <p>MakerWorld <b>Printmas 2026 设计赛 12-11 UTC 截止</b>，赛事页 12-10/11 快照约 <b>8,527 件投稿 / 3,902 赞 / 474,567 浏览</b>（另一快照 7,678 件，最后 24 小时仍在增长），较上期 12-05 的 7,529 件再增约 1,000；评审期 12-12~22、12-23 公布获奖。热门榜头部：Christmas Tree Cake Holder、Leuchtende Weihnachtsfiguren 五件套、Marivelle Noël Lamp、Knitted Christmas Reindeer、Knit Bow Collection、Mr. Claus 等，多位设计师（@novYTerra、@Lynns）各有 3 件进前十。同期 Printmas Showcase 晒图抽奖 12-07 公布第 3 周中奖者、奖品池新增官方卫衣；Maker Watch 大师挑战赛（至 2027-01-10）约 59 件参赛 / 14.9 万浏览，引导 0.2mm 喷嘴表冠 + TPU 表带 + 40.5mm 石英机芯的功能件方向。</p>
+      <div class="why"><b>为什么值得关注：</b>Printmas 从 11-28 的 5,429 → 12-05 的 7,529 → 12-11 的约 8,500，三周曲线证明「低奖金（$300 礼品卡）+ 高参赛 + 晒图抽奖 + 官方卫衣」的飞轮仍在加速，<b>赛事已从节日营销活动变成平台稳定的 UGC 供给管道</b>——一个月内沉淀近 9 千件免费圣诞模型，直接反哺年终促销的模型入口。两个结构信号：（1）「No AMS / No Glue / 分件换色」成上榜标配，与多头硬件路线分叉（见 03）；（2）头部创作者多件霸榜，赛事正在复制「稳定产出者被看见」的激励结构。注意投稿数在不同快照有 7,678/8,527 差异，属抓取时点差，按「约 8,000+ 件量级」看待。</div>
+      <div class="src">来源：<a href="https://makerworld.com/en/contests" target="_blank" rel="noopener">MakerWorld 赛事页（2026-12-11 抓取）</a></div>
+    </div>
+  </div>
+
+  <div class="trend card">
+    <div class="idx">03</div>
+    <div>
+      <h3>「No AMS」成默认约束：多色硬件与单色设计路线分叉</h3>
+      <div class="meta"><span class="d">12-12/13 首页实抓</span><span>品类 · 设计约束</span><span>No AMS / No Glue / 分件换色</span></div>
+      <p>MakerWorld 英文首页实抓（12-12/13）与 Printmas 榜单显示，圣诞季模型标题普遍挂上「No AMS / No Glue / Multi-Part」标签：Knitted Christmas Polar Bear（no AMS, no glue）23.9k、Nordic Christmas Gnome Knit Style NO AMS 17.9k、Snoopy Christmas Figure NO AMS 17.1k、Rentier 75cm NoAMS 28.2k；第三方对 Printmas 五款热门模型的拆解（Dr Nazli Haffiz）显示，热成型礼盒 / 窗台村庄 / 耶稣诞生灯 / 弹簧灯 / 姜饼纸杯蛋糕<b>全部为单色或分件换色、零/极少支撑</b>，光窗台村庄一件就 14 小时 410g 单色打印。同期硬件侧换头机路线高歌猛进（U1 出货 20 万台、H3C / P3C / K3 多头机，见本站国际热点）。</p>
+      <div class="why"><b>为什么值得关注：</b>这是一个反直觉但稳定的分叉——<b>机器在往「多喷头、一键多色」卷，内容侧却在往「单喷头也能出多色效果」卷</b>。原因不难推断：节日模型多为农场/批量打印，AMS 增加成本与故障面，分件换色 + 暂停换色对单喷嘴农场更经济；而「看起来像布和毛线」的针织美学靠造型与后处理，不靠多色。对硬件厂商的含义：多色能力是「体验卖点」，但<b>存量最大的打印场景仍是单色批量</b>——轻量化换色方案（pause-and-swap、分件、热成型）与多喷头并非替代关系，而是长期并存。跟踪点：这一「No AMS 偏好」是否会从节日件外溢到日常实用件。</div>
+      <div class="src">来源：<a href="https://makerworld.com/en" target="_blank" rel="noopener">MakerWorld 英文首页（2026-12-12 抓取）</a></div>
+    </div>
+  </div>
+
+  <div class="trend card">
+    <div class="idx">04</div>
+    <div>
+      <h3>首页「下载/赞比」第六周：解压玩具重回王座，打印机自配件成常驻品类</h3>
+      <div class="meta"><span class="d">12-12/13 首页实抓</span><span>MakerWorld 英文区</span><span>Flexy Ring 90.3k / 14.9k（约 6:1）</span></div>
+      <p>MakerWorld 英文首页实抓（12-12/13，读序沿用校正后的「下载 / 点赞」）：<b>Ultra Satisfying Fidget Flexy Ring (NO TPU!) 90.3k / 14.9k（约 6:1）</b> 领跑解压类，Clicky Clicker with Click Sound 40k / 10.3k、Stellar Spin Fidget 33.9k / 5.7k、Cute Clickers 11.4k / 9.6k；功能/工具件强势：Rubber Band Powered Toy Plane THAT FLIES 52.1k / 10.1k、Phone stand Branches 24.7k / 18.1k、100% 3D Printed Yarn Winder 9.7k / 6.9k、Infinite Corner Filament Tower 24.9k / 18.8k、Z-Axis Lead Screw Cleaning &amp; Lubrication Nozzle 14.3k / 16.7k、Plate Glider (No-Scratch Scraper) 13.3k / 4.9k。众筹区：PlayBook'd $118,717（1,045 backers）、Merch Collection $63,027、Thermoforming factory $58,230、City Model $54,077、CupGen $12,201。</p>
+      <div class="why"><b>为什么值得关注：</b>比值阶梯本周两个稳定结论。其一，<b>解压玩具重回王座</b>——Flexy Ring 6:1 的高下载/赞比说明它被「批量打印/送人/农场出货」驱动而非单纯观赏；上周登顶的定制钥匙扣生成器本周退出首屏，印证「生成器热潮进入存量期」。其二，<b>打印机自配件（丝杆清洁喷嘴、Plate Glider、耗材塔）与实用工具件已成常驻品类</b>，不再随节日波动——这是比「圣诞换季」更有长期价值的观察：头部流量正被「让打印机更好用」和「解压即消耗」两类刚需锁定。众筹区 PlayBook'd 破 $11 万、Merch 稳定 $6 万档，说明「数字文件众筹 + 平台自营周边」两条变现路径都跑通了。跟踪指标：解压玩具的高下载比能否延续过圣诞。</div>
+      <div class="src">来源：<a href="https://makerworld.com/en" target="_blank" rel="noopener">MakerWorld 英文首页（2026-12-12 抓取）</a></div>
+    </div>
+  </div>
+
+  <div class="trend card">
+    <div class="idx">05</div>
+    <div>
+      <h3>平台规则与流量：MakerWorld 中国站模型破百万，App 文/图生 3D 冲榜</h3>
+      <div class="meta"><span class="d">12-01 App v1.3 · 12 月初</span><span>平台 · 规则与入口</span><span>中国站 100 万 · App 多国 Top100</span></div>
+      <p>多项平台侧数据本周可交叉验证——（1）MakerWorld <b>中国站模型数 12 月初突破 100 万件</b>、每月新增约 10 万；全球站托管 300 万+ 免费模型、月活约 1,000 万、创作者 50 万+、一年留存 &gt;80%（Bambu 口径）；（2）<b>MakerWorld App v1.3（12-01）主打「文本生成 3D / 图片生成 3D」</b>，12-07~09 进入法国、意大利免费/畅销榜 Top100、加拿大畅销总榜 Top100、德国免费·图形设计榜最高第 24；（3）变现规则：普通积分无货币价值，独家积分 $0.066/分、$100 起提（约 1,516 分），商业授权由创作者自定 $3~300/月；创客宝库佣金 3~15%、门槛为下载+2×打印≥2,000；（4）第三方 Thinger 估算（11/30~12/7）：全周约 510 万次模型搜索、420 万次开打、330 万活跃创客，Dummy 13 约 71 万次打印居首（启发式估算，仅看相对热度）。</p>
+      <div class="why"><b>为什么值得关注：</b>模型平台的竞争维度本周从「模型数量」升级到「<b>入口 + 规则 + 变现</b>」。三条线同时变化：<b>入口</b>上，App 把「文/图生 3D」做成一级功能并冲进多国应用榜，AI 生成从网页工具变成手机随手操作；<b>规模</b>上，中国站破百万、全球 300 万件使模型库本身成为促销流量入口；<b>规则</b>上，免费积分/可提现独家积分/商业授权/佣金分成四层并行，平台一边降低创作门槛（AI）、一边把变现做成可计算的阶梯。对本站读者的现实含义：机会不再只是「下载-打印」，而是「AI 生成 → 可打印性修复 → 商业授权 → 批量打印」的完整链路；但平台规则（独家积分提现门槛、佣金区间）以 MakerWorld 官方协议为准，第三方积分估值（$0.08/分）为社区口径。</div>
+      <div class="src">来源：<a href="https://makerworld.com/zh/faq" target="_blank" rel="noopener">MakerWorld FAQ</a></div>
+    </div>
+  </div>
+  </div>
+
+  <h2 class="sec"><span class="no">03</span>本周雷达<span class="note">一句话速览</span></h2>
+  <div class="radar">
+    <a href="https://www.voxelmatters.com/addman-commits-to-21-eos-metal-am-systems-for-2027" target="_blank" rel="noopener"><span class="dt">12-09</span><span class="tx">ADDMAN 承诺采购 21 套 EOS（20×M400-4 + AMCM M4K），机队 50+→70+ 台——按客户项目批量锁产能。</span></a>
+    <a href="https://filamentfeed.com/article/snowx-snowpod-7-million-kickstarter-desktop-metal-printer-december-2026" target="_blank" rel="noopener"><span class="dt">12-08</span><span class="tx">SnowPod 桌面 SLM 首日众筹破 $700 万 / 1,170+ 人，$5,299 早鸟价——热度≠交付，密度/精度为自述。</span></a>
+    <a href="https://www.nanjixiong.com/thread-183928-1-1.html" target="_blank" rel="noopener"><span class="dt">12-09</span><span class="tx">Snapmaker U1 全球出货破 20 万台，同期 $3 万奖金池社区活动——换头机首次摸到 20 万量级。</span></a>
+    <a href="https://www.panda3dp.com/3dprint-170746-1-1.html" target="_blank" rel="noopener"><span class="dt">12-11</span><span class="tx">知象光电发布 MetroZ 3D 扫描仪（0.015mm 精度 / 200 帧）——Scan-to-CAD 闭环再进一步。</span></a>
+    <a href="https://3dprintingindustry.com/" target="_blank" rel="noopener"><span class="dt">12-10</span><span class="tx">3DPI Awards 桌面 FFF 十强短名单出炉：H2D / CORE One+ INDX / K2 Plus / U1 等，焦点从速度转向多色与材料效率。</span></a>
+    <a href="https://filamentfeed.com/article/johns-hopkins-line-extrusion-3d-printing-27-micron-walls-december-2026" target="_blank" rel="noopener"><span class="dt">12-10</span><span class="tx">约翰霍普金斯 LE3DP：卡波姆凝胶浴 + 多通道缝隙喷嘴打出 27µm 薄壁，粗糙度/波纹度最多降 78%。</span></a>
+    <a href="https://3dprintingindustry.com/" target="_blank" rel="noopener"><span class="dt">12-11</span><span class="tx">TANIOBIS 铌合金 C-103/FS-85 工业规模 PBF-LB 致密成形：孔隙 &lt;0.1%、火箭喷嘴无裂纹。</span></a>
+    <a href="https://www.wpri.com/business/press-releases/ein-presswire/960756781/electroninks-adopts-particle-free-gold-ink-for-ceramic-substrates" target="_blank" rel="noopener"><span class="dt">12-11</span><span class="tx">Electroninks 无颗粒高温金墨水：700℃ / 2µm / 8~11µΩ·cm / 5B 附着力，可喷涂陶瓷基板。</span></a>
+    <a href="https://www.fast3dprinters.com/article/prodways-deltamed-pac-dent-sale-complete-eur1025m-dec-2026" target="_blank" rel="noopener"><span class="dt">12-03</span><span class="tx">Prodways €1,025 万卖掉树脂业务 DeltaMed 给 Pac-Dent——欧洲 AM「卖资产换聚焦」。</span></a>
+    <a href="https://additiveos.com/items/l77a4m95cud3yesinuaq7qsic" target="_blank" rel="noopener"><span class="dt">12-11</span><span class="tx">Nexus Additive $460 万种子轮做金属 AM 实时质检软件，2027 进量产——验证/良率成新缺口。</span></a>
+  </div>
+
+  <h2 class="sec"><span class="no">04</span>下周看点<span class="note">12-13 ~ 12-19</span></h2>
+  <div class="radar">
+    <a href="https://www.hifun3d.com/article-22521-77097.html" target="_blank" rel="noopener"><span class="dt">12-18</span><span class="tx">美国国防部 849 条正式生效——观察配套细则/豁免清单，以及华曙、铂力特等受影响企业的北美业务应对说明。</span></a>
+    <a href="https://filamentfeed.com/article/printables-awards-2026-how-to-nominate-vote-december-2026" target="_blank" rel="noopener"><span class="dt">12-17</span><span class="tx">Printables Awards 2026 提名截止（12-18 出短名单、投票延至 2027-01-19）——跟踪免费原创模型的提名分布与创作者自组织。</span></a>
+    <a href="https://makerworld.com/en/contests" target="_blank" rel="noopener"><span class="dt">12-20 前</span><span class="tx">Printmas 评审期（12-12~22）、12-23 公布获奖——关注最终件数落点与「No AMS」作品在获奖结构中的占比。</span></a>
+    <a href="https://filamentfeed.com/article/snowx-snowpod-7-million-kickstarter-desktop-metal-printer-december-2026" target="_blank" rel="noopener"><span class="dt">中下旬</span><span class="tx">SnowPod 众筹结束后进入生产排期——盯首批交付时间、独立密度/拉伸实测、耗材（粉末/滤芯）定价是否公开。</span></a>
+    <a href="https://finance.yahoo.com/technology/ai/articles/hi3d-launches-hi3d-ai-v3-173000049.html" target="_blank" rel="noopener"><span class="dt">持续</span><span class="tx">Hi3D V3.0 Flash 与六家新模型的实际打印验证——0.3 美分 / 18 秒能否在「可打印性」上兑现，第三方横评是否跟上。</span></a>
+    <a href="http://www.customs.gov.cn/customs/2026-12/09/article_2026120914361123529.html" target="_blank" rel="noopener"><span class="dt">月度数据</span><span class="tx">海关 11 月细分出口额是否公布，「倍增」能否换算成可核对的绝对金额；观察高端市场受限后出口结构是否向欧洲/中东/东南亚迁移。</span></a>
+  </div>
+
+  <div class="note-box">
+    <b>阅读说明：</b>本栏目为「每周趋势」，每周六 09:00 更新，只保留能改变判断的信息：硬件侧看设备架构、材料突破与产能落地；模型侧看平台政策、品类轮动与玩法变化。条目均为公开可查信息，厂商自述与众筹早鸟价口径已标注；与「国内 / 国际每周热点」的差别是——热点追求覆盖率，趋势只做筛选与判断。<br>
+    往期日报与周报（2026-09 ~ 11-15）仍保留在 <a href="history.html" style="color:var(--accent)">历史归档</a>。
+  </div>
+
+  <footer>
+    <span>每周趋势 · 2026-12-13 · 第 07 期</span>
+    <span>作者：一言智造 One3DP · 数据来自公开报道与页面实抓</span>
+  </footer>
+  <div class="credit">覆盖窗口 2026-12-06 ~ 12-12 · 北京时间 UTC+8 · 每周六 09:00 更新</div>
 </div>
 
-<h2 class="sec"><span class="no">2</span>模型点评</h2>
-<div class="lead">国内区模型榜本期受 Cloudflare 验证限制（0 条），模型点评改从国际榜挑：圣诞季榜首、热成型打法、和一把两年前的夹具。</div>
-<div class="grid">
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/mw01.jpg" alt="Floating Santa – Magnetic Diorama" loading="lazy"><span class="tag">模型 · MakerWorld 国际榜 #1</span></div>
-    <div class="body">
-      <div class="date">📅 2026-12-03 发布 · 2026-12-12 快照</div>
-      <h3>Floating Santa 登顶国际榜：圣诞季的榜首是磁吸悬浮小景</h3>
-      <p>MakerWorld 国际区 Trending 第一是 Sevro 的 Floating Santa 磁吸立体小景，下载 799、点赞 780、打印 184；下载量不是榜单最高，靠热度分登顶。</p>
-      <div class="review"><b>一言点评：</b>这张榜单把季节性写在脸上：12 月的国际榜，圣诞主题就是流量密码。更值得看的是数据结构——点赞 780 几乎追平下载 799，说明看到的人都愿意点赞，但打印只有 184，转化不到四分之一。节日摆件的宿命就是这样：好看、应景、但「打出来放哪」要想一想，过了圣诞就吃灰。做模型的作者可以借鉴打法：磁吸悬浮这种小机关自带传播点，节日窗口提前两周上架，热度分比累计下载更重要。</div>
-      <div class="pts"><span class="chip">下载 799 · 点赞 780 · 打印 184</span><span class="chip">作者：Sevro</span><span class="chip">节日窗口 + 小机关 = 热度分</span></div>
-      <a class="src" href="https://makerworld.com/en/models/3740265-floating-santa-magnetic-diorama" target="_blank" rel="noopener">模型页 ↗</a>
-    </div>
-  </div>
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/mw03.jpg" alt="Thermoformed Gift Card Box/Ornament" loading="lazy"><span class="tag">模型 · MakerWorld 国际榜 #3</span></div>
-    <div class="body">
-      <div class="date">📅 2026-12-04 发布 · 2026-12-12 快照</div>
-      <h3>热成型礼品卡盒下载 4,534、打印 2,444：把 FDM 当热成型模具用</h3>
-      <p>greg.stl 的 Thermoformed Gift Card Box/Ornament 排国际榜第三，下载 4,534、点赞 1,918、打印 2,444，是本期国际榜下载与打印量双高的一条。</p>
-      <div class="review"><b>一言点评：</b>这条的打法比题材更值钱：打印薄片再热成型，等于用 FDM 冒充了一台小型吸塑机，礼品卡盒这种薄壁曲面件一次成型、不用支撑。打印 2,444 对下载 4,534，转化过半——在节日摆件普遍「收藏多、真打少」的榜单里，这是实打实的真打率。说明用户不缺好看的模型，缺的是「打出来立刻能用、还显得有巧思」的东西。热成型、折纸式、铰链一体这类工艺型模型，是作者跳出题材内卷的一条路。</div>
-      <div class="pts"><span class="chip">下载 4,534 · 点赞 1,918 · 打印 2,444</span><span class="chip">作者：greg.stl</span><span class="chip">打印转化过半，工艺型打法</span></div>
-      <a class="src" href="https://makerworld.com/en/models/3742684-thermoformed-gift-card-box-ornament" target="_blank" rel="noopener">模型页 ↗</a>
-    </div>
-  </div>
-  <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261212/pr08.jpg" alt="Handi-Clamp" loading="lazy"><span class="tag">模型 · Printables 趋势榜 #8</span></div>
-    <div class="body">
-      <div class="date">📅 2023-10-15 发布 · 2026-12-12 快照</div>
-      <h3>2023 年的 Handi-Clamp 还在 Printables 趋势榜：功能件的长尾有多长</h3>
-      <p>LoboCNC 的 Handi-Clamp 发布于 2023 年 10 月，本期仍在 Printables Trending 第 8，累计下载 9,131、点赞 4,458、评分 4.8，是本期两榜里点赞最高的一条。</p>
-      <div class="review"><b>一言点评：</b>和 MakerWorld 国际榜满屏圣诞季形成对照：Printables 的趋势榜里，一把两年前的打印夹具还能稳坐前十。功能件不吃季节、不吃热点，吃的是「总有人正好需要」——夹具、收纳、转接件这类模型，发布时不一定爆，但长尾能跑几年，点赞 4,458 就是时间的复利。对作者的启示很直接：追节日热点是短跑，做对一个真需求的功能件是年金。两个榜单两种口味，想清楚自己在为哪张榜做模型。</div>
-      <div class="pts"><span class="chip">下载 9,131 · 点赞 4,458 · 评分 4.8</span><span class="chip">作者：LoboCNC · 2023 年发布</span><span class="chip">功能件长尾 vs 节日热点</span></div>
-      <a class="src" href="https://www.printables.com/model/615288-handi-clamp" target="_blank" rel="noopener">模型页 ↗</a>
-    </div>
-  </div>
-</div>
-
-<footer>
-每周趋势 · 覆盖窗口 2026-12-05 ~ 2026-12-12 · 只挑重要的点评，硬件/软件 3 条 + 模型 3 条<br>由 一言智造One3DP 每周六生成</footer>
-</div>
-<div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
-  <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
-</div>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>
 (function(){
-var THEME_KEY='one3dp_theme';
-function applyTheme(t){
-  document.body.dataset.theme=t;
-  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
-  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
-}
-document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
-try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+  var KEY='one3dp_theme';
+  function apply(t){document.body.dataset.theme=t;document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});try{localStorage.setItem(KEY,t);}catch(e){}}
+  document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.t);});});
+  try{var v=localStorage.getItem(KEY);if(v)apply(v);}catch(e){}
 })();
 </script>
 <script src="assets/site.js"></script>
