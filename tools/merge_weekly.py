@@ -165,6 +165,10 @@ def balance(section):
 
 
 def transform_intl_section(section):
+    # 2026-12-12+: intl cards already use the domestic structure
+    # (card/body, mcard/mbody, vcard/info) and short entries; keep as-is.
+    if 'class="body"' in section or 'class="mbody"' in section or 'class="info"' in section:
+        return section
     # grid3 -> domestic grid classes by content type
     if 'class="mcard"' in section:
         section = section.replace('class="grid3"', 'class="mcard-grid"')
