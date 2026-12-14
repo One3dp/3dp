@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们真的需要一台扫描仪吗？创想三维 Pika 激光扫描仪真实体验 · 造物随笔</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物随笔</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>我们真的需要一台扫描仪吗？创想三维 Pika 激光扫描仪真实体验</h1>
+  <div class="sub">造物随笔 · 评测 · 2026-12-14 · 一言智造深度体验一个月</div>
+  <div class="statbar"><div class="stat"><b>260g</b><span>整机重量</span></div><div class="stat"><b>0.03mm</b><span>7 线蓝光精度标称</span></div><div class="stat"><b>STEP</b><span>扫描+AI 自动建模</span></div></div>
+</header>
+<div class="article">
+  <p><img src="../assets/img/blog/pika.png" alt="创想三维 Pika 激光扫描仪" style="width:100%;border-radius:12px"></p>
+  <h2 class="sec"><span class="no">1</span>开篇：我们真的需要一台扫描仪吗？</h2>
+  <p>“我们真的需要一台 3D 扫描仪吗？”在真正入手之前，我也一直在反复问自己这个问题。而在深度体验了一个月之后，我似乎才真正找到了它的正确打开方式。</p>
+  <p>它绝对不可能像复印机一样，随手扫一圈就能 1:1 复刻出一个一模一样的“克隆体”；另一方面，它也绝不像网上某些人说的那样，后处理繁琐到难于登天。在当下 AI 建模满天飞的时代，我们到底该如何正确使用一台扫描仪？今天就结合这台创想三维 Pika，聊聊我的真实体验。</p>
+  <p>我擦，这个工具太好用了，扫描后能自动建模生成 STEP；这个……感觉自己可以批量复刻手办了！</p>
+  <h2 class="sec"><span class="no">2</span>机器本身：手机与电脑端怎么玩？</h2>
+  <p>Pika 定位是超便携手持高精度 3D 扫描仪，说人话就是携带方便，精度不低。整机只有 260 克，巴掌大小，比信用卡略长，自带触摸屏和可换电池，7 线并行蓝光模式下精度标称达到 0.03mm。红外结构光模式下不用贴点，还可以扫描人体和脸部。</p>
+  <p>手机 Wi-Fi 6 连接：随时随地的“移动随身扫”，出门在外面或者扫一些大件，可以不用背着笔记本。机器自带小屏可以直接点选预览，或通过内置 Wi-Fi 连上手机 App；手机端界面直观，拿起来就能当监视器实时看到扫描效果；扫完数据在手机里就能一键生成预览网格。</p>
+  <p>电脑软件：追求极限精度与完整后处理。屏幕用颜色实时提醒扫描距离“太近”“正好”还是“太远”，新手跟着提示慢慢挪动镜头，也不会轻易跟丢。</p>
+  <p>不过无论手机还是电脑，它对主机的要求都不低，扫描帧数依赖主机能力——手机和电脑不给力，只能慢慢扫。</p>
+  <h2 class="sec"><span class="no">3</span>实战案例一：非参数化——小新摆件与佛像香插</h2>
+  <p>这类属于典型的艺术与有机形体，不需要改尺寸，追求表面细节的完整保留。两个手办最后都放进 SparkX i8 打印了出来。</p>
+  <p>蜡笔小新公仔：卡通有机形体，直接用免贴点的红外模式，绕着转两圈，圆润的脸蛋、标志性的眉毛和衣服褶皱就全收进去了。</p>
+  <p>佛像香插：底座有深色暗纹，衣纹转折处很多精细缝隙死角。两种模式都试了，蓝激光模式更好——激光对表面抗干扰能力强，袈裟褶皱和细小边缘都被清晰还原。</p>
+  <p>扫描没必要一次成型，复杂模型可以充分利用拼接降低单次难度。手办类后处理可结合高斯模糊和 AI 贴图进一步提升精度。扫完导进切片，用 SparkX i8 打印成型，实物摆在旁边一对比，克隆得还不错。</p>
+  <h2 class="sec"><span class="no">4</span>实战案例二：参数化——机械装配与 AI 的结合</h2>
+  <p>复刻带孔位、带卡扣、有尺寸配合的机械件是完全不同的赛道。以前在建模软件里逆向，需要人工提取轮廓、画草图再拉伸，精度高但耗费精力。</p>
+  <p>现在参数化逆向结合 AI，能力上限超出想象。比如 CNC Kitchen 最近做的那套基于 AI Agent 的扫描分析与逆向工具 ScanRuler：把 Pika 扫出的高精度网格扔进去，AI 自动识别、自动提取截面轮廓，直接输出 STEP 实体工程文件。</p>
+  <p>这才是扫描仪与 AI 结合的最强形态——扫描仪负责提供精确尺寸，AI 负责干脏活累活。</p>
+  <h2 class="sec"><span class="no">5</span>总结与建议</h2>
+  <p>回到开头的问题：我们到底需不需要一台扫描仪？</p>
+  <p>需要精确尺寸、有实物装配需求，优先考虑。经常做汽车、自行车、3D 打印机改装件，对严丝合缝的尺寸有硬性要求，高精度激光扫描配合现在的逆向工具，能省掉反复试错打印的大量时间和废料。</p>
+  <p>Pika 小巧可爱，作为入门款激光扫描仪，有需求的小伙伴还是可以大胆尝试。</p>
+  <p>激光扫描仪既不是无门槛无脑入手的复刻神器，也不是高不可攀的神秘专业工具。懂得上限与下限，以及你的真实需求，它才可能成为真正的好用工具。我是一言，下次深度评测，咱们接着聊。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
