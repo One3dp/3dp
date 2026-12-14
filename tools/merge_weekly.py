@@ -193,9 +193,6 @@ NAV = """<nav class="topnav">
       <a href="weekly-trends.html">每周趋势</a>
       <a href="blog.html">一言3D汇</a>
       <a href="new3dp.html">新机速测</a>
-      <a href="index.html#tools">打印工具</a>
-      <a href="index.html#resources">资源中心</a>
-      <a href="index.html#community">社区交流</a>
     </div>
     <div class="nav-right">
       <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
