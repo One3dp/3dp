@@ -1,4 +1,4 @@
-# 一言智造 One3DP · 3D打印工作站
+# 一言智造 ONE3DP · 3D打印工作站
 
 面向家用 / 消费级 3D 打印创作者与玩家的中文资讯与工具站，由自媒体「一言智造」维护。内容只聚焦桌面级 FDM / 树脂 / 扫描等消费级设备与模型生态，不收录工业金属、航空航天等 B2B 内容。
 
@@ -30,7 +30,7 @@
 
 ## 全站视觉规范
 
-所有页面共用 `assets/site.css` + `assets/site.js`：纸白 / 墨黑 / 一抹朱橙，直角细线、无阴影，支持深浅主题（localStorage 键 `one3dp_theme`）。
+所有页面共用 `assets/site.css` + `assets/site.js`：纸白 / 墨黑 / 一抹朱橙，直角细线、无阴影，支持深浅主题（localStorage 键 `ONE3DP_theme`）。
 
 新增页面时在 `</head>` 前引入 `assets/site.css`、在 `</body>` 前引入 `assets/site.js`（子目录用 `../assets/...`），即可自动获得统一顶栏、页脚、主题切换与回到顶部。首页 `index.html` 自带完整样式，不需要引入。
 
