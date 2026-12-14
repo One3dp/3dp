@@ -19,7 +19,7 @@
 | 资源中心 | `index.html#resources` | 耗材资料、模型比赛汇总等 |
 | 社区交流 | `index.html#community` | 社区入口 |
 
-全站统一导航：每周热点 / 每周趋势 / 一言3D汇 / 新机速测 / 打印工具 / 资源中心 / 社区交流（`assets/site.js` 注入）。
+全站统一导航：每周热点 / 每周趋势 / 一言3D汇 / 新机速测（`assets/site.js` 注入）。
 「每日热点」已取消，`daily-hotspots.html` 与 `每日热点.html` 跳转 `weekly.html`。
 
 ## 更新节奏
