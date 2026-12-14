@@ -109,3 +109,15 @@
     if (href.split('#')[0].split('/').pop() === here) a.classList.add('active');
   });
 })();
+
+/* 卡片题图跳转来源 2026-12-14 */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.card').forEach(function(card){
+    var src=card.querySelector('a.src')||card.querySelector('.body a[href]');
+    if(!src)return;
+    var box=card.querySelector('.imgbox');
+    if(box){box.style.cursor='pointer';box.addEventListener('click',function(){window.open(src.href,'_blank','noopener');});}
+    var h=card.querySelector('h3');
+    if(h){h.style.cursor='pointer';h.addEventListener('click',function(){window.open(src.href,'_blank','noopener');});}
+  });
+});
