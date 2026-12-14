@@ -13,13 +13,13 @@
 | 国内每周热点 | `daily-report.html` | 南极熊、3D打印资源网等国内媒体资讯 + MakerWorld 国内区热门榜 + B站 / 抖音 / 小红书视频热点 |
 | 国际每周热点 | `intl-report.html` | 国际媒体资讯 + MakerWorld 国际区 / Printables 模型榜 + YouTube 热门视频 |
 | 每周趋势 | `weekly-trends.html` | 每周六 11:00 更新；硬件/软件 3 条 + 模型 3 条卡片点评，每条带「一言点评」与覆盖窗口 |
-| 一言3D汇 | `blog.html` | 中文长文博客，分类 review / tutorial / model / notes，单篇在 `blog/` 下，转载编译注明原作者与出处 |
+| 造物笔记 | `blog.html` | 中文长文博客，分类 review / tutorial / model / notes，单篇在 `blog/` 下，转载编译注明原作者与出处 |
 | 新机速测 | `new3dp.html` | 新机介绍与评测卡片入口，机器子页面如 `new3dp-h3c.html`、`new3dp-p3c.html` |
 | 打印工具 | `index.html#tools` | 报价计算器、耗材管理等创作者小工具 |
 | 资源中心 | `index.html#resources` | 耗材资料、模型比赛汇总等 |
 | 社区交流 | `index.html#community` | 社区入口 |
 
-全站统一导航：每周热点 / 每周趋势 / 一言3D汇 / 新机速测（`assets/site.js` 注入）。
+全站统一导航：每周热点 / 每周趋势 / 造物笔记 / 新机速测（`assets/site.js` 注入）。
 「每日热点」已取消，`daily-hotspots.html` 与 `每日热点.html` 跳转 `weekly.html`。
 
 ## 更新节奏
@@ -40,7 +40,7 @@
 
 | 项 | 统一写法 |
 | --- | --- |
-| 栏目名 | `每周热点` / `每周趋势` / `一言3D汇` / `新机速测` |
+| 栏目名 | `每周热点` / `每周趋势` / `造物笔记` / `新机速测` |
 | 时间标签 | `近一周`（所有入口、按钮、副标题一致） |
 | 副标题 | `近一周 · 每周更新 · 北京时间 UTC+8 · 覆盖窗口：…` |
 | 页面标题 | `<栏目名> · <日期> · 3D打印工作台` |
