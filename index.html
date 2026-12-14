@@ -259,6 +259,50 @@ h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initi
 .sect-h h2::before{background:var(--blue);border-radius:0}
 .hot-card .hc-sq{background:var(--blue)}
 a:hover{color:var(--blue)}
+
+/* ===== 首页布局 v2 2026-12-14：编辑式排版，同配色 ===== */
+.wrap{max-width:1180px}
+.hero{grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:end;padding:44px 0 30px;border-bottom:2px solid var(--ink)}
+.hero-badge{background:none;color:var(--blue);padding:0;font-size:13px;letter-spacing:2px;font-weight:800}
+.hero h1{font-size:56px;line-height:1.08;letter-spacing:-1px;margin:10px 0 14px}
+.hero .tag{font-size:17px}
+.hero .sub{color:var(--muted);max-width:34em;margin-top:8px}
+.hero .sect-h{display:none}
+.hot-stack{gap:0;border-top:1px solid var(--line)}
+.hot-card{border:none;border-bottom:1px solid var(--line);padding:15px 4px;background:transparent}
+.hot-card b{font-size:17px}
+.hot-card:hover{background:var(--blue-soft)}
+.hot-card:hover b{color:var(--blue)}
+/* 常用工具：编号横排 */
+.cards{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-top:2px solid var(--ink);background:var(--card);counter-reset:tool;padding:0;margin-top:6px}
+.fcard{border:none;border-left:1px solid var(--line);min-height:0;padding:20px 20px 22px;background:transparent}
+.fcard:first-child{border-left:none}
+.fcard::before{counter-increment:tool;content:"0" counter(tool);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--blue);display:block;margin-bottom:26px}
+.fcard .wm{display:none}
+.fcard h3{font-size:19px;margin-bottom:8px}
+.fcard p{color:var(--muted);font-size:13.5px;line-height:1.7}
+.fcard:hover{background:var(--blue-soft)}
+.fcard:hover h3{color:var(--blue)}
+/* 板块标题：编号+粗线 */
+.sect{padding:44px 0 6px}
+.sect-h{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:0}
+.sect-h h2{font-size:22px}
+.sect-h h2::before{width:10px;height:10px;background:var(--blue)}
+/* 链接区：去卡片，细线分栏 */
+.linkgrid{grid-template-columns:repeat(4,1fr);gap:0}
+.lcard{border:none;border-left:1px solid var(--line);background:transparent;padding:18px 20px 14px}
+.lcard:nth-child(4n+1){border-left:none;padding-left:2px}
+.lcard h4{font-size:15px;margin-bottom:12px}
+.lcard h4 .dot{background:var(--blue);border-radius:0;width:8px;height:8px}
+.lcard li{padding:5px 0;border-bottom:1px dotted var(--line);font-size:13.5px}
+.lcard li:last-child{border-bottom:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:26px}.hero h1{font-size:40px}
+ .cards{grid-template-columns:repeat(2,1fr)}.fcard:nth-child(3){border-left:none}
+ .fcard{border-top:1px solid var(--line)}.fcard:nth-child(-n+2){border-top:none}
+ .linkgrid{grid-template-columns:repeat(2,1fr)}.lcard:nth-child(odd){border-left:none;padding-left:2px}
+}
+@media(max-width:560px){.cards,.linkgrid{grid-template-columns:1fr}.fcard,.lcard{border-left:none;padding-left:2px}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head><body data-theme="light">
