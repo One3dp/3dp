@@ -319,3 +319,5 @@ body .wrap > header.hero .pbtn{color:var(--ws-ink)!important;border-color:var(--
 .ph-img{background:#fff!important;color:#141414!important;border-bottom:1px solid var(--ws-line)}
 .ph-img .ph-cat{border:1px solid #141414!important;color:#141414!important}
 .ph-img .ph-title{color:#141414!important}
+
+.weekrange{display:flex;align-items:baseline;gap:14px;border:2px solid var(--ws-ink,#141414);padding:14px 18px;margin:18px 0;background:#fff}.weekrange b{font-size:28px;letter-spacing:.02em}.weekrange span{color:var(--ws-accent,#e64b23);font-weight:700}
