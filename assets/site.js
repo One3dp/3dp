@@ -49,9 +49,6 @@
             '<a href="' + base + 'weekly-trends.html">每周趋势</a>' +
             '<a href="' + base + 'blog.html">一言3D汇</a>' +
             '<a href="' + base + 'new3dp.html">新机速测</a>' +
-            '<a href="' + base + 'index.html#tools">打印工具</a>' +
-            '<a href="' + base + 'index.html#resources">资源中心</a>' +
-            '<a href="' + base + 'index.html#community">社区交流</a>' +
           '</nav>' +
           '<div class="ws-actions">' +
             '<button class="ws-btn" id="wsThemeBtn" title="切换深浅色" aria-label="切换深浅色">◐</button>' +
