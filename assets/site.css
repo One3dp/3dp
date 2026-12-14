@@ -227,13 +227,13 @@ body .tag,body .chip,body .badge2{
 
 /* ---------- 7. 注入的统一顶栏（archive / 跳转页） ---------- */
 .ws-masthead{position:sticky;top:0;z-index:80;background:var(--ws-bg);border-bottom:1px solid var(--ws-line)}
-.ws-inner{height:84px;max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:44px;min-width:0}
-.ws-brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;flex:none}
+.ws-inner{height:104px;max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:44px;min-width:0}
+.ws-brand{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;flex:none}
 .ws-mark{width:22px;height:22px;border:2px solid var(--ws-accent);display:inline-block;position:relative;flex:none}
 .ws-mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--ws-accent);opacity:.55}
 .ws-en{font-family:var(--ws-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--ws-muted);margin-left:2px}
-.ws-nav{display:flex;gap:38px;align-items:center;min-width:0}
-.ws-nav a{font-size:22px;font-weight:600;color:var(--ws-muted);position:relative;padding:6px 0;white-space:nowrap;transition:color .18s}
+.ws-nav{display:flex;gap:48px;align-items:center;min-width:0}
+.ws-nav a{font-size:34px;font-weight:600;color:var(--ws-muted);position:relative;padding:6px 0;white-space:nowrap;transition:color .18s}
 .ws-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ws-accent);transition:right .22s}
 .ws-nav a:hover{color:var(--ws-ink)}
 .ws-nav a:hover::after{right:0}
