@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H3C 打工程耗材费事吗？两条供料路径走对就不翻车 · 一言3D汇</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">一言3D汇</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>H3C 打工程耗材费事吗？两条供料路径走对就不翻车</h1>
+  <div class="sub">一言3D汇 · 教程 · 2026-12-14 · 一言智造实测</div>
+  <div class="statbar"><div class="stat"><b>2 条</b><span>供料路径</span></div><div class="stat"><b>4 个</b><span>官方细节</span></div><div class="stat"><b>5 类</b><span>工程耗材实测</span></div></div>
+</header>
+<div class="article">
+  <p>似乎有一种误解，觉得 H3C 打印工程耗材是一场噩梦——不是进料管里断料，就是齿轮打滑堵头。真的是这样吗？H3C 打印工程耗材到底有哪些注意事项呢？</p>
+  <p>今天我们结合拓竹官方 Wiki，使用 InsLogic 赞助的这一整套工程耗材——从 ASA、PA、PC-ABS，再到 PA6-CF 和 PA12-CF 上机实测，把 H3C 怎么送料、怎么打印这些实际体验一遍。</p>
+
+  <h2 class="sec"><span class="no">1</span>两条供料路径，走错最容易翻车</h2>
+  <p>觉得难打，十有八九是用老款 AMS 的经验去硬塞 H3C。H3C 配合 AMS 3H 其实是两条供料路径并存，走错了非常容易翻车。</p>
+  <h3 class="platform">第一条路：AMS 3H 自动进料</h3>
+  <p>像 InsLogic 这两卷 ASA 和纯 PA，表面光滑、没脆断风险，直接走自动进退料，也可以放烘干仓里边烘边打。</p>
+  <h3 class="platform">第二条路：机箱背板外挂支架</h3>
+  <p>像 PC-ABS，只要配方带 PC 就有极强的「缺口敏感性」，容易断在管子里；而 PA6-CF 和 PA12-CF 这类碳纤增强料表面粗糙、阻力大，走自动进料结果可想而知。</p>
+  <p>H3C 左右各提供了一个进料口，这样工程耗材和专用的支撑料都可以外挂直供了。我还给料管加了个快接头。</p>
+
+  <h2 class="sec"><span class="no">2</span>官方 4 个细节，一定要注意</h2>
+  <h3 class="platform">一、喷嘴口径与高流量限制</h3>
+  <p>H3C 出厂全系标配硬化钢喷嘴，耐磨没问题，但打碳纤和玻纤最好使用 0.6 / 0.8 喷嘴，减少堵头的风险。</p>
+  <h3 class="platform">二、高温余温堵头</h3>
+  <p>打印 65 度腔温的高温料时，挂架上闲置的 PLA 不用退出来；但高温件刚打完、腔温还没降下来时，千万别立刻紧接着打 PLA，余温会让低温料压扁堵头。</p>
+  <h3 class="platform">三、混打时的烘干温度</h3>
+  <p>如果 AMS 里同时放了 PLA 和工程料，烘干温度绝对不能超过 55 度，否则 PLA 直接在仓里软化变形。</p>
+  <h3 class="platform">四、打印板别混用、记得涂胶</h3>
+  <p>别拿 H2C 的打印板硬往 H3C 上塞，前沿离闪切挂架只有 2 毫米，极易撞机；打尼龙碳纤这类高温料，老老实实涂胶，既防翘边也防止翻车。</p>
+
+  <h2 class="sec"><span class="no">3</span>选材小知识：工程耗材的比重</h2>
+  <p>很多人以为工程料一定比 PLA 沉，其实普通 PLA 密度 1.24 左右；而 InsLogic 的 ASA 和纯 PA 密度只有 1.05 上下，天生比 PLA 轻；碳纤料里，尼龙 12 基材的 PA12-CF 密度只有 1.00 到 1.15，兼顾了低重量和高刚性；追求更高强度和耐温就选密度 1.18 左右的 PA6-CF。</p>
+
+  <h2 class="sec"><span class="no">4</span>难度星级（实测）</h2>
+  <p>TPU 2.85 难度一星——拓竹改变了规则；TPU 1.75：90A/95A 二星、85A 三星；ABS/ASA 二星，默认参数打印难度不大；PC-ABS 二星半，默认参数难度不大；PA6-CF 二星半，默认参数难度不大；PA12-CF 四星，更容易发生碰撞，对热床、仓温、风扇要求高。</p>
+  <p>所以 H3C 打工程料根本不是噩梦，记住今天的核心口诀：<b>ABS/ASA、纯 PA 走自动，PC-ABS、碳纤走外挂；0.6/0.8 标准头最稳妥，高温余温别急打 PLA。</b>让你少走很多弯路。</p>
+  <p>不过说实话，像 PA12-CF 这类工程耗材打印真心比 ABS 要难上不少。你在 H3C 上还遇到过什么奇葩问题？评论区告诉我！</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='one3dp_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
