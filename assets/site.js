@@ -1,5 +1,5 @@
 /* ============================================================
-   One3DP · 3D PRINT WORKSTATION — 全站统一行为层
+   ONE3DP · 3D PRINT WORKSTATION — 全站统一行为层
    为归档日报页等无导航页面补齐统一顶栏 / 页脚 / 主题切换 / 回到顶部
    不改动任何页面原有的业务逻辑
    ============================================================ */
@@ -10,7 +10,7 @@
   var src = (me && me.src) ? me.src : '';
   var match = src.match(/^(.*\/)assets\/site\.js(\?.*)?$/);
   var base = match ? match[1] : '';
-  var THEME_KEY = 'one3dp_theme';
+  var THEME_KEY = 'ONE3DP_theme';
 
   function theme() {
     return document.body.getAttribute('data-theme') || 'light';
@@ -80,7 +80,7 @@
             '</div>' +
           '</div>' +
           '<div class="ws-meta">' +
-            '<span>© 2026 一言智造 One3DP · 3D PRINT WORKSTATION</span>' +
+            '<span>© 2026 一言智造 ONE3DP · 3D PRINT WORKSTATION</span>' +
             '<a href="' + base + 'index.html">返回首页 ↑</a>' +
           '</div>' +
         '</div>' +
