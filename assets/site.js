@@ -47,7 +47,7 @@
           '<nav class="ws-nav" aria-label="主导航">' +
             '<a href="' + base + 'weekly.html">每周热点</a>' +
             '<a href="' + base + 'weekly-trends.html">每周趋势</a>' +
-            '<a href="' + base + 'blog.html">一言3D汇</a>' +
+            '<a href="' + base + 'blog.html">造物笔记</a>' +
             '<a href="' + base + 'new3dp.html">新机速测</a>' +
           '</nav>' +
           '<div class="ws-actions">' +
