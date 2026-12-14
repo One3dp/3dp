@@ -237,6 +237,28 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--card)}
 .hot-card .hc-sq{width:10px;height:10px;background:#e4572e;flex:none}
 .hot-card b{font-size:15px;font-weight:800;white-space:nowrap}
 .hot-card small{margin-left:auto;font-size:12px;color:var(--muted);text-align:right}
+
+/* ===== 首页统一全站皮肤 2026-12-14：纸白/墨黑/朱橙，直角细线无阴影 ===== */
+:root,body[data-theme="dark"]{
+  --bg:#f6f6f3;--card:#ffffff;--ink:#141414;--muted:#8b8b84;--line:#deded7;
+  --blue:#e64b23;--blue2:#e64b23;--blue-soft:#fceee9;
+  --teal:#141414;--teal2:#141414;--teal-soft:#eaeae4;
+  --green:#141414;--green2:#141414;--green-soft:#eaeae4;
+  --purple:#e64b23;--purple2:#e64b23;--purple-soft:#fceee9;
+  --orange:#e64b23;--orange2:#e64b23;--orange-soft:#fceee9;
+  --pink:#e64b23;--pink2:#e64b23;--pink-soft:#fceee9;
+  --shadow-s:none;--shadow-m:none;--shadow-l:none;--r:0;
+}
+body[data-theme="dark"]{--bg:#0e0e0d;--card:#161615;--ink:#f2f2ed;--muted:#8d8d86;--line:#2c2c29;--blue:#ff6a3d;--blue2:#ff6a3d;--blue-soft:#2a1811;--teal:#f2f2ed;--teal2:#f2f2ed;--teal-soft:#232321;--green:#f2f2ed;--green2:#f2f2ed;--green-soft:#232321;--purple:#ff6a3d;--purple2:#ff6a3d;--purple-soft:#2a1811;--orange:#ff6a3d;--orange2:#ff6a3d;--orange-soft:#2a1811;--pink:#ff6a3d;--pink2:#ff6a3d;--pink-soft:#2a1811}
+*{border-radius:0!important;box-shadow:none!important}
+.hero-badge{background:var(--blue);border-radius:0}
+h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--blue)}
+.fcard,.lcard,.hot-card{background:var(--card);border:1px solid var(--line)}
+.fcard:hover,.lcard:hover{border-color:var(--blue);transform:none}
+.fcard .wm{color:var(--line)}
+.sect-h h2::before{background:var(--blue);border-radius:0}
+.hot-card .hc-sq{background:var(--blue)}
+a:hover{color:var(--blue)}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head><body data-theme="light">
