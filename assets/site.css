@@ -233,7 +233,7 @@ body .tag,body .chip,body .badge2{
 .ws-mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--ws-accent);opacity:.55}
 .ws-en{font-family:var(--ws-mono);font-size:11px;font-weight:400;letter-spacing:1px;color:var(--ws-muted);margin-left:2px}
 .ws-nav{display:flex;gap:48px;align-items:center;min-width:0}
-.ws-nav a{font-size:20px;font-weight:600;color:var(--ws-muted);position:relative;padding:6px 0;white-space:nowrap;transition:color .18s}
+.ws-nav a{font-size:17px;font-weight:600;color:var(--ws-muted);position:relative;padding:6px 0;white-space:nowrap;transition:color .18s}
 .ws-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ws-accent);transition:right .22s}
 .ws-nav a:hover{color:var(--ws-ink)}
 .ws-nav a:hover::after{right:0}
@@ -310,7 +310,7 @@ body .wrap > header.hero .pbtn{color:var(--ws-ink)!important;border-color:var(--
 .page-hero .sub{color:var(--ws-muted)!important;font-size:13.5px!important;margin-top:6px!important}
 
 /* 导航字号34强覆盖 2026-12-14 */
-.navtabs a{font-size:20px!important;font-weight:600!important;padding:8px 18px!important}
+.navtabs a{font-size:17px!important;font-weight:600!important;padding:8px 18px!important}
 .logo{font-size:22px!important}
 .topnav .inner{height:80px!important}
-.ws-nav a{font-size:20px!important}
+.ws-nav a{font-size:17px!important}
