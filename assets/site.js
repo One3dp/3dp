@@ -125,9 +125,9 @@ document.addEventListener('DOMContentLoaded',function(){
 /* 模型卡题图跳转 2026-12-14 */
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.mcard,.vcard').forEach(function(card){
-    var src=card.querySelector('h4 a[href],h3 a[href],a.src,.mbody a[href],.vbody a[href]');
+    var src=card.querySelector('h4 a[href],h3 a[href],a.src,.mbody a[href],.vbody a[href],.info a[href]');
     if(!src)return;
-    var box=card.querySelector('.mimg,.vimg,.imgbox');
+    var box=card.querySelector('.mimg,.vimg,.imgbox')||card.querySelector('img');
     if(box){box.style.cursor='pointer';box.addEventListener('click',function(){window.open(src.href,'_blank','noopener');});}
   });
 });
