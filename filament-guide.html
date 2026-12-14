@@ -155,7 +155,7 @@
     <div class="empty" id="empty">没有匹配的记录</div>
   </div>
 </div>
-<div class="credit">数据来源：一言智造整理 · 页面运行时加载 filament-guide.json · 作者：一言智造One3DP</div>
+<div class="credit">数据来源：一言智造整理 · 页面运行时加载 filament-guide.json · 作者：一言智造ONE3DP</div>
 
 <div class="modal" id="pmodal">
   <div class="pcard">
@@ -308,7 +308,7 @@ fetch('filament-guide.json?t='+Date.now()).then(function(r){return r.json();}).t
 $('q').addEventListener('input',function(){if(DATA)render();});
 $('fType').addEventListener('change',function(){if(DATA)render();});
 $('fRate').addEventListener('change',function(){if(DATA)render();});
-var THEME_KEY='one3dp_theme';
+var THEME_KEY='ONE3DP_theme';
 function applyTheme(t){
   document.body.dataset.theme=t;
   document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
