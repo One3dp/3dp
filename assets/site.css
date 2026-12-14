@@ -303,3 +303,8 @@ body .wrap > header.hero,body header.hero{
 body .wrap > header.hero .sub{color:var(--ws-muted)!important}
 body .wrap > header.hero .stat{border:1px solid var(--ws-line)!important;color:var(--ws-ink)!important}
 body .wrap > header.hero .pbtn{color:var(--ws-ink)!important;border-color:var(--ws-line)!important}
+
+/* 工具页标题与全站页头一致 2026-12-14 */
+.page-hero{background:transparent!important;color:var(--ws-ink)!important;border-bottom:2px solid var(--ws-ink)!important;padding:18px 2px 16px!important;margin-bottom:18px!important}
+.page-hero h1{font-size:32px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.15!important}
+.page-hero .sub{color:var(--ws-muted)!important;font-size:13.5px!important;margin-top:6px!important}
