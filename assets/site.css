@@ -283,3 +283,14 @@ body .tag,body .chip,body .badge2{
 .hero .stat{padding:8px 12px!important}
 .hero .stat b{font-size:18px!important}
 .hero .btns{margin-top:12px!important}
+
+/* 页头去黑底 2026-12-14 */
+.hero,body .wrap > header:not(.hero){
+  background:transparent!important;color:var(--ws-ink)!important;
+  border-bottom:2px solid var(--ws-ink)!important;
+  padding:18px 2px 16px!important;
+}
+.hero .sub{color:var(--ws-muted)!important;opacity:1!important}
+.hero .stat{border:1px solid var(--ws-line)!important;color:var(--ws-ink)!important;opacity:1!important}
+.hero .pbtn,body .wrap > header .btns .pbtn{color:var(--ws-ink)!important;border-color:var(--ws-line)!important}
+.hero .pbtn:hover,body .wrap > header .btns .pbtn:hover{background:var(--ws-ink)!important;color:var(--ws-bg)!important}
