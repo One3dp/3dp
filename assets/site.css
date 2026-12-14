@@ -308,3 +308,9 @@ body .wrap > header.hero .pbtn{color:var(--ws-ink)!important;border-color:var(--
 .page-hero{background:transparent!important;color:var(--ws-ink)!important;border-bottom:2px solid var(--ws-ink)!important;padding:18px 2px 16px!important;margin-bottom:18px!important}
 .page-hero h1{font-size:32px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.15!important}
 .page-hero .sub{color:var(--ws-muted)!important;font-size:13.5px!important;margin-top:6px!important}
+
+/* 导航字号34强覆盖 2026-12-14 */
+.navtabs a{font-size:34px!important;font-weight:600!important;padding:8px 18px!important}
+.logo{font-size:30px!important}
+.topnav .inner{height:104px!important}
+.ws-nav a{font-size:34px!important}
