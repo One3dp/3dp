@@ -41,7 +41,7 @@
       '<header class="ws-masthead">' +
         '<div class="ws-inner">' +
           '<a class="ws-brand" href="' + base + 'index.html">' +
-            '<img src="' + base + 'assets/img/one3dp-icon.png" alt="一言" style="width:34px;height:34px;border-radius:50%;vertical-align:-9px;margin-right:8px">一言智造' +
+            '<img src="' + base + 'assets/img/one3dp-icon.png" alt="一言" style="width:30px;height:30px;border-radius:50%;vertical-align:-9px;margin-right:8px">一言智造' +
             '<span class="ws-en">ONE3DP</span>' +
           '</a>' +
           '<nav class="ws-nav" aria-label="主导航">' +
@@ -160,7 +160,7 @@ document.querySelectorAll('h2,h3,h4,.col-h,.sub-h').forEach(function(el){
 (function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';var l=document.querySelector('link[rel="icon"]')||document.createElement('link');l.rel='icon';l.type='image/png';l.href=b+'assets/img/one3dp-icon.png';document.head.appendChild(l);})();
 // 品牌方块换一言头像 + 红方块隐藏
 (function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';
-document.querySelectorAll('.ws-mark,.mark').forEach(function(m){var i=document.createElement('img');i.src=b+'assets/img/one3dp-icon.png';i.alt='一言';i.style.cssText='width:34px;height:34px;border-radius:50%;vertical-align:-9px;margin-right:8px';m.replaceWith(i);});
+document.querySelectorAll('.ws-mark,.mark').forEach(function(m){var i=document.createElement('img');i.src=b+'assets/img/one3dp-icon.png';i.alt='一言';i.style.cssText='width:30px;height:30px;border-radius:50%;vertical-align:-9px;margin-right:8px';m.replaceWith(i);});
 document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='none';});})();
 // 左侧页面导航（自动收集 h2）
 (function(){
