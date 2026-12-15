@@ -341,3 +341,5 @@ h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
 @media(max-width:1150px){.ws-sidenav{display:none}}
 
 .sec .no{display:none!important}
+.navtabs a,.ws-nav a{font-size:15px!important;white-space:nowrap}
+.navtabs,.ws-nav{gap:18px!important;flex-wrap:nowrap}
