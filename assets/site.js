@@ -161,3 +161,14 @@ document.querySelectorAll('h2,h3,h4,.col-h,.sub-h').forEach(function(el){
 (function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';
 document.querySelectorAll('.ws-mark,.mark').forEach(function(m){var i=document.createElement('img');i.src=b+'assets/img/one3dp-icon.png';i.alt='一言';i.style.cssText='width:34px;height:34px;border-radius:50%;vertical-align:-9px;margin-right:8px';m.replaceWith(i);});
 document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='none';});})();
+// 左侧页面导航（自动收集 h2）
+(function(){
+  var hs=[...document.querySelectorAll('h2.sec, .sect-h h2')].filter(function(h){return h.textContent.trim().length>1;});
+  if(hs.length<2)return;
+  var nav=document.createElement('nav');nav.className='ws-sidenav';
+  nav.innerHTML='<div class="ws-sidenav-t">页面导航</div>'+hs.map(function(h,i){
+    if(!h.id)h.id='sec-'+i;
+    return '<a href="#'+h.id+'">'+h.textContent.trim().replace(/^\d+\s*/,'')+'</a>';
+  }).join('');
+  document.body.appendChild(nav);
+})();
