@@ -334,7 +334,7 @@ h2:has(.ws-ic)::before,h3:has(.ws-ic)::before{display:none!important}
 .hc-sq,.dot{display:none!important}
 
 h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
-.ws-sidenav{position:fixed;left:18px;top:230px;width:150px;display:flex;flex-direction:column;gap:2px;font-size:14px;z-index:50}
+.ws-sidenav{position:fixed;left:18px;top:230px;width:215px;display:flex;flex-direction:column;gap:2px;font-size:14px;z-index:50}
 .ws-sidenav-t{font-weight:700;margin-bottom:6px;color:var(--ws-ink,#141414)}
 .ws-sidenav a{color:#666;text-decoration:none;padding:4px 8px;border-left:2px solid #e5e0d8}
 .ws-sidenav a:hover{color:var(--ws-accent,#e64b23);border-left-color:var(--ws-accent,#e64b23)}
