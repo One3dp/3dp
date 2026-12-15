@@ -186,7 +186,7 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
 document.querySelectorAll('a[href$="weekly.html"]').forEach(function(a){
   if(a.closest('.hot-stack'))return;
   if(a.textContent.trim()!=='每周热点')return;
-  var a1=a.cloneNode(false);a1.href=b+'daily-report.html';a1.textContent='国内每周';
-  var a2=a.cloneNode(false);a2.href=b+'intl-report.html';a2.textContent='国际每周';
+  var a1=a.cloneNode(false);a1.href=b+'daily-report.html';a1.textContent='国内每周';a1.classList.toggle('active',location.pathname.indexOf('daily-report')>=0);
+  var a2=a.cloneNode(false);a2.href=b+'intl-report.html';a2.textContent='国际每周';a2.classList.toggle('active',location.pathname.indexOf('intl-report')>=0);
   a.replaceWith(a1,a2);
 });})();
