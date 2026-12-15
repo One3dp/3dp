@@ -167,7 +167,7 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
   var hs=[...document.querySelectorAll('h2.sec, .sect-h h2')].filter(function(h){return h.textContent.trim().length>1;});
   if(hs.length<2)return;
   var nav=document.createElement('nav');nav.className='ws-sidenav';
-  nav.innerHTML='<div class="ws-sidenav-t">页面导航</div>'+hs.map(function(h,i){
+  var pt=(document.querySelector('h1')||{}).textContent||'页面导航';nav.innerHTML='<div class="ws-sidenav-t">'+pt.trim()+'</div>'+hs.map(function(h,i){
     if(!h.id)h.id='sec-'+i;
     var t=h.textContent.trim().replace(/^\d+\s*/,'').replace(/[（(].*$/,'').trim();return '<a href="#'+h.id+'">'+t+'</a>';
   }).join('');
