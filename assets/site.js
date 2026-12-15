@@ -174,8 +174,8 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
 })();
 // 首页入口卡图标
 (function(){
-  var M={'每周热点':'flame','每周趋势':'trend','造物随笔':'pen','新机速测':'printer'};
+  var P={'每周热点':'<path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 6 13 4 12 2z"/>','每周趋势':'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>','造物随笔':'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>','新机速测':'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>'};
   document.querySelectorAll('.hot-card b').forEach(function(b){
-    var k=b.textContent.trim(); if(M[k]&&!b.querySelector('.ws-ic')) b.insertAdjacentHTML('afterbegin',ic(M[k]));
+    var k=b.textContent.trim(); if(P[k]&&!b.querySelector('.ws-ic')) b.insertAdjacentHTML('afterbegin','<span class="ws-ic"><svg viewBox="0 0 24 24">'+P[k]+'</svg></span>');
   });
 })();
