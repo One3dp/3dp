@@ -239,7 +239,7 @@ def main():
 <div class="wrap">
 <header class="hero">
   <h1>每周热点</h1>
-  <div class="sub">覆盖窗口：{window}（近一周）· 家用 / 消费级 3D 打印 · 每周六更新 · 北京时间 UTC+8 · 国内与国际分开看</div>
+  <div class="sub">覆盖窗口：<b style="color:#141414;font-size:1.15em">{window}</b>（近一周）· 家用 / 消费级 3D 打印 · 每周六更新 · 北京时间 UTC+8 · 国内与国际分开看</div>
   
   <div class="statbar"><div class="stat"><b>{d_count}</b><span>国内条目（动态 · 模型榜 · 视频）</span></div><div class="stat"><b>{i_count}</b><span>国际条目（资讯 · 模型榜 · 视频）</span></div></div>
 </header>
@@ -253,7 +253,7 @@ def main():
 {chr(10).join(i_secs)}
 
 <footer>
-每周热点 · 国内与国际分开更新 · 由 一言智造One3DP 每周六生成，配图存入站点本地</footer>
+每周热点 · 国内与国际分开更新 · 由 一言智造 ONE3DP 每周六生成，配图存入站点本地</footer>
 </div>
 <div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
   <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
