@@ -330,3 +330,5 @@ h2.sec .ws-ic svg{width:22px;height:22px}
 .statbar{display:none!important}
 
 h2:has(.ws-ic)::before,h3:has(.ws-ic)::before{display:none!important}
+
+.hc-sq,.dot{display:none!important}
