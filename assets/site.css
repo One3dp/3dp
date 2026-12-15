@@ -332,3 +332,5 @@ h2.sec .ws-ic svg{width:22px;height:22px}
 h2:has(.ws-ic)::before,h3:has(.ws-ic)::before{display:none!important}
 
 .hc-sq,.dot{display:none!important}
+
+h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
