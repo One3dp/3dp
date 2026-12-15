@@ -131,3 +131,26 @@ document.addEventListener('DOMContentLoaded',function(){
     if(box){box.style.cursor='pointer';box.addEventListener('click',function(){window.open(src.href,'_blank','noopener');});}
   });
 });
+
+// 红色线条图标（借鉴造物矩阵风格）
+(function(){
+var I={
+ box:'<path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+ flame:'<path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 6 13 4 12 2z"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+ printer:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+ tool:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>',
+ download:'<path d="M12 3v12M6 11l6 6 6-6M4 21h16"/>',
+ video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/>',
+ layers:'<path d="M12 2l10 6-10 6L2 8l10-6z"/><path d="M2 14l10 6 10-6"/>',
+ calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>'
+};
+function ic(n){return '<span class="ws-ic"><svg viewBox="0 0 24 24">'+I[n]+'</svg></span>';}
+var map=[['每周热点','flame'],['每周趋势','trend'],['行业趋势','trend'],['模型趋势','box'],['造物随笔','pen'],['新机速测','printer'],['常用工具','tool'],['在线工具','tool'],['切片软件','layers'],['模型网站','box'],['AI 建模','layers'],['最新文章','pen'],['机器卡片','printer'],['对照总览','layers'],['国内每周热点','flame'],['国际每周热点','flame']];
+document.querySelectorAll('h2,h3,h4').forEach(function(el){
+  if(el.querySelector('.ws-ic'))return;
+  var t=el.textContent;
+  for(var i=0;i<map.length;i++){if(t.indexOf(map[i][0])>=0){el.insertAdjacentHTML('afterbegin',ic(map[i][1]));break;}}
+});
+})();
