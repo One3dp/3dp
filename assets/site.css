@@ -349,4 +349,4 @@ h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
 .tool-num,.num{display:none!important}
 
 .fcard::before{display:none!important}
-#workspace .hero{background:linear-gradient(90deg,rgba(246,246,243,.92) 30%,rgba(246,246,243,.35)),url('img/blog/zaowu-giftbox.jpg') right center/cover no-repeat;border-radius:12px;padding:28px}
+#workspace .hero{background:linear-gradient(90deg,rgba(246,246,243,.92) 30%,rgba(246,246,243,.35)),url('img/hero-zaowu.jpg') right center/cover no-repeat;border-radius:12px;padding:28px}
