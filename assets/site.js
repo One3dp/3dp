@@ -157,3 +157,7 @@ document.querySelectorAll('h2,h3,h4').forEach(function(el){
 
 // favicon 换一言图标
 (function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';var l=document.querySelector('link[rel="icon"]')||document.createElement('link');l.rel='icon';l.type='image/png';l.href=b+'assets/img/one3dp-icon.png';document.head.appendChild(l);})();
+// 品牌方块换一言头像 + 红方块隐藏
+(function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';
+document.querySelectorAll('.ws-mark,.mark').forEach(function(m){var i=document.createElement('img');i.src=b+'assets/img/one3dp-icon.png';i.alt='一言';i.style.cssText='width:34px;height:34px;border-radius:50%;vertical-align:-9px;margin-right:8px';m.replaceWith(i);});
+document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='none';});})();
