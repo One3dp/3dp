@@ -328,3 +328,5 @@ h2.sec .ws-ic svg{width:22px;height:22px}
 
 /* 统计框全站隐藏（2026-12-16 用户定） */
 .statbar{display:none!important}
+
+h2:has(.ws-ic)::before,h3:has(.ws-ic)::before{display:none!important}
