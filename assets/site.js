@@ -147,8 +147,8 @@ var I={
  calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>'
 };
 function ic(n){return '<span class="ws-ic"><svg viewBox="0 0 24 24">'+I[n]+'</svg></span>';}
-var map=[['每周热点','flame'],['每周趋势','trend'],['行业趋势','trend'],['模型趋势','box'],['造物随笔','pen'],['新机速测','printer'],['打印工具','tool'],['常用工具','tool'],['报价','tool'],['耗材','layers'],['模型比赛','flame'],['入口','trend'],['在线工具','tool'],['切片软件','layers'],['模型网站','box'],['AI 建模','layers'],['最新文章','pen'],['机器卡片','printer'],['对照总览','layers'],['国内每周热点','flame'],['国际每周热点','flame']];
-document.querySelectorAll('h2,h3,h4').forEach(function(el){
+var map=[['每周热点','flame'],['每周趋势','trend'],['行业趋势','trend'],['模型趋势','box'],['造物随笔','pen'],['新机速测','printer'],['打印工具','tool'],['常用工具','tool'],['报价','tool'],['耗材','layers'],['模型比赛','flame'],['入口','trend'],['在线工具','tool'],['切片软件','layers'],['模型网站','box'],['AI 建模','layers'],['最新文章','pen'],['机器卡片','printer'],['对照总览','layers'],['国内每周热点','flame'],['国际每周热点','flame'],['资源中心','box'],['行业资讯','flame'],['创作中心','pen'],['写作发布','pen'],['采购渠道','tool'],['社区交流','trend'],['讨论社区','trend'],['视频社区','trend'],['改造空间','tool'],['创客空间','printer']];
+document.querySelectorAll('h2,h3,h4,.col-h,.sub-h').forEach(function(el){
   if(el.querySelector('.ws-ic'))return;
   var t=el.textContent;
   for(var i=0;i<map.length;i++){if(t.indexOf(map[i][0])>=0){el.insertAdjacentHTML('afterbegin',ic(map[i][1]));break;}}
