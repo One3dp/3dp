@@ -345,3 +345,7 @@ h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
 .navtabs,.ws-nav{gap:18px!important;flex-wrap:nowrap}
 
 .stats{display:none!important}
+
+.tool-num,.num{display:none!important}
+
+.fcard::before{display:none!important}
