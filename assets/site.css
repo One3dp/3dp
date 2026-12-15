@@ -325,3 +325,6 @@ body .wrap > header.hero .pbtn{color:var(--ws-ink)!important;border-color:var(--
 .ws-ic{display:inline-flex;vertical-align:-3px;margin-right:8px;color:var(--ws-accent,#e64b23)}
 .ws-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 h2.sec .ws-ic svg{width:22px;height:22px}
+
+/* 统计框全站隐藏（2026-12-16 用户定） */
+.statbar{display:none!important}
