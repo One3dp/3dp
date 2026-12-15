@@ -41,7 +41,7 @@
       '<header class="ws-masthead">' +
         '<div class="ws-inner">' +
           '<a class="ws-brand" href="' + base + 'index.html">' +
-            '<span class="ws-mark" aria-hidden="true"></span>一言智造' +
+            '<img src="' + base + 'assets/img/one3dp-icon.png" alt="一言" style="width:34px;height:34px;border-radius:50%;vertical-align:-9px;margin-right:8px">一言智造' +
             '<span class="ws-en">ONE3DP</span>' +
           '</a>' +
           '<nav class="ws-nav" aria-label="主导航">' +
@@ -154,3 +154,6 @@ document.querySelectorAll('h2,h3,h4').forEach(function(el){
   for(var i=0;i<map.length;i++){if(t.indexOf(map[i][0])>=0){el.insertAdjacentHTML('afterbegin',ic(map[i][1]));break;}}
 });
 })();
+
+// favicon 换一言图标
+(function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';var l=document.querySelector('link[rel="icon"]')||document.createElement('link');l.rel='icon';l.type='image/png';l.href=b+'assets/img/one3dp-icon.png';document.head.appendChild(l);})();
