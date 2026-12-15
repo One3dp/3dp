@@ -169,7 +169,7 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
   var nav=document.createElement('nav');nav.className='ws-sidenav';
   nav.innerHTML='<div class="ws-sidenav-t">页面导航</div>'+hs.map(function(h,i){
     if(!h.id)h.id='sec-'+i;
-    return '<a href="#'+h.id+'">'+h.textContent.trim().replace(/^\d+\s*/,'')+'</a>';
+    var t=h.textContent.trim().replace(/^\d+\s*/,'').replace(/[（(].*$/,'').replace(/·.*$/,'').trim();return '<a href="#'+h.id+'">'+t+'</a>';
   }).join('');
   document.body.appendChild(nav);
 })();
