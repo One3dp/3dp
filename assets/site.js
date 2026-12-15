@@ -172,3 +172,10 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
   }).join('');
   document.body.appendChild(nav);
 })();
+// 首页入口卡图标
+(function(){
+  var M={'每周热点':'flame','每周趋势':'trend','造物随笔':'pen','新机速测':'printer'};
+  document.querySelectorAll('.hot-card b').forEach(function(b){
+    var k=b.textContent.trim(); if(M[k]&&!b.querySelector('.ws-ic')) b.insertAdjacentHTML('afterbegin',ic(M[k]));
+  });
+})();
