@@ -45,7 +45,8 @@
             '<span class="ws-en">ONE3DP</span>' +
           '</a>' +
           '<nav class="ws-nav" aria-label="主导航">' +
-            '<a href="' + base + 'weekly.html">每周热点</a>' +
+            '<a href="' + base + 'daily-report.html">国内每周</a>' +
+            '<a href="' + base + 'intl-report.html">国际每周</a>' +
             '<a href="' + base + 'weekly-trends.html">每周趋势</a>' +
             '<a href="' + base + 'blog.html">造物随笔</a>' +
             '<a href="' + base + 'new3dp.html">新机速测</a>' +
@@ -179,3 +180,13 @@ document.querySelectorAll('.hc-sq,.dot').forEach(function(s){s.style.display='no
     var k=b.textContent.trim(); if(P[k]&&!b.querySelector('.ws-ic')) b.insertAdjacentHTML('afterbegin','<span class="ws-ic"><svg viewBox="0 0 24 24">'+P[k]+'</svg></span>');
   });
 })();
+
+// 导航：每周热点拆国内每周/国际每周
+(function(){var b=location.pathname.indexOf('/blog/')>=0?'../':'';
+document.querySelectorAll('a[href$="weekly.html"]').forEach(function(a){
+  if(a.closest('.hot-stack'))return;
+  if(a.textContent.trim()!=='每周热点')return;
+  var a1=a.cloneNode(false);a1.href=b+'daily-report.html';a1.textContent='国内每周';
+  var a2=a.cloneNode(false);a2.href=b+'intl-report.html';a2.textContent='国际每周';
+  a.replaceWith(a1,a2);
+});})();
