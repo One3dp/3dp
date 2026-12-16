@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【1 小时实操】AI 时代的免费 3D CAD「SolidCraft」入门——从安装到 AI 智能体联动建模 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+.article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px}.article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <h1>【1 小时实操】AI 时代的免费 3D CAD「SolidCraft」入门——从安装到 AI 智能体联动建模</h1>
+  <div class="sub">造物手记 · 教程 · 原文 FabScene（ファブシーン）· 2026-12-16 · 全文翻译</div>
+</header>
+<div class="article">
+  <p class="notice">本文为中文翻译，原文出处：FabScene《【1時間で実践】AI時代の無料3D CAD「SolidCraft」入門──インストールからAIエージェント連携モデリングまで》，原文链接：<a href="https://fabscene.com/new/special/solidcraft-cad-tutorial-01/">https://fabscene.com/new/special/solidcraft-cad-tutorial-01/</a></p>
+  <figure><img src="../assets/img/blog/solidcraft/00.webp" alt="SolidCraft" loading="lazy"><figcaption>SolidCraft</figcaption></figure>
+  <p>2026 年 10 月登场的「SolidCraft」，是一款浏览器和桌面端都能用的开源参数化 3D CAD。它在 GitHub 上公开的全部版本累计下载量，截至 12 月 14 日合计约 411 万次，受到不少关注。</p>
+  <p>桌面版支持 Windows、macOS、Linux，标准搭载了用于连接 AI 智能体与外部工具的通用规范 MCP（Model Context Protocol，模型上下文协议）服务器功能。除了像一般 3D CAD 那样手动建模，它的特点是还能让 AI 智能体直接操作 CAD，用自然语言指令推进设计。</p>
+  <figure><img src="../assets/img/blog/solidcraft/01.webp" alt="SolidCraft 与 AI 智能体联动" loading="lazy"><figcaption>SolidCraft 与 AI 智能体联动</figcaption></figure>
+  <p>不用逐个去学 CAD 的基本操作，从和 AI 对话就能开始建模，因此也有望缩短设计时间、降低成本。</p>
+  <p>本文尽量不做手动建模操作，把实用品的设计交给 AI 智能体，一边验证 SolidCraft 的易用性和 AI 联动的实用性。题材选了支持竖放、横放两种姿势的 iPhone 支架。</p>
+  <p>从软件安装、与 AI 智能体联动、建模指令的下法，到 3D 打印数据的导出，请把这篇当作开始使用 SolidCraft 的教程参考。</p>
+  <h2 class="sec">SolidCraft 的安装与 AI 智能体联动</h2>
+  <figure><img src="../assets/img/blog/solidcraft/02.webp" alt="SolidCraft 官网。" loading="lazy"><figcaption>SolidCraft 官网。</figcaption></figure>
+  <p>本文使用截至 2026 年 12 月 14 日的 macOS 版。在<a href="https://solidcraft.io">官网</a>下载页选择「Download for macOS」，下载与所用 Mac 对应的安装包。打开下载的文件，按画面提示把 SolidCraft 加入 Applications 文件夹，就准备好了。</p>
+  <figure><img src="../assets/img/blog/solidcraft/03.webp" alt="SolidCraft 启动画面。" loading="lazy"><figcaption>SolidCraft 启动画面。</figcaption></figure>
+  <p>启动 SolidCraft 后会显示起始页。在笔者的环境里，首次启动就是日语界面。</p>
+  <p>选择「新设计（新しいデザイン）」，打开 3D 建模主画面。画面上部排列着草图、拉伸等工具，左侧显示模型构成和操作历史。</p>
+  <figure><img src="../assets/img/blog/solidcraft/04.webp" alt="SolidCraft 设计画面。" loading="lazy"><figcaption>SolidCraft 设计画面。</figcaption></figure>
+  <h3 class="platform">一行命令轻松联动</h3>
+  <figure><img src="../assets/img/blog/solidcraft/05.webp" alt="画面上部的气泡标记就是「助手（アシスタント）」。" loading="lazy"><figcaption>画面上部的气泡标记就是「助手（アシスタント）」。</figcaption></figure>
+  <p>要与 AI 智能体联动，选择画面上部的「助手」。</p>
+  <p>AI 模型并不是内置在 SolidCraft 本身里，而是连接 OpenAI 的 Codex、Anthropic 的 Claude Code 等外部 AI 智能体来使用。因此根据所用 AI 服务，可能需要另行签约或付费。这次笔者用自己的 ChatGPT Plus 账号登录 Codex 使用。</p>
+  <figure><img src="../assets/img/blog/solidcraft/06.webp" alt="启动助手后，画面右侧显示聊天框。" loading="lazy"><figcaption>启动助手后，画面右侧显示聊天框。</figcaption></figure>
+  <p>聊天框打开后，选择要用的智能体。</p>
+  <p>第一次显示「找不到智能体（エージェントが見つかりません）」，于是按画面提示安装了 Codex 用的 ACP 适配器。ACP（Agent Client Protocol，智能体客户端协议）是连接应用程序与 AI 智能体的通信规范。</p>
+  <figure><img src="../assets/img/blog/solidcraft/07.webp" alt="启动助手后，画面右侧显示聊天框。" loading="lazy"><figcaption>启动助手后，画面右侧显示聊天框。</figcaption></figure>
+  <p>复制画面显示的以下命令，粘贴到 macOS 的「终端」，按 Enter 执行。</p>
+  <pre>npm install -g @agentclientprotocol/codex-acp</pre>
+  <p>npm 是管理 JavaScript 相关包的工具，随 Node.js 一起引入；如果所用环境还没装 Node.js，先装好它。</p>
+  <p>自动处理完成后，执行以下命令。</p>
+  <pre>codex-acp --version</pre>
+  <p>显示版本号就说明安装完成。之后点聊天框的「重新搜索（再検索）」，选择「Codex」再点「连接（接続）」。这样 SolidCraft 的聊天框就与 Codex 联动了。</p>
+  <figure><img src="../assets/img/blog/solidcraft/08.webp" alt="连接后可以选择所用 AI 模型、给智能体的操作权限，以及 Collaboration mode（协作模式）。" loading="lazy"><figcaption>连接后可以选择所用 AI 模型、给智能体的操作权限，以及 Collaboration mode（协作模式）。</figcaption></figure>
+  <h2 class="sec">只靠给 AI 下指令，为 iPhone 支架建模</h2>
+  <p>接下来让 AI 智能体为支持竖放、横放的 iPhone 14 Pro 支架建模。</p>
+  <p>先把想要的形状画成手绘草图，把设计要求整理成简单备忘。把这些喂给 ChatGPT，让它生成交给 SolidCraft 的提示词，以及展示完成形态的 3D CG 效果图。</p>
+  <figure><img src="../assets/img/blog/solidcraft/09.webp" alt="喂给 ChatGPT 的手绘草图。附上「能在 Bambu Lab A1 mini 上打印的尺寸／材料 PLA／想做 iPhone 14 Pro 支架。能竖放和横放。竖放处稍微凹陷」等备忘，让它清稿。" loading="lazy"><figcaption>喂给 ChatGPT 的手绘草图。附上「能在 Bambu Lab A1 mini 上打印的尺寸／材料 PLA／想做 iPhone 14 Pro 支架。能竖放和横放。竖放处稍微凹陷」等备忘，让它清稿。</figcaption></figure>
+  <figure><img src="../assets/img/blog/solidcraft/10.webp" alt="ChatGPT 生成的支架完成效果图。" loading="lazy"><figcaption>ChatGPT 生成的支架完成效果图。</figcaption></figure>
+  <p>输入 SolidCraft 的提示词如下。要点是没有指定具体尺寸：从 iPhone 机身尺寸和 3D 打印机规格的调查，到支架外形尺寸和倾斜角度的决定，全部交给 AI 智能体。</p>
+  <pre>参考附件图片，设计一个 iPhone 14 Pro 用的智能手机支架。
+
+【形状・功能】
+・支持竖放、横放两种姿势。
+・从侧面看接近三角形，带倾斜面。
+・横放时，手机能直接放在倾斜面上。
+・竖放时，手机能收进倾斜面中央的浅凹部。
+・前端设防滑落的凸起。
+・兼顾手机背面摄像头凸起和放置时的稳定性。
+
+【打印条件】
+・3D 打印机：Bambu Lab A1 mini
+・材料：一般 PLA
+・无需组装的一体结构。
+・尽量不用支撑材就能打印的形状。
+
+【设计条件】
+・查明 iPhone 14 Pro 机身尺寸和 Bambu Lab A1 mini 最大打印尺寸后再设计。
+・假设手机不带壳使用。
+・支架外形尺寸、倾斜角度、凹部深度等，考虑易用性和可打印性后决定。</pre>
+  <h3 class="platform">AI 自主推进建模</h3>
+  <figure><img src="../assets/img/blog/solidcraft/11.webp" alt="SolidCraft 的助手不仅能输入文本，也能输入图片。" loading="lazy"><figcaption>SolidCraft 的助手不仅能输入文本，也能输入图片。</figcaption></figure>
+  <p>把刚才的提示词和 3D CG 效果图输入聊天框，委托它建模。发出指令，等 AI 作业完成再发下一条指令。和其它对话型 AI 没什么区别的操作感。</p>
+  <p>AI 智能体回复「先确认 iPhone 14 Pro 和 A1 mini 的标称尺寸，从这些数值先定『合格条件』」，着手调查产品规格。接着一边考虑收纳手机的间隙（clearance）、3D 打印时的悬垂（overhang）等，一边开始建模。</p>
+  <figure><img src="../assets/img/blog/solidcraft/12.webp" alt="建模的样子。画面右侧显示与 AI 的对话和工具执行日志。" loading="lazy"><figcaption>建模的样子。画面右侧显示与 AI 的对话和工具执行日志。</figcaption></figure>
+  <p>聊天框里实时显示 AI 的作业内容和执行过的命令。与之同步，主画面上的 3D 模型眼看着成形。</p>
+  <p>进行到一定阶段时，AI 自己察觉到建模错误并修正了。似乎是在做支架倾斜面的过程中，把形状的上下弄反了。</p>
+  <figure><img src="../assets/img/blog/solidcraft/13.webp" alt="建模途中它判断：「结果成了『上面水平、下面斜面』。这与要求相反，所以不只修厚端部，而是把我追加的历史退回空的初始状态，用草图拉伸重做三角截面」，换了方法重新建模。" loading="lazy"><figcaption>建模途中它判断：「结果成了『上面水平、下面斜面』。这与要求相反，所以不只修厚端部，而是把我追加的历史退回空的初始状态，用草图拉伸重做三角截面」，换了方法重新建模。</figcaption></figure>
+  <p>生成形状后自己检查，有问题就修正。经过这些工序，从最初指令起仅约 6 分钟，iPhone 支架的 3D 模型就完成了。到这里笔者做的，只是准备想要的东西的形象和提示词。没调查尺寸，在 CAD 上连一条线都没画。</p>
+  <figure><img src="../assets/img/blog/solidcraft/14.webp" alt="约 6 分钟生成的支架 3D 模型。" loading="lazy"><figcaption>约 6 分钟生成的支架 3D 模型。</figcaption></figure>
+  <h3 class="platform">通过对话修正形状</h3>
+  <p>检查生成的模型，发现竖放用凹部的上端是封闭的。为了让手机机身能从支架上方探出，发出以下追加指令（节选）。</p>
+  <pre>・把凹部延长到倾斜面上端，改成上端开放的 U 字形缺口。
+・凹部宽度和深度保持不变，左右倾斜面作为横放时的支撑面保留。</pre>
+  <figure><img src="../assets/img/blog/solidcraft/15.webp" alt="AI 修正后的 3D 模型。" loading="lazy"><figcaption>AI 修正后的 3D 模型。</figcaption></figure>
+  <p>该处修正后，让 AI 智能体再次确认设计内容的合理性。又追加指示减少材料用量的掏空、给边角倒圆等处理，最终 3D 模型完成。这里笔者也完全没用「拉伸」「倒角（fillet）」这类 3D CAD 特有术语。</p>
+  <figure><img src="../assets/img/blog/solidcraft/16.webp" alt="掏空和倒圆处理后的最终形状。" loading="lazy"><figcaption>掏空和倒圆处理后的最终形状。</figcaption></figure>
+  <figure><img src="../assets/img/blog/solidcraft/17.webp" alt="3D 打印数据（STL 等）的导出也能从聊天框指示。" loading="lazy"><figcaption>3D 打印数据（STL 等）的导出也能从聊天框指示。</figcaption></figure>
+  <p>根据文件保存位置和权限设置，可能会被要求操作许可。</p>
+  <p>从启动软件到保存 3D 数据，所用时间约 30 分钟。笔者没有做手动建模操作，专注于通过聊天框下指令和确认生成的形状。</p>
+  <h2 class="sec">一条线没画，实用品完成</h2>
+  <p>把完成的 3D 数据读入切片软件（3D 打印用的数据转换工具），用 Bambu Lab A1 mini 打印。做好的 iPhone 支架就是这样。</p>
+  <figure><img src="../assets/img/blog/solidcraft/18.webp" alt="打印时不需要支撑材。" loading="lazy"><figcaption>打印时不需要支撑材。</figcaption></figure>
+  <figure><img src="../assets/img/blog/solidcraft/19.webp" alt="和想象一样，能稳稳靠住 iPhone。" loading="lazy"><figcaption>和想象一样，能稳稳靠住 iPhone。</figcaption></figure>
+  <p>竖放用凹部左右略有余量，但 iPhone 稳稳收了进去。这次使用中，支架前端的凸起起到支撑作用，竖放、横放都没有滑落。</p>
+  <figure><img src="../assets/img/blog/solidcraft/20.webp" alt="摄像头凸出部正好探出的位置，支架长度已调整好。" loading="lazy"><figcaption>摄像头凸出部正好探出的位置，支架长度已调整好。</figcaption></figure>
+  <p>此外，为避免背面摄像头凸起干涉，支架尺寸也做了调整。初期草图没能充分考虑的细节设计要求也反映到了 3D 模型上，使用没有问题。</p>
+  <p>在此基础上结合实际使用感，再给 AI 智能体追加指令，或手动修正形状，还能进一步提高完成度。试作品设计自不必说，日常小物件的话，只靠给 AI 下指令也足够应付了。</p>
+  <h2 class="sec">总结｜靠指令和对话推进的 AI 主导建模</h2>
+  <p>从下载 SolidCraft 起不到 1 小时，实用物件的 3D 打印数据就完成了。AI 建模期间，可以写作业日志，或推进别的设计。不仅降低了开始用 CAD 的门槛，连设计作业中时间的用法本身都可能改变，是这样的体验。</p>
+  <p>最后总结通过实操得到的、委托 AI 设计时的要点。作为新的建模手法供参考。</p>
+  <ul>
+    <li>附上手绘草图或参考图，传达想要的形状和设计意图。</li>
+    <li>活用其它生成 AI，整理指令用提示词和完成效果图。</li>
+    <li>不一开始就要求完美模型，边确认生成形状边逐步修正。</li>
+    <li>尺寸调查和建模交给 AI，人专注于形状合理性和易用性的判断。</li>
+  </ul>
+  <h2 class="sec">附赠｜SolidCraft 最新更新与 AI 联动动向</h2>
+  <p>SolidCraft 以短周期不断更新。从本文执笔时（2026 年 12 月 14 日）的近期更新中，挑几个值得关注的功能。同时也触及 3D 打印相关 AI 联动的动向。</p>
+  <h3 class="platform">拖拽操作让零件面严丝合缝对齐</h3>
+  <figure><img src="../assets/img/blog/solidcraft/21.webp" alt="拖拽操作让零件面彼此吸附（出处：SolidCraft 官方 GitHub）。" loading="lazy"><figcaption>拖拽操作让零件面彼此吸附（出处：SolidCraft 官方 GitHub）。</figcaption></figure>
+  <p>12 月 11 日公开的 v0.61.0 强化了组合多个零件的装配功能。拖拽零件时它变半透明，靠近其它零件平面时，会吸附到面与面相接的位置。</p>
+  <p>还新增了选择两个面来对齐零件位置和朝向的「Align Faces」。对设计多个零件 3D 打印后组装使用的产品也很方便。</p>
+  <h3 class="platform">提升 AI 智能体对 3D 模型的识别精度</h3>
+  <figure><img src="../assets/img/blog/solidcraft/22.webp" alt="在鼓风机 3D 模型上显示实体标签的实例（出处：SolidCraft 官方 GitHub）。" loading="lazy"><figcaption>在鼓风机 3D 模型上显示实体标签的实例（出处：SolidCraft 官方 GitHub）。</figcaption></figure>
+  <p>12 月 13 日公开的 v0.63.0 中，AI 智能体经 MCP 获取的 3D 模型截图上，可以给实体（body，立体形状）标注名称和编号。图片里没能标上标签的实体、当前相机看不见的实体，也能在响应的一览中确认。</p>
+  <p>AI 智能体更容易把图片与 CAD 上的实体信息对应起来，对由多个零件组成的复杂模型的设计和编辑应该也有帮助。</p>
+  <h3 class="platform">扩展到切片软件和 3D 打印机的 MCP 联动</h3>
+  <figure><img src="../assets/img/blog/solidcraft/23.webp" alt="能从 AI 助手操作 3D 打印机的「Prusa MCP」（出处：Prusa Research）。" loading="lazy"><figcaption>能从 AI 助手操作 3D 打印机的「Prusa MCP」（出处：Prusa Research）。</figcaption></figure>
+  <p>不只是 3D CAD，3D 打印机的打印工序也在推进与 AI 智能体的联动。3D 打印机厂商 Prusa Research 把官方 MCP 服务器「Prusa MCP」以免费 beta 版公开。</p>
+  <p>通过与 Claude、ChatGPT 等 AI 助手的对话，可以在模型分享站「Printables」搜索数据、用云切片「EasyPrint」切片、开始打印和确认进度。</p>
+  <p>另外，把开源切片软件「OrcaSlicer」fork 并内置 MCP 服务器的「OrcaMCP」，也以 dev 标注版本公开。可以从 AI 智能体执行模型摆放、配色、打印条件设置等切片软件操作。</p>
+  <p>如果支持 MCP 的 3D CAD、切片软件、3D 打印机增多，从设计到打印的一连串工序，或许都能通过与 AI 对话来推进。今后各工具的进化和联动也值得关注。</p>
+  <h3 class="platform">出处</h3>
+  <ul>
+    <li>SolidCraft 官方 GitHub｜v0.61.0 发布说明</li>
+    <li>SolidCraft 官方 GitHub｜v0.63.0 发布说明</li>
+    <li>SolidCraft 官方 GitHub｜MCP 文档（Body labels in screenshots）</li>
+    <li>Prusa Research｜Prusa MCP</li>
+    <li>GitHub｜OrcaMCP</li>
+  </ul>
+  <p>原文：FabScene，<a href="https://fabscene.com/new/special/solidcraft-cad-tutorial-01/">https://fabscene.com/new/special/solidcraft-cad-tutorial-01/</a>（2026-12-16 发布）</p>
+</div>
+<footer>造物手记 · ONE3DP · 由 一言智造 维护</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
