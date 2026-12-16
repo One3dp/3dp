@@ -191,7 +191,7 @@ NAV = """<nav class="topnav">
     <div class="navtabs">
       <a href="weekly.html" class="active">每周热点</a>
       <a href="weekly-trends.html">每周趋势</a>
-      <a href="blog.html">造物随笔</a>
+      <a href="blog.html">造物手记</a>
       <a href="new3dp.html">新机速测</a>
     </div>
     <div class="nav-right">
