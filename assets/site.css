@@ -133,7 +133,7 @@ body .tbtn:hover::after{color:var(--ws-ink)}
 body .tbtn.on::after{color:var(--ws-accent)}
 
 /* ---------- 5. 内容容器与页头 ---------- */
-body .wrap,body .page-wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
+body .wrap:not(.inner),body .page-wrap{max-width:1280px;margin:0 auto;padding-left:40px;padding-right:40px}
 body .page-hero{
   background:var(--ws-bg)!important;color:var(--ws-ink)!important;
   border-bottom:1px solid var(--ws-ink);
@@ -267,7 +267,7 @@ body .tag,body .chip,body .badge2{
   body .topnav .navtabs{order:3;width:100%;flex:none;gap:22px;overflow-x:auto}
   body .topnav .logo{font-size:15px}
   body .topnav .logo::after,.ws-brand::after{display:none}
-  body .wrap,body .page-wrap{padding-left:20px;padding-right:20px}
+  body .wrap:not(.inner),body .page-wrap{padding-left:20px;padding-right:20px}
   body .page-hero{padding:32px 0 26px}
   body .page-hero .acts{margin-left:0}
   .ws-inner{padding:12px 20px 10px;height:auto;gap:16px;flex-wrap:wrap}
@@ -353,7 +353,7 @@ h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
 /* 追加到 assets/site.css 末尾：1151–1680px 宽度下左侧页面导航(215px)会压住正文，
    正文右移让出导航；1680px 以上正文居中留白足够，不动；1150px 以下导航本就隐藏。 */
 @media (min-width:1151px) and (max-width:1680px){
- body .wrap,body .page-wrap,.ws-wrap{margin-left:248px!important;margin-right:24px!important;max-width:none!important}
+ body .wrap:not(.inner),body .page-wrap,.ws-wrap{margin-left:248px!important;margin-right:24px!important;max-width:none!important}
 }
 /* 顶栏统一收窄（2026-12-16） */
 body .topnav .inner{height:64px!important;gap:28px!important}
