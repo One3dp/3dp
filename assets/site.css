@@ -355,3 +355,6 @@ h2::before,h3::before,h4::before,.sect-h h2::before{display:none!important}
 @media (min-width:1151px) and (max-width:1680px){
  body .wrap,body .page-wrap,.ws-wrap{margin-left:248px!important;margin-right:24px!important;max-width:none!important}
 }
+/* 顶栏统一收窄（2026-12-16） */
+body .topnav .inner{height:64px!important;gap:28px!important}
+body .topnav .navtabs{gap:20px!important}
