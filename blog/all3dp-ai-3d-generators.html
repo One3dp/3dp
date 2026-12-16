@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新的 AI 3D 模型生成器突然到处都是，但它们到底有多不同？ · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+.tblwrap{overflow-x:auto;margin:12px 0}.article table{border-collapse:collapse;width:100%;font-size:14px}.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.article th{background:var(--blue-soft)}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>新的 AI 3D 模型生成器突然到处都是，但它们到底有多不同？</h1>
+  <div class="sub">造物手记 · 行业观察 · 原作者 Carolyn Schwaar（All3DP）· 2026-12-16 · 全文翻译 · CC BY 4.0</div>
+</header>
+<div class="article">
+<p><img src="../assets/img/blog/all3dp-ai/head.jpg" alt="AI 3D 模型生成器" style="width:100%;border-radius:12px"></p>
+<p style="color:var(--muted);font-size:13px">图：ImageTo3D（经 All3DP）</p>
+<p>我们找到了近 60 个 AI 模型平台，但竞争加剧会让 AI 生成的 3D 模型更便宜，还是只是多了几个买它们的地方？</p>
+<ul>
+<li>许多相互竞争的平台转售的是同一批 AI 引擎的访问权，比如 Meshy、Tripo 和 Rodin。</li>
+<li>拓竹的 Aimia 把 Meshy、Tripo、Rodin、Hi3D 和 Hunyuan 合并到一套积分系统之下。</li>
+<li>目前几乎没有理由忠于任何一家 AI 建模平台。</li>
+</ul>
+<p>从宿舍里 vibecoding 的初创公司，到成熟 CAD 公司拆分出来的团队，最近在 All3DP，几乎每天都有人给我们发邮件，介绍他们开发的新 AI 3D 模型生成器，请我们试一试，或许还能收进我们的某个指南里。</p>
+<p>有 Stlify AI、Quady3D、Trify3D、3DValley、Printara、ImageTo3D 和 ThreeDee Nova，仅举几例。还有越来越多的创业者在做 AI 生成 CAD，包括宾夕法尼亚大学那位 LexiCAD 背后的学生——他的平台 11 月刚上线。</p>
+<p>在收件箱之外，最近几个月我们还遇到了 Constructor AI、Printooly、SpeakCAD、PartForge 和 Reactor 3D 等等。下面的表格里有 59 个，大多是过去六个月内上线的。</p>
+<p>虽然这些平台的野心差别很大，但它们冒出来的频率引出了一个有意思的问题：AI 生成 3D 模型真的有这么多未被满足的需求，还是说，仅仅是做这些东西——以及靠卖它们做成一门生意——变得容易太多了？</p>
+
+<h2 class="sec">你不需要开发 AI，也能卖 AI</h2>
+<p><img src="../assets/img/blog/all3dp-ai/meshy.jpg" alt="Meshy API" style="width:100%;border-radius:12px"></p>
+<p style="color:var(--muted);font-size:13px">图：Meshy AI</p>
+<p>AI 3D 建模领域一个更重要的进展，未必是生成模型的质量在提升，而是生成它们的技术变得触手可及。</p>
+<p>开发和训练一个有竞争力的 3D 生成模型，需要可观的算力、数据和技术专长。而上线一个卖它访问权的网站，不需要。</p>
+<p>Meshy、Tripo 等成熟的 AI 3D 建模公司，通过应用程序接口（API）把自家技术开放给第三方开发者。Anthropic 的 Claude、OpenAI 的 GPT、Google 的 Gemini 这类通用大语言模型，也提供开发者 API，能把自然语言翻译成 OpenSCAD 或 CadQuery 等软件可执行的建模代码。这为创业者打开了另一条路，尤其是那些瞄准 3D 打印功能性一面、而非装饰性一面的人。</p>
+<p>潜在技术供应商的名单还在变长。就在昨天，12 月 14 日，TikTok 母公司字节跳动推出了 Seed3D 3.0，承诺在细微几何细节的还原上有提升，特别适用于 3D 打印，并计划开放 API 访问。已经有多引擎平台在打它的主意，比如新出的 Scenario——号称接入了 800 多个 AI 建模工具——正在宣传能用到字节跳动的 Seed3D 3.0。</p>
+
+<h2 class="sec">自己开一家 AI 公司</h2>
+<p>上线这样一个平台的配方相对直截了当：用 AI vibecode 一个网站，接入一个或几个现成的 AI 引擎，加上 3D 查看器、支付处理和几个实用功能，你就有了一家商业 AI 建模服务的地基。</p>
+<p>当然，从收款到客服，总得有人来管。但随着 AI 写软件本身的能力越来越强，一个开发者不投入太多、就把一家相当像样的 AI 建模服务跑起来，并非不可想象。</p>
+<p>接入底层技术的经济账很能说明问题。以 Tripo 的开发者定价为例：用它的 H3.1 模型，从文字提示生成一个无纹理 3D 模型，起价只要 10 美分；从图片生成几何体，起价 20 美分。更新的 H3.5 模型，按目前的预览定价，无纹理 30 美分。（美元原价，无国内价）</p>
+
+<h2 class="sec">不同的网站，同一个 AI</h2>
+<p><img src="../assets/img/blog/all3dp-ai/trify3d.jpg" alt="Trify3D" style="width:100%;border-radius:12px"></p>
+<p style="color:var(--muted);font-size:13px">图：Trify3D</p>
+<p>对消费者来说，这种商业模式一个耐人寻味的后果是：看似相互竞争的 AI 3D 模型生成器，卖的可能其实是同一项技术的访问权。</p>
+<p>比如 Trify3D 对此毫不掩饰。它的卖点就是把 Meshy、Tripo、Rodin 等相互竞争的 AI 引擎汇集到一起，让用户把同一条提示词或同一张图片提交给多个生成器、对比结果，并从一个积分池里付费。</p>
+<p>Quady3D 走的是类似路线：提供多个生成引擎的访问，同时带检查、编辑和准备模型的工具。</p>
+<p>这种商业模式也没逃过 3D 打印大厂的眼睛。今年 10 月，拓竹宣布了 Aimia——它在 MakerWorld 内的多引擎 AI 建模中心，把 Meshy、Tripo、Rodin、Hi3D 和 Hunyuan 汇集到一套积分系统之下，旁边还有定制和打印准备工具。</p>
+<p>小型独立开发者和桌面 3D 打印领域最大的名字之一，得出了本质上相同的主张：没必要押注哪家公司会做出最好的 AI 3D 模型生成器，如果你能卖好几家的访问权。</p>
+<p>这主张本身并不坏。偶尔生成 3D 模型的人，从聚合商那里买积分，可能比同时维持几家竞品的订阅更划算。中间商还可能提供更好的界面、更方便的导出选项，或原开发者平台上没有的工具。</p>
+<p>对消费者不那么友好的是：底层生成引擎的身份并不显而易见。如果你对某个 AI 3D 模型生成器的结果不满意，换到另一个网站，可能并不代表技术上有什么变化。不同的设置和后处理当然会影响成品模型，但你可能仍然在为同一个 AI 付费。</p>
+<p>这也让比价变得复杂。当一个平台宣传 10 美元能买多少生成积分时，有意义的比较未必是另一个平台同样的价钱给多少积分，而是这些积分买到的是哪个引擎、在什么质量设置下、附带哪些额外服务。</p>
+<p>本质上，AI 模型生成的市场目前相当混乱，让消费者无所适从。</p>
+
+<h2 class="sec">对用户来说，真正的机会在哪里</h2>
+<p>如果几乎任何 AI 都能交出一个 3MF 文件，一家小初创公司能提供什么竞品给不了的？答案越来越像是：模型生成之前和之后发生的事。</p>
+<p>许多成熟的 AI 3D 生成技术，用途远不止 3D 打印，还包括游戏开发、动画和数字可视化。一家只专注 3D 打印机用户的开发者，可以去解决那些对原始技术供应商来说未必是优先事项的问题。</p>
+<p>比如 Stlify AI 等几家产品，专门面向 3D 打印社区营销，强调物理尺寸、水密（watertight）几何、可选的模型底座，以及按量付费而非订阅的定价结构。</p>
+<p>Printara 用它的 Diorama Studio 走得窄得多。它不是生成单个物体、再让用户在切片软件里自己定比例，而是设计成生成由多个模型组成的场景，可以按指定尺寸摆放、测量并逐个导出。对做模型铁路布局或桌面游戏场景的人来说，这可能比再多一个通用生成器的访问权更有价值。</p>
+<p>ThreeDee Nova 把照片转 3D 生成和树脂打印服务结合起来，包括制造前的模型审核和必要调整。在这里，AI 生成成了为实体产品招揽客户的手段，而不只是卖数字文件。</p>
+<p>然后是正在兴起的 AI 辅助 CAD 类别。AI CAD 初创公司 Adam 的开源 CADAM，是一个特别透明的例子：它把 Anthropic 的 Claude API 和 OpenSCAD 结合起来，把自然语言描述变成可编辑的参数化模型。HelloTriangle 走 Python 路线，Lovcad 则同时使用 Replicad 和 OpenSCAD。</p>
+<p>LexiCAD、SpeakCAD、PartForge、BuildCAD AI、CADlingo 等越来越多的平台，正在追逐对话式 CAD 市场——那里的商业机会，在于把 AI 写代码的能力变成一个可用的设计环境。</p>
+<p>这是不同的生意，解决不同的问题。把它们全归到「AI 3D 模型生成器」一类，会掩盖一些更有意思的进展；但这只是冰山一角，未来可能还有更多。</p>
+
+<h2 class="sec">竞争会让 AI 3D 建模更便宜吗？</h2>
+<p>这些初创公司的麻烦在于，3D 打印的大玩家已经看到了大体相同的机会。比如拓竹，凭借 MakerWorld 生态内的 Aimia 建模工作室，它未必需要靠卖 AI 生成积分赚大钱——只要这个功能能鼓励客户更频繁地用它的打印机、多买耗材，或留在它的软件生态里。</p>
+<p>对打印机制造商来说，AI 建模正在帮助解决阻碍 3D 打印机更广泛普及的一个顽固障碍：做一个模型库里还不存在的东西，太难了。</p>
+<p>一个随时能生成定制物件的客户，可能比只能下载别人设计的客户，有更多使用打印机的理由。我们看到越来越多的 AI 模型生成器被直接做进 3D 打印机里，尤其是面向儿童的那些，比如 Magic Jimmy 的 Spark AI 3D Printer for Kids、创想三维的 mBox 和 Toybox Luna。</p>
+<p>如果打印机自带软件里就有可比的功能，为什么还要为单独的订阅付费？</p>
+
+<h2 class="sec">AI 淘金热结束之后会怎样？</h2>
+<p>就目前而言，独立平台的激增对 3D 打印机用户可能是好消息。竞争可能压低价格——虽然我们还没看到——也可能催生越来越专门化的 3D 打印设计工具，这一点我们确实看到了。</p>
+<p>但从一家产品依赖别家技术的年轻公司购买服务，有一些实际问题要考虑。</p>
+<p>依赖外部 AI 引擎的平台，对引擎的价格、可用性和能力变化控制有限。上游供应商可能推出一个功能，抹掉中间商的大部分卖点；也可能停掉一个客户已经依赖的模型。</p>
+<p>对考虑年订阅、大额积分包或终身访问优惠的消费者来说，区分一家成熟的技术供应商和一家刚上线的中间商，值得花点心思。「积分永不过期」的承诺，只有在还有服务可花积分时才有用。</p>
+<p>数据隐私也有疑问。当你把一张照片、一份原创设计或一个专有零件的图纸上传到 AI 建模网站时，处理它的可能不是你直接打交道的那家公司。当多家供应商参与其中时，搞清你的文件去了哪里、保留多久、你对生成的模型拥有什么权利，都会变得更复杂。</p>
+<p>这些都未必是避开小型 AI 建模平台的理由。一些对 3D 打印机用户最有用的想法，可能恰恰来自独立开发者——他们和客户有着同样的挫败感。</p>
+<p>但在这个阶段，3D 打印机用户几乎没有理由特别忠于任何一家 AI 建模平台。技术演进太快，生成本质上同一个模型的成本差异，可能变得相当可观。</p>
+<p>在我们最近对 AI 3D 建模成本的调查中，Meshy 或 Tripo 的订阅要花你每年 240 美元（美元原价，无国内价）。对一个月只生成几个模型来 3D 打印的人来说，外面应该有更划算的选择。既然有这么多人显然有兴趣卖给我们 AI 生成的 3D 模型，也许很快就会有。</p>
+
+<h2 class="sec">AI 3D 模型生成平台</h2>
+<p>以下是目前可用平台的一个抽样。</p>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>定位</th></tr>
+<tr><td>Stlify AI</td><td>照片转可打印 STL、物理尺寸、可选底座、按量付费</td></tr>
+<tr><td>Quady3D</td><td>多引擎 AI 生成、网格检查与修复</td></tr>
+<tr><td>Trify3D</td><td>多引擎聚合、模型并排对比</td></tr>
+<tr><td>3DValley</td><td>免费的浏览器端图片转 3D 生成</td></tr>
+<tr><td>ImageTo3D</td><td>照片转 3D 生成，可调面数、带网格修复</td></tr>
+<tr><td>ThreeDee Nova</td><td>照片转模型生成，结合树脂打印服务</td></tr>
+<tr><td>Printara</td><td>专门化创意工作流，包括比例一致的微缩场景</td></tr>
+<tr><td>AI STL Generator</td><td>文字与图片转 STL 生成、网格修复、可打印性检查</td></tr>
+<tr><td>Image to STL</td><td>AI 辅助的文字/图片转 STL 生成</td></tr>
+<tr><td>Image to 3D AI</td><td>浏览器端图片转 3D 生成</td></tr>
+<tr><td>3DMaker AI</td><td>通用文字与图片转 3D 生成</td></tr>
+<tr><td>Printooly</td><td>浏览器端 3D 打印全能工具箱，含 AI 生成</td></tr>
+<tr><td>Luphra</td><td>AI 辅助产品设计与按需制造</td></tr>
+<tr><td>V2Fun</td><td>AI 生成 3D 角色与带纹理数字资产</td></tr>
+<tr><td>RapidDirect AI Creator Lab</td><td>AI 生成连接制造报价与面向制造的设计工具</td></tr>
+<tr><td>Bambu Lab Aimia</td><td>MakerWorld 内的多引擎 AI 聚合与打印准备</td></tr>
+<tr><td>Scenario</td><td>多引擎 AI 内容创作，含文字与图片转 3D 生成</td></tr>
+</table></div>
+
+<h2 class="sec">AI CAD 与功能件生成</h2>
+<p><img src="../assets/img/blog/all3dp-ai/partforge.jpg" alt="PartForge" style="width:100%;border-radius:12px"></p>
+<p style="color:var(--muted);font-size:13px">图：PartForge</p>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>定位</th></tr>
+<tr><td>LexiCAD</td><td>对话式、尺寸定义的 CAD 与切片</td></tr>
+<tr><td>SpeakCAD</td><td>对话式 CAD、OpenSCAD 与 MCP 集成</td></tr>
+<tr><td>Constructor AI</td><td>对话式功能件设计与打印准备</td></tr>
+<tr><td>PartForge</td><td>为功能组件生成 AI 参数化模型</td></tr>
+<tr><td>CADAM / Adam</td><td>使用 Claude 与 OpenSCAD 的开源对话式 CAD</td></tr>
+<tr><td>CADlingo</td><td>文字转 CAD、多零件装配与 STEP 导出</td></tr>
+<tr><td>Leo AI</td><td>AI 辅助机械工程与需求驱动设计</td></tr>
+<tr><td>zCAD AI</td><td>文字与图片转参数化机械设计</td></tr>
+<tr><td>HelloTriangle</td><td>AI 生成 Python 做 3D 几何与工程工作流</td></tr>
+<tr><td>Lovcad</td><td>使用 Replicad 与 OpenSCAD 的对话式建模</td></tr>
+<tr><td>BuildCAD AI</td><td>对话式实体建模与 MCP 集成</td></tr>
+<tr><td>PartBuddy</td><td>面向功能性 FDM 零件的开源桌面 AI 设计应用</td></tr>
+<tr><td>Zoo Zookeeper</td><td>用自有建模语言 KCL 做 AI CAD 生成</td></tr>
+<tr><td>Amagine3D</td><td>开源 AI CAD，尤其擅长电子外壳</td></tr>
+<tr><td>Plamo</td><td>浏览器端 AI 生成可编辑参数化几何，偏建筑设计</td></tr>
+<tr><td>Reactor 3D</td><td>浏览器端实体建模、装配与 AI 生成</td></tr>
+<tr><td>Text2SCAD</td><td>用 Claude 或 OpenAI 模型做 OpenSCAD 生成</td></tr>
+<tr><td>TextOCAD</td><td>用多个通用大语言模型做参数化 CAD</td></tr>
+<tr><td>TextCAD Studio</td><td>用 CadQuery 与 build123d 做 AI CAD 生成</td></tr>
+<tr><td>Text-to-CAD</td><td>面向 Claude Code、Codex 与 Cursor 的 CAD 智能体插件</td></tr>
+<tr><td>FreeCAD MCP</td><td>AI 助手控制传统 FreeCAD 软件</td></tr>
+<tr><td>Local AI CAD Agent</td><td>本地运行的 AI，带 OpenSCAD 与几何验证</td></tr>
+<tr><td>SelfCAD AI Assistant</td><td>在可编辑建模环境内做 AI 生成</td></tr>
+<tr><td>Neural4D Coala</td><td>面向功能组件的对话式 CAD</td></tr>
+</table></div>
+
+<h2 class="sec">成熟的 AI 3D 引擎与技术供应商</h2>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>定位</th></tr>
+<tr><td>Meshy</td><td>通用 3D 生成、纹理、API 与打印准备</td></tr>
+<tr><td>Tripo</td><td>3D 生成、商业 API 与打印专用几何</td></tr>
+<tr><td>Tencent Hunyuan3D（腾讯混元3D）</td><td>3D 生成模型，含公开可用的模型权重</td></tr>
+<tr><td>Hi3D</td><td>日益为 3D 打印优化的 AI 网格生成</td></tr>
+<tr><td>Hyper3D Rodin</td><td>高细节 3D 资产生成与 API 访问</td></tr>
+<tr><td>ByteDance Seed3D 3.0（字节跳动）</td><td>细微几何细节与面向 3D 打印的选择性精修</td></tr>
+<tr><td>Microsoft TRELLIS.2</td><td>公开可用的 3D 生成模型，可供第三方部署</td></tr>
+<tr><td>Neural4D / N4D</td><td>AI 3D 模型生成与对话式 CAD</td></tr>
+<tr><td>Direct3D-V3</td><td>用参考图片 AI 精修现有网格</td></tr>
+<tr><td>Pixal3D</td><td>通过本地工作流做图片转 3D 生成</td></tr>
+</table></div>
+
+<h2 class="sec">AI 驱动的设计到打印助手</h2>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>定位</th></tr>
+<tr><td>Meshy Agent Desktop</td><td>用于模型生成与打印准备的 AI 智能体</td></tr>
+<tr><td>Tripo Polipop</td><td>AI 辅助的设计到打印工作流</td></tr>
+<tr><td>ComfyUI</td><td>本地运行的 AI 工作流，组合多个生成与精修模型</td></tr>
+</table></div>
+
+<h2 class="sec">相关设计平台</h2>
+<p>这些与更广泛的趋势相关，但严格来说未必是 AI 模型生成器。</p>
+<div class="tblwrap"><table>
+<tr><th>名称</th><th>定位</th></tr>
+<tr><td>Fervor</td><td>参数化产品定制，最初聚焦照明</td></tr>
+<tr><td>Text3DMaker</td><td>个性化标牌、浮雕灯、Logo 与多色模型</td></tr>
+<tr><td>Printaro Tools</td><td>浏览器端参数化生成器与图片转 STL/3MF</td></tr>
+<tr><td>Hestus</td><td>在传统 CAD 软件内做 AI 辅助草图约束与尺寸标注</td></tr>
+<tr><td>3DGEN</td><td>非 AI 参数化生成器，做模具、切刀、个性化物件等可打印模型</td></tr>
+</table></div>
+
+<p style="color:var(--muted);font-size:13px">关于作者：Carolyn Schwaar 是 All3DP 高级编辑，有 25 年以上商业与科技报道经验，致力于让科技更易懂，作品也发表于 Forbes.com。</p>
+<p>原文：Carolyn Schwaar，All3DP，《New AI 3D Model Generators Are Suddenly Everywhere, But How Different Are They?》，2026-12-16。本文为中文全文翻译，原文链接：<a href="https://all3dp.com/4/new-ai-3d-model-generators-are-everywhere/" target="_blank" rel="noopener">https://all3dp.com/4/new-ai-3d-model-generators-are-everywhere/</a>。原文以 Creative Commons Attribution 4.0 International（CC BY 4.0）许可发布。</p>
+
+</div>
+</div>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
