@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数千件不安全 3D 打印玩具被查扣：卖家须知 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+.tblwrap{overflow-x:auto;margin:12px 0}.article table{border-collapse:collapse;width:100%;font-size:14px}.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.article th{background:var(--blue-soft)}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>数千件不安全 3D 打印玩具被查扣：卖家须知</h1>
+  <div class="sub">造物手记 · 行业观察 · 原作者 Carolyn Schwaar（All3DP）· 2026-12-15 · 全文翻译 · CC BY 4.0</div>
+</header>
+<div class="article">
+<p><img src="../assets/img/blog/all3dp-toys/head.jpg" alt="被查扣的 3D 打印玩具部件" style="width:100%;border-radius:12px"></p>
+<p style="color:var(--muted);font-size:13px">图：Source: Cornwall Council</p>
+<p>一次对打印农场的突击检查，凸显了小规模 3D 打印企业面临的监管责任。</p>
+<ul>
+<li>康沃尔郡议会（Cornwall Council）的执法人员在查扣玩具的同时，还扣押了约 30 台 3D 打印机。</li>
+<li>美国消费品安全委员会（Consumer Product Safety Commission）2022 年的一项工作人员研究发现，398 件 3D 打印儿童产品中有 37% 未通过机械测试。</li>
+<li>CPSC 的「小批量制造商」（Small Batch Manufacturers）计划，为年产量不超过 7,500 件的制造者减轻了部分第三方测试要求。</li>
+</ul>
+<p>据康沃尔郡议会消息，本月早些时候，英格兰康沃尔郡的地方政府消费者保护执法人员，从一家销售 3D 打印产品的经营场所查扣了数千件 3D 打印玩具和约 30 台 3D 打印机，原因是这些物品不符合英国安全标准。</p>
+<p>这次调查把注意力引向桌面制造中一个容易被有志创业者忽略的方面：英国、欧盟和美国的产品安全法规，尤其是在玩具方面。</p>
+<p style="color:var(--muted);font-size:13px">图注（原文配图，本草稿未取得该图）：除 3D 打印产品外，这家未具名公司的全部打印机和耗材也被英国当局扣押（Source: Cornwall Council）</p>
+<p>被查扣的物品包括色彩鲜艳的解压玩具（fidget toys）。执法人员称，这些玩具很容易破裂，形成锋利边缘和细小碎片，对儿童构成危险。当局还查获了带有宝可梦（Pokémon）、星球大战（Star Wars）和足球队标志的未授权商品——这违反了知识产权法。</p>
+<p>「我想这是我们一段时间以来见过的最大规模查扣之一，」康沃尔郡议会贸易标准（Trading Standards）组组长 Gary Webster 说。</p>
+<p>这起事件并非孤例。英国官员一直在持续监控 eBay 和 Amazon 上的类似产品。</p>
+<p>今年 5 月，英国产品安全与标准办公室（Office for Product Safety and Standards）责令一名 eBay 卖家召回其 3D 打印关节龙——该产品同时被宣传为桌面摆件和解压玩具。该办公室称，该产品存在严重的窒息隐患，因为其部件在可预见的使用过程中「可能脱落」。</p>
+<p>一个月前，英国当局在一套通过 Amazon 销售的 18 件装 3D 打印微型动物中发现了类似隐患，促使该平台下架了相关商品。</p>
+<p style="color:var(--muted);font-size:13px">图注（原文配图，本草稿未取得该图）：英国官员责令 eBay 下架一件 3D 打印龙形解压玩具，并通知所有买家，原因是疑似窒息隐患且不符合安全法规（Source: UK Office for Product Safety and Standards）</p>
+<p>在美国，产品安全执法也已经触及通过 Etsy 销售的小型 3D 打印企业。</p>
+<p>2026 年 2 月，总部位于科罗拉多州的 Prismatic 3D Prints 被迫召回了通过其 Etsy 店铺售出的约 1,770 件带照明的书架装饰品。尽管这些产品不是玩具，但它们违反了有关锂纽扣电池、儿童防护包装和警告标签的联邦安全要求。未有伤亡报告。</p>
+<p>尽管针对销售 3D 打印部件的小企业的执法行动看起来仍然罕见，但法律是明确的：无论经营规模大小，创业者都要遵守与成熟工业玩具制造商相同的基本玩具安全要求。换句话说，无论你是在手工艺市集上卖几个按压解压玩具，还是在沃尔玛卖乐高积木，安全规则都是一样的。</p>
+<div class="notice">「小批量制造商的合规要求与普通制造商的要求相同：（1）你仍然需要合规；（2）你仍然需要证明合规。」——美国消费品安全委员会（U.S. Consumer Product Safety Commission）</div>
+<p>在测试和认证程序方面，小企业确实有一些优惠，尤其是在美国，但这并不意味着可以豁免生产合规玩具这一根本义务。</p>
+
+<h2 class="sec">美国安全研究人员把 3D 打印玩具送去测试</h2>
+<p>美国消费品安全委员会（CPSC）一直关注着 3D 打印产品。几年来，它一直在研究消费级增材制造激增带来的影响。</p>
+<p>2022 年，CPSC 工作人员把他们对 3D 打印部件的担忧付诸测试。在一项题为《3D 打印机生命周期评估》（Lifecycle Evaluation of 3D Printers）的研究中，研究人员使用五台消费级打印机（涵盖耗材丝和树脂两种技术），制作了面向三岁以下儿童的摇铃、泡泡玩具和多部件拼图。</p>
+<p>尽管这些打印产品满足了研究中考察的化学和阻燃要求，但在接受机械测试的 398 件产品中，有 37% 未能通过适用的使用与滥用（use-and-abuse）要求。</p>
+<p>几乎每个桌面 3D 打印机用户都熟悉的变量——填充密度、层高、挤出速度、打印温度和模型几何形状——都会影响成品能否承受儿童玩耍时的作用力。</p>
+<p>对制造商来说，这意味着 3D 打印玩具的安全性不仅仅取决于材料或数字模型，还取决于生产它时所用的打印设置。</p>
+<p>这项研究代表的是 CPSC 工作人员的研究结果，而非委员会的官方认定，但它记录的机械失效，与英国当局今年发现的隐患十分相似，即破裂和窒息隐患。</p>
+
+<h2 class="sec">在美国销售 3D 打印玩具的规则是什么？</h2>
+<p>如上所述，在美国，用桌面 3D 打印机生产的玩具，要遵守与用传统工业工艺制造的玩具相同的联邦安全要求。</p>
+<p>所有 3D 打印玩具一般被要求：</p>
+<ul>
+<li>由 CPSC 认可的第三方实验室按照适用的安全要求对其产品进行测试（小企业有例外，见下文）；</li>
+<li>出具记录合规情况的儿童产品证书（Children's Product Certificate，CPC）；</li>
+<li>提供可识别制造商和生产批次的追溯信息，以及其他适用的标签和安全警告；</li>
+<li>在后续生产中保持合规。</li>
+</ul>
+<p>主要的玩具安全标准是 ASTM F963-23，它经联邦法规 16 CFR Part 1250 成为强制性标准。该标准涉及一系列隐患，包括机械强度、锋利边缘、小部件和有害物质。其他联邦要求还对阻燃性、铅和邻苯二甲酸酯含量等风险作出规定。</p>
+<p>仅仅把一只关节动物描述为收藏品、桌面配件，或是面向 14 岁及以上用户的产品，并不必然能让它脱离儿童产品法规的管辖。CPSC 会考虑多种因素，包括消费者的认知、制造商声明的预期用途、包装、营销方式和年龄判定指南。</p>
+<p>对小制造商来说，取得儿童产品证书本身既不特别复杂，也不昂贵。证书由制造商自行准备，CPSC 还提供免费模板和指导。可能耗时费钱的部分，是取得支撑其合规声明所需的证据。</p>
+
+<h2 class="sec">对小企业的一些减负</h2>
+<p>CPSC 认识到，独立实验室测试对小制造商来说可能是一笔可观的开支，因此运营了「小批量制造商」（Small Batch Manufacturers）计划。</p>
+<p>企业必须满足年营收和产量门槛，并向委员会注册，才有资格获得某些第三方测试要求的潜在减免，也就是说，他们可以自行进行某些安全测试。产量门槛是：在上一日历年度内，生产的受监管产品不超过 7,500 件。</p>
+<p>然而，该计划并不是对产品安全立法的豁免。制造商仍须证明合规、出具必要的认证，并满足标签要求。某些安全要求，包括适用的小部件限制，仍然必须接受强制性第三方测试。</p>
+<p>3D 打印企业还需考虑的另一个因素，是生产变量可能频繁变化。更换耗材供应商、修改模型或改变制造参数，如果可能影响法规合规，都可能触发额外的测试和认证。</p>
+<p>CPSC 针对实质性变更提供了具体指导，包括在哪些情况下只测试受影响的部件、而非整个产品即可。</p>
+
+<h2 class="sec">欧盟的玩具安全又如何？</h2>
+<p>欧盟在证明玩具安全方面采取了略有不同的方法，在某些条件下给予制造商更大的自主评估空间。</p>
+<p>现行的《玩具安全指令》（Toy Safety Directive，2009/48/EC）将玩具定义为：无论是否专为此目的、旨在供 14 岁以下儿童玩耍的产品。</p>
+<p>对传统塑料玩具制造商来说，有三项特别相关的欧洲协调标准：</p>
+<ul>
+<li>EN 71-1：机械和物理性能，包括小部件、锋利边缘和耐久性；</li>
+<li>EN 71-2：阻燃性；</li>
+<li>EN 71-3：玩具材料中某些化学元素的迁移。</li>
+</ul>
+<p>在把玩具投放欧盟市场之前，制造商必须评估与产品相关的隐患，并证明其符合适用的安全要求。</p>
+<p>与美国不同，在协调标准涵盖所有相关安全要求并被完整应用的情况下，制造商可以自行进行合格评定。若不满足这些条件，通常需要由独立的公告机构（notified body）进行检验。</p>
+<p>自我评估不应与简单购买 CE 标志贴纸混为一谈。制造商必须有支持合规的证据，准备技术文档，出具 EC 符合性声明（EC Declaration of Conformity），并在产品、标签或包装上加贴 CE 标志。</p>
+<p>该声明和技术文档必须保留 10 年。制造商还必须提供识别信息，如批次号、名称和地址，以及适用的安全说明和警告。</p>
+<p>进一步的要求即将到来。欧盟新的《玩具安全法规》（Toy Safety Regulation）(EU) 2025/2509 已于 2026 年 1 月 1 日生效，将于 2030 年 8 月 1 日起普遍适用。它引入了更严格的化学限制和强制性数字产品护照，使产品合规信息更便于当局和消费者获取。</p>
+<p>欧盟委员会在其关于在欧盟市场投放玩具的指导中，详细列出了制造商的义务。</p>
+
+<h2 class="sec">在英国销售 3D 打印玩具</h2>
+<div class="notice">一般来说，每件单独销售的玩具或其包装都必须带有识别信息，即使它是由一人经营的 3D 打印企业制造、并在当地手工艺市集上销售的——据美国消费品安全委员会称。</div>
+<p>尽管英国已脱欧，大不列颠（Great Britain）的玩具安全要求仍与现行欧洲框架大体一致。</p>
+<p>根据《2011 年玩具（安全）法规》（Toys (Safety) Regulations 2011），制造商必须证明其产品符合适用的安全要求，进行适当的合格评定，保存技术文档，并提供必要的标签和警告。</p>
+<p>在英格兰、苏格兰和威尔士销售玩具的企业，可以使用 CE 或 UKCA 标志，但须遵守相关的合规程序。北爱尔兰遵循单独的标志规定。</p>
+<p>随着桌面 3D 打印机日益便宜易得，制造的门槛已经降低，创业者却在把产品推向市场时遇到了另一套门槛。建立并记录产品安全需要专业知识，而这很少是 3D 打印机拥有者技能组合的一部分。</p>
+<p>这一挑战正在创造属于它自己的商业机会。在英国，3D CertHub 专门为 3D 打印企业提供耗材安全测试报告、技术文档工具和合规指导。在美国，The Makers Resource Shop 等服务帮助小制造商应对安全法规、实验室测试和产品认证。随着越来越多的 3D 打印创业者寻求把合规产品推向市场，对价格合理、专业化的合规服务的需求可能随之增长。</p>
+<p>对有志成为打印农场经营者的人来说，产品安全是商业计划中应与设备、材料、产能和利润率并列考虑的事项。一份商业授权的 3D 模型和一台可靠的打印机，或许就是创业者开始制造玩具所需的全部，但距离开始合法销售玩具，还差得很远。</p>
+
+<p style="color:var(--muted);font-size:13px">关于作者：Carolyn Schwaar 是 All3DP 高级编辑，有 25 年以上商业与科技报道经验，致力于让科技更易懂，作品也发表于 Forbes.com。</p>
+<p>原文：Carolyn Schwaar，All3DP，《Thousands of Unsafe 3D Printed Toys Seized: What Sellers Need to Know》，2026-12-15。本文为中文全文翻译，原文链接：<a href="https://all3dp.com/4/thousands-of-unsafe-3d-printed-toys-seized-what-sellers-need-to-know/" target="_blank" rel="noopener">https://all3dp.com/4/thousands-of-unsafe-3d-printed-toys-seized-what-sellers-need-to-know/</a>。原文以 Creative Commons Attribution 4.0 International（CC BY 4.0）许可发布。</p>
+
+</div>
+</div>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
