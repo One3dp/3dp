@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拓竹 P2SE：FCC 测试报告透露了什么 · 造物随笔</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物随笔</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>拓竹 P2SE：FCC 测试报告透露了什么</h1>
+  <div class="sub">造物随笔 · 随笔 · 原作者 BambuHub · 2026-12-16 · 中文编译</div>
+</header>
+<div class="article">
+  <div class="notice">本文为中文编译，原文作者 BambuHub，原文：<a href="https://bambuhub.net/articles/bambu-p2se-fcc" target="_blank" rel="noopener">Bambu Lab P2SE: What the FCC Test Reports Show</a>。文中 FCC 数据为 BambuHub 依据 fccid.io 记录与射频测试报告整理的二手口径，非 FCC 原件直查；拓竹尚未官宣 P2SE，规格、价格与发布时间均未公布。</div>
+  <p><img src="../assets/img/blog/bambu-p2se-p2s.png" alt="P2S 顶置 AMS 2 Pro" style="width:100%;border-radius:12px"></p>
+  <p style="color:var(--muted);font-size:13px">P2S 顶置 AMS 2 Pro；拓竹尚未展示 P2SE，FCC 照片保密至 2027-05-31。图：Bambu Lab，经 BambuHub。</p>
+
+  <h2 class="sec">FCC 记录里有什么</h2>
+  <p>拓竹在美国 FCC 注册了一台新机器：设备名 P2SE，型号 PF009-S，申请人为深圳拓竹（FCC grantee code 2A6J8）。射频测试由深圳的 Bay Area Compliance Laboratories 完成，样品 2026 年 10 月 16 日到实验室，2.4GHz 报告 11 月 3 日出具，5GHz 报告 11 月 30 日出具，12 月 2 日获证。</p>
+  <p>公开文件只覆盖射频与电源两块。成形体积、速度、外壳、热端这些都不在里面，照片和说明书保密到 2027 年 5 月 31 日。</p>
+
+  <h2 class="sec">无线：双频 Wi-Fi 6</h2>
+  <p>2.4GHz 报告列出的模式是 802.11b/g/n20/ax20，5GHz 报告列 a/n20/n40/ac20/ax20。两个频段都带 ax，也就是 Wi-Fi 6。对比之下，P2S 规格页只列 a/b/g/n，没有 ax。</p>
+  <p>天线是内置 FPC 柔性天线，2.4GHz 增益 3.6dBi。</p>
+
+  <h2 class="sec">测试时挂着 AMS 2 Pro</h2>
+  <p>测试报告的支持设备清单里列了三样东西：「Feeding section AMS2 PRO」、耗材缓冲器「Filament Buffer for 3D Printer SA021」，以及一支 32GB 的 Kingston U 盘；缓冲器到 AMS 之间有一条 1.1 米的 DC 线。</p>
+  <p>也就是说，P2SE 的射频测试是在经耗材缓冲器挂着 AMS 2 Pro 的状态下做的。这与拓竹 AMS 兼容指南里的口径同型：P2S 单机配 AMS 时需要另购 P2S 缓冲器。至于 SA021 是不是 P2S 用的那款缓冲器，文件里没有说。</p>
+  <p>这只证明测试状态接了 AMS，不证明上市时的销售形态。</p>
+
+  <h2 class="sec">电源：两款 24V 模块二选一</h2>
+  <p>10 月 14 日的相似性声明显示，P2SE 的 24V 电源模块有两款可选：MEGMEET MPT100-24V-TZ-B（24V/4.5A）或 trelin TDP-100-24（24V/4.2A）。拓竹称两者在辐射表现上电气等同。输入为 AC 100–127V。</p>
+
+  <h2 class="sec">P2S 与 P2SE 逐行对照</h2>
+  <p>下表 P2S 列来自其最新 FCC 文件 PF004U1，P2SE 列来自 PF009S。11 行里只有 2 行相同。</p>
+  <div class="tblwrap"><table>
+    <tr><th>项目</th><th>P2S</th><th>P2SE</th></tr>
+    <tr><td>型号</td><td>PF004-U</td><td>PF009-S</td></tr>
+    <tr><td>报告 Wi-Fi 模式</td><td>a/b/g/n</td><td>a/b/g/n/ac/ax</td></tr>
+    <tr><td>频段</td><td>2.4 + 5GHz</td><td>2.4 + 5GHz</td></tr>
+    <tr><td>报告输入</td><td>100–120V 5A</td><td>100–127V，未给电流</td></tr>
+    <tr><td>铭牌额定</td><td>5A</td><td>7A（3Druck 读数）</td></tr>
+    <tr><td>24V 模块</td><td>Chuanglian A-100FGC-24、MEGMEET -A 与 -B、MOSO T30-T4170J240-100A0（三款）</td><td>MEGMEET -B、trelin（两款）</td></tr>
+    <tr><td>共有模块</td><td colspan="2">MEGMEET MPT100-24V-TZ-B</td></tr>
+    <tr><td>Wi-Fi 模块</td><td>Quectel FCS452</td><td>公开文件未提</td></tr>
+    <tr><td>天线文件</td><td>Quectel 调试报告</td><td>昆山 Innowave FPC 图纸</td></tr>
+    <tr><td>射频测试</td><td>EMTEK 深圳</td><td>Bay Area Compliance 深圳</td></tr>
+    <tr><td>照片/说明书公开</td><td>2027-06-02</td><td>2027-05-31</td></tr>
+  </table></div>
+  <p>来源为两份 FCC 记录的报告、信件与附件清单。需要说明的是，P2SE 的铭牌文件是无可读文字的图纸，7A 是 3Druck 的读数，不是 BambuHub 自行核对的结果。</p>
+  <p>型号编号也值得留意：P2S、X2D（PF004P）和未官宣的 X2D Pro（PF004E）共用 PF004 家族号，P2SE 用的却是新家族号 PF009。名字叫 P2，文件看起来像一台独立的新机。</p>
+
+  <h2 class="sec">时间线</h2>
+  <ul>
+    <li>2026-08-06：昆山 Innowave 天线图纸 v1.0，项目名 JT69</li>
+    <li>2026-10-14：电源相似性声明</li>
+    <li>2026-10-16：样品到实验室</li>
+    <li>2026-10-23：天线图纸 v1.1，量产版</li>
+    <li>2026-11-03：2.4GHz 报告出具</li>
+    <li>2026-11-15：拓竹申请框图/原理图永久保密，照片与说明书保密 180 天</li>
+    <li>2026-11-30：5GHz 报告出具</li>
+    <li>2026-12-02：FCC 获证，报告公开，照片与说明书仍保密</li>
+    <li>2027-05-31：保密的照片与说明书到期公开</li>
+  </ul>
+  <p>BambuHub 的解读是：10 月下旬已有量产版图纸、样品也到了实验室，暗示这台机器在秋季已接近量产。但拓竹至今未官宣。</p>
+
+  <h2 class="sec">另一份文件是 P2S，不是新机</h2>
+  <p>12 月 4 日还出现了一份 2A6J8-PF004U1。报告明写 Product Name 为 P2S，型号 PF004-U，固件 01.01.50.05，输入 100–120V 5A；EMTEK 在 2026 年 1 月 15 日至 3 月 6 日测试，2.4GHz 报告 7 月 30 日出具；拓竹 4 月 30 日的信件也是同一口径。</p>
+  <p>这份文件新增的信息是纸面上的 Wi-Fi 硬件：Quectel 天线报告点名模块 FCS452；铭牌文件题为「N7美规」，N7 是 Bambu Studio 里 P2S 的机型 ID。拓竹为何二次认证 P2S，文件没说。对 P2S 用户而言结论不变：Wi-Fi a/b/g/n，铭牌 5A。</p>
+
+  <h2 class="sec">为什么 7A 不是功率</h2>
+  <p>如果 3Druck 读对了，P2SE 铭牌是 100–127V 7A，高于 P2S 的 5A，与 X2D Pro 同档；H3C、P3C 的铭牌是 8A。</p>
+  <p>但不要用电流乘电压去估功率。P2S 报告写 100–120V 5A，按 120V×5A 算是 600W，规格页却写最大功率 1000W@110V，两个数互相推不出来。拿 P2SE 的 7A 换算功率，同样说明不了什么——包括推不出有没有主动仓温。</p>
+
+  <h2 class="sec">拓竹获证后一般等多久</h2>
+  <p>2026 年获证机型的获证到官宣间隔（统计至 12 月 12 日）：</p>
+  <div class="tblwrap"><table>
+    <tr><th>机型</th><th>间隔</th><th>依据</th></tr>
+    <tr><td>R1</td><td>1 天</td><td>09-21 获证，次日发布</td></tr>
+    <tr><td>X2D</td><td>2 天</td><td>04-12 获证，04-14 官宣</td></tr>
+    <tr><td>S1</td><td>20 天</td><td>09-22 获证，10-12 官宣</td></tr>
+    <tr><td>H3C</td><td>42 天</td><td>09-11 获证，10-23 官宣</td></tr>
+    <tr><td>P3C</td><td>70 天</td><td>09-15 获证，11-24 官宣开售</td></tr>
+    <tr><td>X2D Pro</td><td>92 天，未官宣</td><td>09-11 获证，至今未提</td></tr>
+  </table></div>
+  <p>把五台已官宣机型的区间套到 P2SE 的 12 月 2 日获证上，终点是 2027 年 2 月 10 日。这只是算术，不是预测——X2D Pro 已经证明，获证之后可以躺好几个月。</p>
+
+  <h2 class="sec">文件没回答的</h2>
+  <ul>
+    <li>价格：FCC 文件从来不带价格。</li>
+    <li>发布日期：没有。</li>
+    <li>SE 到底改了什么：公开文件只覆盖射频与电源，成形体积、速度、外壳、热端都不在内。</li>
+    <li>外观：照片保密至 2027-05-31，除非拓竹先自己展示。</li>
+  </ul>
+
+  <h2 class="sec">要不要等（BambuHub 的观点）</h2>
+  <p>正要买 P2S 的人，不必只为这些文件等下去：目前唯一实证的差异是 Wi-Fi 6，没有价格，也没有日期。P2S 美国站售价 449 美元（国内价未核实，此处保留美元原价）。</p>
+  <p>能等的人可以看 BambuHub 的 upcoming Bambu tracker，它把「已确认」和「仅文件显示」分开标注。</p>
+
+  <h2 class="sec">来源</h2>
+  <p>以下为原文来源清单（链接见<a href="https://bambuhub.net/articles/bambu-p2se-fcc" target="_blank" rel="noopener">原文来源区</a>）：</p>
+  <ul>
+    <li>FCC 记录 2A6J8-PF009S（经 fccid.io，12-12 查阅）</li>
+    <li>P2SE 2.4GHz 报告 2604Y84574E-RF-00A（11-03）</li>
+    <li>P2SE 5GHz 报告 2604Y84574E-RF-00B（11-30）</li>
+    <li>P2SE 电源相似性声明（10-14）</li>
+    <li>P2SE 保密申请（11-15）</li>
+    <li>昆山 Innowave 天线规格（08-06 / 10-23）</li>
+    <li>P2SE 铭牌与铭牌位置文件</li>
+    <li>3Druck 铭牌读数</li>
+    <li>FCC 记录 2A6J8-PF004U1（12-12 查阅）</li>
+    <li>P2S 2.4GHz 报告 ENS2601150111W00101R（EMTEK，07-30）</li>
+    <li>P2S 5GHz 报告（EMTEK）</li>
+    <li>拓竹 P2S 测试机信件（04-30）</li>
+    <li>Quectel 天线调试报告（模块 FCS452）</li>
+    <li>P2S 铭牌文件「N7美规」</li>
+    <li>Bambu Studio P2S 机型档案（ID N7）</li>
+    <li>拓竹 P2S 规格页（12-12 查阅）</li>
+    <li>拓竹 Wiki 多机型 AMS 兼容指南（12-12 查阅）</li>
+    <li>拓竹博客 R1 发布（09-22）</li>
+    <li>拓竹论坛 S1 官宣（10-12）</li>
+    <li>H3C 官宣页</li>
+    <li>P3C 官宣博客（11-24）</li>
+  </ul>
+  <p>原文：BambuHub，<a href="https://bambuhub.net/articles/bambu-p2se-fcc" target="_blank" rel="noopener">Bambu Lab P2SE: What the FCC Test Reports Show</a>。本文为一言智造 ONE3DP 中文编译整理，FCC 数据为二手口径，拓竹未官宣内容请以官方发布为准。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
