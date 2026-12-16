@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我让 GPT-6.3 Astra 为一个零件写了专用倒角求解器 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>我让 GPT-6.3 Astra 为一个零件写了专用倒角求解器</h1>
+  <div class="sub">造物手记 · 行业观察 · 原作者 nk（@nk）· 2026-12-14 · 全文翻译</div>
+</header>
+<div class="article">
+<p><img src="../assets/img/blog/nk-fillet/01.jpg" alt="变速箱壳体" style="width:100%;border-radius:12px"></p>
+<p>我们制造出来的世界，有多少是由「什么形状在 CAD 里容易建模」决定的？不同的几何表达方式，天然适合不同的形状。</p>
+<p>可以在 Gearbox Lab 里试试交互版本。</p>
+<p>直到不久前，如果你的 CAD 软件做不出你想要的形状，改设计比改程序便宜得多。</p>
+<p>在建模这个变速箱的过程中，我让 GPT-6.3 Astra 专门为这一个零件写了一个定制的倒角求解器（fillet solver）——就是把模型尖锐边倒圆的那段代码。</p>
+<p>这是一件荒唐的事。或者说，一年前会是。我认为 AI 已经从根本上改变了开发几何算法的经济账。</p>
+<p>这次实验的起因，是 nTop 的 Tristan Antonsen 写的一篇很有意思的帖子，讲隐式建模（implicit modeling）对 AI 的优势。他做了一个变速箱的参数扫描，对比 nTop 和 CadQuery——后者基于开源几何内核 OCCT。</p>
+<p>在 nTop 里描述形状的一种方式是有符号距离场（signed distance field，SDF）。空间中任意一点，这个场告诉你它离表面有多远，符号告诉你它在里面还是外面。而大多数机械 CAD 软件，包括 Plasticity，用的是边界表示（boundary representation，B-rep）。可以把它想象成许多面在边缘处拼起来的拼布。</p>
+<p>我最初的反应是：在这种任务上，SDF 的鲁棒性不可能被超越。</p>
+<p>我想搞清楚，即便是变速箱这种相当常规的机械零件，SDF 在鲁棒性上到底比 B-rep 占多少优势。于是我自己做了一个参数扫描，用了壳体的两个版本：一个用 SDF 建模，另一个用 Parasolid——我们在 Plasticity 里用的几何内核。</p>
+<p><img src="../assets/img/blog/nk-fillet/02.jpg" alt="变速箱壳体" style="width:100%;border-radius:12px"></p>
+<h2 class="sec">SDF 到底有多鲁棒？</h2>
+<p>我在 SDF 上遇到的第一个问题，是两条筋相交处的鼓包。</p>
+<p><img src="../assets/img/blog/nk-fillet/03.jpg" alt="SDF 筋相交处鼓包" style="width:100%;border-radius:12px"></p>
+<p>我用来混合筋侧面的 smooth min（平滑最小值），在筋顶部重合的地方也额外加了材料。</p>
+<p><img src="../assets/img/blog/nk-fillet/04.jpg" alt="鼓包高度测量" style="width:100%;border-radius:12px"></p>
+<p>仔细看 nTop 原来的动画，我觉得好几个地方都有类似的鼓包，尤其是螺栓柱和六角堵头下面的法兰沿线。</p>
+<p><img src="../assets/img/blog/nk-fillet/05.jpg" alt="nTop 动画中的鼓包" style="width:100%;border-radius:12px"></p>
+<p>我拿不到 nTop 的实现。在我自己的 SDF 模型里，把法兰顶部的倒角加大，居然让法兰底部变形了。</p>
+<p><img src="../assets/img/blog/nk-fillet/06.jpg" alt="法兰底部变形" style="width:100%;border-radius:12px"></p>
+<p>我还试了 Blake Courter 和他的团队正在开发的 Omega。我只用 Omega 自带的三个圆角盒子重建了筋的相交处。我觉得 2.5 mm 时的效果很好。到了 9 mm，你能看到一小块竖直面——按预期那里的混合应该平顺地流过去——筋相交处顶部还有一个小凸起。</p>
+<p><img src="../assets/img/blog/nk-fillet/07.jpg" alt="Omega 2.5mm 与 9mm 对比" style="width:100%;border-radius:12px"></p>
+<p>Omega 用牛顿法来定位滚动球。增加迭代次数能在另一个测试里减小鼓包，但对上面那块竖直面几乎没什么改善。我对 SDF 的实验，翻出了一连串没完没了的这类瑕疵和怪癖。</p>
+<p>这些瑕疵没有一个算得上「失败」。但当 Parasolid 告诉我，它成功构造出了一个给定半径的滚动球倒角时，我可以验证这个几何体确实具备那个性质。</p>
+<h2 class="sec">传统 B-rep 建模能走多远？</h2>
+<p>正如我预期的，在我这个版本的壳体上，Parasolid 成功的次数远多于 nTop 演示里 CadQuery/OCCT 看起来的表现。</p>
+<p>Parasolid 模型的鲁棒性对倒角的应用顺序很敏感。在 544 种配置的扫描中，83 种只有先做凸圆角（rounds）才能建成，11 种只有先做凹倒角（fillets）才能建成。</p>
+<p><img src="../assets/img/blog/nk-fillet/08.jpg" alt="Parasolid 倒角顺序对比" style="width:100%;border-radius:12px"></p>
+<p>于是我让智能体写了一个脚本：先试一种顺序，如果失败，就从头再来试另一种。这在代码里微不足道，但在传统特征树里表达起来难得多。</p>
+<p>两种顺序都失败的有 158 种。我不知道其中有多少种配置真的容得下我所要求的那个半径的滚动球倒角。也许求解器失败得有道理。</p>
+<p>我不是制造方面的专家。但如果零件是用球头铣刀加工的，给定一把刀具，能做出的混合形状和配置只有有限几种。放松这个要求、让 SDF 想怎么来就怎么来，并不总是理想的。</p>
+<p>现在，我做 Plasticity 的主要兴趣是工业设计、车辆设计和艺术。我很乐意放弃「倒角必须是滚动球倒角」这个要求。事实上，我通常更喜欢 G2 曲率连续的混合。</p>
+<p>但你可以满足 G2 公差，却仍然做出一个设计得很差的混合。真正重要的是混合的实际形状。我特别喜欢 SDF 混合那种流畅的质感——只要能避开那些奇怪的鼓包。</p>
+<h2 class="sec">为一个零件写一个倒角求解器</h2>
+<p>我想要的东西有点像 B-rep 里的 SDF 混合，但又不完全是——我主要只是想要一个在我看来好看的形状。</p>
+<p>我的第一个想法是采样 SDF，给混合处拟合样条曲面，再把它们缝进未混合的 B-rep。结果是一团乱麻：细碎的条状面和几百个跨度的样条。</p>
+<p>于是我让 GPT-6.3 Astra 从零写一个倒角求解器，改用 Parasolid 来做底层的 B-rep 操作、把面组装成实体，以及检查结果。</p>
+<p>倒角求解器历来是几何内核里最复杂的部件之一。</p>
+<p>就算你能沿模型的每条边生成完美的混合，你还得想办法在顶点处把所有这些曲面编织到一起。而且随着半径增大，连不共享顶点的边上的倒角也会开始相撞。</p>
+<p>特殊情况的数量之多，是我认为 OCCT 这类开源内核难以和 Parasolid 竞争的原因之一。</p>
+<p>我们最后得到的是一个半通用的求解器。给定尖锐边和相邻曲面，它铺设样条面片链，并解决成组的相交混合。</p>
+<p>举个例子，当两个倒角完全吃掉它们之间的平面时，我们可以用一个平滑过渡来替代那个区域。</p>
+<p><img src="../assets/img/blog/nk-fillet/09.jpg" alt="倒角吃掉平面后的平滑过渡" style="width:100%;border-radius:12px"></p>
+<p>凹倒角也可以延续到相邻的凸圆角上。这叫平滑溢出（smooth overflow），我认为这是传统 B-rep 混合最接近 SDF 观感的地方。</p>
+<p>在壳体的一个配置上，我把倒角尺寸从 2.9 mm 变到 12 mm，步进 0.1 mm。</p>
+<p><img src="../assets/img/blog/nk-fillet/10.jpg" alt="倒角尺寸 2.9mm 与 12mm" style="width:100%;border-radius:12px"></p>
+<p><img src="../assets/img/blog/nk-fillet/11.jpg" alt="法兰倒角 2.9mm 与 12mm" style="width:100%;border-radius:12px"></p>
+<p>两种顺序都试，我的 Parasolid 脚本在 92 种情况里有 4 种做出了所要求的圆倒角。</p>
+<p>我们的求解器在 92/92 种情况下都做出了混合后的实体。它把所要求的尺寸当作目标。每一个情况里，它都调整了混合与相邻面相接的位置。它不保证做出我所要求的那个半径的圆倒角。我们解的是另一个问题，更接近我用 SDF 解的那个。我们想要看起来好、原则上也能制造的混合，但不坚持能用指定半径的球头铣刀切出来。</p>
+<p><img src="../assets/img/blog/nk-fillet/12.jpg" alt="Parasolid 与自研求解器对比" style="width:100%;border-radius:12px"></p>
+<p><img src="../assets/img/blog/nk-fillet/13.jpg" alt="自研求解器 6mm 与 12mm" style="width:100%;border-radius:12px"></p>
+<p>出乎意料的是，我为写这个求解器所做的贡献，很大一部分是看着完全合法的几何解，告诉智能体我不喜欢这个形状。</p>
+<h2 class="sec">这个算法的通用性如何？</h2>
+<p>我一在其他零件上试这个算法，就清楚它泛化得不好。我们试着在 NIST 的 CAD 测试集的 8 个模型上、以 9 种不同尺寸重建倒角，只解决了 72 种情况中的 18 种。</p>
+<p>考虑到我们是为一个变速箱写的这个求解器，我觉得非零的数字仍然有希望。于是我让几个智能体并行工作几个小时，处理 NIST 模型、其他在线集合里的零件，以及他们自己设计来搞垮求解器的合成用例。我给他们下了严格指令：要提出通用的几何规则，避免把解法去拟合数据。</p>
+<p>在同一个 NIST 测试集上，我们的求解器现在在 72 种情况中有 63 种通过了我们的几何与连续性检查。作为对比，我的 Parasolid 脚本在 72 种情况中有 60 种做出了有效实体。同样，如果能让混合在视觉上更令人信服，我很乐意让我们的求解器改变倒角的宽度。</p>
+<p><img src="../assets/img/blog/nk-fillet/14.jpg" alt="NIST 测试模型" style="width:100%;border-radius:12px"></p>
+<p>等我耗尽时间上限、token 预算和理智时，我们已经有了大约 8500 行 C++，在跑几千个测试，其中大多数是数量少得多的零件的变体。</p>
+<p>这已经是很多代码了，我怀疑要让它在一般情况下工作，还需要再多几万行。在 SDF 版本里，我用本质上的一行代码就能混合那些筋。你能理解为什么这么多人希望 SDF 能成。</p>
+<p>另一组测试清楚地显示了 Parasolid 的优势。我们在 41 个模型上各选两条相邻的边，要求一个倒角是另一个的两倍大。面都是平面的，但相交角度不同。在 369 种配置中，我们的求解器 88% 的时间做出了有效实体，Parasolid 是 99%。我觉得更多样的语料会进一步显出 Parasolid 的优势。不过我还是想知道，如果我们把这样的实验跑上几周，能走多远。</p>
+<h2 class="sec">CAD 软件需要从头重写吗？</h2>
+<p>我做 CAD 软件已经很多年了，至今仍在努力消化这次实验的含义。</p>
+<p>我曾经热爱对现有软件做增量改进。现在这让我有一种失落感，因为模型在大多数编程任务上已经比我强了。</p>
+<p>我认为，如果你现在是个程序员，你尝试构建的东西的野心必须大幅提升。你自己的几何内核、操作系统、编程语言，随便什么。也许那样还能再多几年乐趣。</p>
+<h2 class="sec">如果为智能体设计 CAD，会是什么样？</h2>
+<p>对于 Plasticity 这样的交互式点选 CAD 程序，为了在用户拖动鼠标时保持交互反馈，你要做很多工程权衡。你增量地计算，有时用更宽松的公差，并且在每一步对实体做部分有效性检查。</p>
+<p>而智能体式 CAD（agentic CAD）里，智能体花在推理问题和探索参数空间上的时间，可以是延迟中大得多的来源。</p>
+<p>所以你可以做完全不同的一套权衡。你可以并行构造几百个模型，用更紧的公差计算，让智能体尝试人类没耐心尝试的变通办法。你甚至可以直接构造拓扑，就像我们的求解器做的那样，而不是通过拉伸、布尔这类对人类直观的操作序列去搭建模型。你还可以做更彻底的错误检查。</p>
+<p>还记得那个用两种顺序试倒角的脚本吗？代码比特征树可塑得多，而模型写代码出奇地好。我怀疑，我们现在用特征树和二维约束做的很多事，最终都会用代码来表达。</p>
+<p>一个零件的几何越是由工程约束、它必须配合的零件、或我已经做出的设计决定所决定，我们就越能把建模留给 AI。我可以想象画出一个产品的特征线（character lines），让智能体把中间的曲面处理好。</p>
+<h2 class="sec">我们还需要通用算法吗？</h2>
+<p>我经常收到 Plasticity 用户的功能请求，我觉得完全合理。但有时受益的人太少，我没法为实现它辩护。而这一次，我让一整个倒角求解器为一个用户而写。这些混合形状的许多决定，是我通常代表每一个 Plasticity 用户只做一次的决定。</p>
+<p>一年前，为单个零件写一个定制倒角求解器的想法听起来像天方夜谭。今天它听起来至多是不切实际。</p>
+<p>但想想我们在一个消费产品投产前，要花多少个月、多少年去迭代它的外表面，我们最终为那个产品专门开发一些几何算法，似乎是相当可信的。</p>
+<p>几个小时里，智能体把我们的求解器在 NIST 测试集上从 18/72 提升到 63/72。它在一般情况下仍远落后于 Parasolid。但那只是几个小时。我认为，用今天可得的 AI 模型，有人能在不远的将来做出一个比商业内核更鲁棒的开源通用倒角求解器。</p>
+<p>六个月前我会说，AI 生成的代码在进生产环境之前，我们应该逐行审查。这些天我没那么确定了。对于接口定义清晰、测试套件完备的自包含组件（而模型自己就非常擅长生成测试套件），我认为我们必须考虑交付大块的黑盒代码，哪怕是在软件的重要部位。几十年来，我们一直这样对待第三方库。</p>
+<p>我不知道这会把那些由成群博士花几十年写出的复杂商业 CAD 软件置于何地。这个问题里也包括我自己的软件。</p>
+<p>我见过的大多数文本生成 CAD（text-to-CAD）和 STEP 转特征树（STEP-to-feature-tree）演示，仍然理所当然地认为，已经有人把你需要的所有 CAD 操作都写好了。</p>
+<p>在建模一个零件的过程中，我从让智能体换个顺序试倒角，走到了让它写倒角命令本身。</p>
+<p>我认为我们会设计出新种类的形状，既因为我们的工具在变，也因为我们现在可以自己改变工具了。</p>
+<div class="notice">原文：nk（@nk）2026-12-14 发表于 X，<a href="https://x.com/nk/status/2132542324978966948" target="_blank" rel="noopener">I had GPT-6.3 Astra write a custom fillet solver for one part</a>。交互演示：<a href="https://www.plasticity.xyz/experiments/gearbox.html" target="_blank" rel="noopener">Gearbox Lab</a>。配图来自原文。</div>
+
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
