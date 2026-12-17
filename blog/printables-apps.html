@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型网站的下一场战争，不打模型了：Printables 上线 Apps · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>模型网站的下一场战争，不打模型了</h1>
+  <div class="sub">Printables 上线 Apps：60 个社区工具，藏着 3D 打印的下一个入口 · 造物手记 · 行业观察 · 一言智造 · 2026-12-17</div>
+</header>
+<div class="article">
+  <div class="notice">数据口径：2026 年 12 月 17 日上午实测 printables.com/app。页面数字实时变动，本文数字为实测时点值。</div>
+<p>我是一言。</p>
+<p>先说一个感觉：模型网站之间的战争，下一场，可能不打模型了。打什么？打工具。</p>
+<p>12 月 15 号，Printables 上线了一个新板块，叫 Apps，首批 42 个工具，来自提前入驻的独立开发者。等我 12 月 17 号上午打开页面，已经变成 60 个了。两天，从 42 到 60。</p>
+<p>你可能说，这不就是个导航页吗？恰恰是它，暴露了生态正在换挡。过去我们评价模型网站，问模型多不多、下载方不方便。以后可能要问：这个平台，能不能帮我把一个想法，变成一个能打的件？前者是仓库，后者是工作台。Printables 这次，就是 Prusa 往工作台迈出的一步，而且它没有自己开发几十个工具，它把社区开发者请进来，开了一个货架。</p>
+<p><img src="../assets/img/blog/printables-apps/01-modulith.webp" alt="MODULITH Planner：模块化收纳规划器界面" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：MODULITH Planner，模块化收纳规划器，是首批上架的生成器之一。（图源：Printables）</p>
+<p>先看页面。大标题 Apps，介绍写得很直白：由社区制作的生成器、计算器和工具。注意，“由社区制作”，不是官方工具集，也不是切片插件市场。</p>
+<p>我实测六个分类：生成器 41 个，占绝对大头；实用工具 9 个，计算器 5 个，照片和文字转 3D 有 3 个，打印机管理 2 个，切片插件 0 个。</p>
+<p>60 个里 41 个是生成器。什么叫生成器？不用会建模，填几个参数、传一张照片、打几个字，直接给你一个能打印的模型。这就是今天的现场：越来越多的人不是从建模软件开始的，是从需求开始的。我要一个正好卡进抽屉的收纳盒，我要把照片变成浮雕。需求先到，模型后到，中间缺的那一步，就是生成器。</p>
+<p>筛选器也有学问：Ready to Print 18 个，生成出来就能直接打；开源 33 个，超过一半；免费 51 个，免费增值或付费 9 个。</p>
+<p>点赞第一是 BumpMesh，作者 CNC Kitchen，96 个赞。它给模型表面加真实纹理，木纹、皮革纹、滚花，把纹理变成真实几何起伏。遮层纹、遮 Z 缝、增加握持感。</p>
+<p><img src="../assets/img/blog/printables-apps/02-bumpmesh.webp" alt="BumpMesh by CNC Kitchen：给模型表面加真实纹理" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：BumpMesh by CNC Kitchen，点赞数全站第一，给模型表面加木纹、皮革纹等真实几何纹理。（图源：Printables）</p>
+<p>这类工具以前散落在论坛和开发者的小网站里，能不能找到全看缘分。现在 Prusa 说：都来我这儿摆摊，我给你流量和评分。它不生产工具，它组织工具。</p>
+<p>再看几个具体的。ScribbleCAD，随手画个草图，标几个尺寸，再用文字描述用途，它帮你生成零件，能导出 STL，也能导出 STEP 继续改。免费增值，前几个免费，后面按件付费。我实测时它外链计数 190，全站最高。大家对“画一画就出零件”，兴趣是真的高。</p>
+<p><img src="../assets/img/blog/printables-apps/03-scribblecad.webp" alt="ScribbleCAD：手绘草图加文字描述生成零件" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：ScribbleCAD，手绘草图加尺寸和文字描述，直接生成可打印零件。（图源：Printables）</p>
+<p>3D LayerArt，图片转分层彩色打印。Pocketry，把工具的照片变成 Gridfinity 收纳盒。Gridfinity 最烦的不是打印，是量尺寸画轮廓，拍照生成把最烦的一步自动化了。还有 SolidCraft，造物手记前两天刚全文翻译过它的教程，浏览器里不用装软件就能做正经 CAD，生成的还是参数化实体。</p>
+<p><img src="../assets/img/blog/printables-apps/04-layerart.webp" alt="3D LayerArt：图片转分层彩色打印" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：3D LayerArt，把图片转成分层彩色打印件。（图源：Printables）</p>
+<p><img src="../assets/img/blog/printables-apps/05-pocketry.webp" alt="Pocketry：工具照片转 Gridfinity 收纳盒" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：Pocketry，拍一张工具照片，生成贴合轮廓的 Gridfinity 收纳盒。（图源：Printables）</p>
+<p><img src="../assets/img/blog/printables-apps/06-solidcraft.webp" alt="SolidCraft：浏览器里做参数化 CAD" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：SolidCraft，浏览器里不用装软件就能做参数化 CAD。（图源：SolidCraft）</p>
+<p>再往下，饼干模具、二维码、齿轮、地图转 3D、温度塔、流量计算器，甚至还有给 Klipper 用的应用商店，有点套娃，但说明生态真的在长。</p>
+<p>60 个名字看完，没有一个大而全，每一个只解决一个小问题，背后是一个被折磨过的人。玩家先受不了了，写个东西自救，发现别人也需要。过去散落各处，现在 Printables 给它们修了一个集市。</p>
+<p>为什么偏偏是现在？三股力量撞在了一起。</p>
+<p>第一，模型正在贬值。AI 生成模型发展成什么样，大家都看见了。造物手记前两天刚盘过 AI 模型生成器，一口气 59 个平台。模型供给早就过剩，平台靠什么留住你？靠工作流。生成、改参数、上色、切片都在我这里，最后机器还是我家的，你就走不掉了。</p>
+<p>第二，多色把上色和纹理变成了刚需。名单里一串 ColorMix、多色绘画工具，还有用 Apple Pencil 上色的 Painter3D。这一年多色从擦料塔打到换头、四通道、No AMS，颜色便宜了，瓶颈转移到人这边：我有四种颜色、九个头，拿什么设计？照片怎么变多色浮雕？硬件往前一步，工具就得在后面补一步。</p>
+<p><img src="../assets/img/blog/printables-apps/07-painter3d.webp" alt="Painter3D：用 Apple Pencil 给打印件上色" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：Painter3D，在 iPad 上用 Apple Pencil 给模型分色，面向 PrusaSlicer。（图源：Printables）</p>
+<p>第三，参数化正在变成日常需求。以前下载的是“死”文件，尺寸不对只能缩放。想改个名字，不会建模就干瞪眼。现在用户要的是：收纳盒正好卡进抽屉，标签印我的名字。谁能让用户只填参数、不碰建模，谁就接住下一批用户，因为他们不是冲着学建模来的，是冲着解决问题来的。</p>
+<p>这对谁有影响？</p>
+<p>先说拓竹。公平讲，拓竹走得不慢，早就有参数化模型和在线工具，整套工作流围绕自家机器。它是自建商场，自营为主，效率高、体验顺，但边界清楚：最好在我的院子里玩。Prusa 相反，工具不限于 Prusa 用户，谁都能用；点 Open app 还会弹提示，告诉你要去开发者自己的网站了。一个自建商场，一个修集市。哪种赢？看开发者愿意把最好的工具首发放在哪边。两天涨 18 个，至少说明有人愿意来摆摊。</p>
+<p>对开发者，工具能被发现，不用靠发帖求转发。但分发权在平台手里，改规则、自己下场做官方版，都是老问题。付费分成和审核标准，我实测还没看到明确说明，暂时是个问号。</p>
+<p>对普通用户，找工具的成本大幅下降。按分类逛、看评分和评论，就能决定用不用。有作者、有更新日期、出问题能找到人，比点开来路不明的网站上传文件，要安心一些。注意，是安心一些，不是绝对安全。</p>
+<p>短板也有三个。第一，它只是目录，不是集成。还没和模型页面打通，也不能把文件直接传到 PrusaSlicer，生成完还得自己下载导入，链路是断的。切片插件 0 个，精选 0 个，说明还非常早期。第二，评分没跑起来，绝大多数是 0，不是差评，是没人评，现在主要靠名字和封面图判断。第三，外链工具参差不齐，你的文件是传到开发者服务器，还是本地处理，页面不一定写清楚。重要模型、客户文件别乱传，先拿小文件试，优先开源的。</p>
+<p>还有国内玩家的现实问题：访问速度。Printables 本身就不快，外链服务器又各在天涯海角，要一个一个试。这也是为什么 ONE3DP 首页打印工具区，我一直自己维护 26 条名单，都是筛过用过的。我早就觉得这事儿该有人做，我已经在小规模做了。区别是，我是一个人维护名单，人家是拉社区开集市。以后我这份名单也得升级，补上免费还是付费、国内能不能打开、我实测过没有。把导航做成验货，这才是我的价值。</p>
+<p>最后三个预测。一，Printables 迟早把 Apps 和 PrusaSlicer、EasyPrint 打通，生成完一键送切片，不然永远是半成品。二，付费工具会越来越多，9 个只是开始，规则怎么定值得盯。三，国内平台一定跟进，谁先把社区工具集市做起来，谁就开辟第二条护城河。</p>
+<p>对普通玩家，建议一句：现在就可以去逛了。打开 <a href="https://www.printables.com/app" target="_blank" rel="noopener">printables.com/app</a>，先翻生成器，BumpMesh、ScribbleCAD、Pocketry、SolidCraft 优先试，重要文件别乱传，小文件先行。</p>
+<p>3D 打印正在从“下载一个模型”，变成“调用一串工具”。谁先适应，谁先拿到下一阶段的红利。</p>
+<p>我是一言。你有私藏的好用小工具吗？评论区告诉我，我去验一验，好的加进 ONE3DP 打印工具区。咱们下期见。</p>
+<h2 class="sec">附：本篇关键数据</h2>
+<ul><li>Printables Apps 上线：2026 年 12 月 15 日，首批 42 个工具。</li><li>实测数据：2026 年 12 月 17 日上午，printables.com/app 显示 60 个 App；生成器 41、实用工具 9、计算器 5、照片与文字转 3D 3、打印机管理 2、切片插件 0；免费 51、免费增值或付费 9；开源 33；Ready to Print 18。</li><li>点赞第一：BumpMesh by CNC Kitchen，96 赞（实测时点）。</li><li>官方页面：<a href="https://www.printables.com/app" target="_blank" rel="noopener">printables.com/app</a></li></ul>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
