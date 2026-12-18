@@ -120,6 +120,13 @@
 <p>官网给的场景很实在：信封和请柬（每个信封一份短文档，机器用同一笔迹写完所有份）、明信片和感谢卡、给客户的手写便签，还有书法打稿——先让机器试版式，再自己提笔。难的从来不是写一张，而是重复写一百张，这正是机器的活。</p>
 <p><img src="../assets/img/blog/plotmydoc/ink.jpg" alt="PlotMyDoc 墨迹细节" style="width:100%;border-radius:12px" loading="lazy"></p>
 <p style="color:var(--muted);font-size:13px">图：墨迹细节。（图源：PlotMyDoc 官网）</p>
+<h2 class="sec">中文怎么办：两个现成的替代</h2>
+<p>PlotMyDoc 不支持中文，但中文这边其实有更成熟的工具，两个开源项目正好补上：</p>
+<ul>
+<li><b><a href="https://github.com/lixiang1haoo-glitch/InkStruct-Public" target="_blank" rel="noopener">InkStruct 墨构</a></b>：最对标 PlotMyDoc 的中文版。本地运行的 Windows 软件，能采集自己的笔迹做字体——建书写者、按字表逐字录入汉字样本，缺字还能用已有部件组合生成。排好的文档可导出 PDF，也能直接控制写字机逐页书写，还能把图片提取成单线线稿画到纸上。代价是要花时间录字。</li>
+<li><b><a href="https://github.com/ZhengXieGang/WriterStudio" target="_blank" rel="noopener">WriterStudio</a></b>：GRBL 写字机上位机，内置中文楷体单线字库（20,976 个字形），不用自己录字就能写中文。支持多字体混排、手写随机扰动、Markdown 表格和 LaTeX 公式，导出 G-code、PNG、SVG、PDF；还带 MCP 接口，AI 能直接操控它排版。Windows、macOS、Linux 都有，免安装。</li>
+</ul>
+<p>一句话选型：想用自己的笔迹写中文选 InkStruct，想马上开写选 WriterStudio。</p>
 <h2 class="sec">先说清一个限制：不支持中文</h2>
 <p>这是国内玩家最该先知道的：PlotMyDoc 目前只支持拉丁字母和西里尔字母，手写模板有拉丁、拉丁加西语、西里尔和组合四种，没有中文。所以现阶段它适合写英文信封、明信片和贺卡，中文手写还得等。应用免费使用，官网说如果帮你省了时间，可以小额捐赠支持它继续运行；保存自建字体需要用 Google 账号登录。</p>
 <p><img src="../assets/img/blog/plotmydoc/preview.jpg" alt="PlotMyDoc 文档预览界面" style="width:100%;border-radius:12px" loading="lazy"></p>
