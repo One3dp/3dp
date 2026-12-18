@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新应用让 3D 打印机学会你的手写字：PlotMyDoc · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>新应用让 3D 打印机学会你的手写字</h1>
+  <div class="sub">PlotMyDoc：把手写字变成字体，再让带笔的打印机替你写 · 造物手记 · 模型玩法 · All3DP · 2026-12-18</div>
+</header>
+<div class="article">
+<p>手写便签有种说不清的温度，可惜大多数人打字打久了，提笔就生疏，写两行手还酸。All3DP 12 月 17 日介绍的新应用 PlotMyDoc，想把这件事交给机器：它是一款免费应用，能把你的手写字转成个性化数字字体，再为装了笔的 3D 打印机生成 G-code，让打印机替你一笔一画写出来。文中举的例子包括拓竹 A2L、H2C，以及加装了绘图笔改装件的 Ender。有手写的温度，没有手部的酸痛。</p>
+<p><img src="../assets/img/blog/plotmydoc/postcard.jpg" alt="PlotMyDoc 绘图笔写出的明信片" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：绘图笔写出的明信片，真实墨水、真实纸面。（图源：PlotMyDoc 官网）</p>
+<h2 class="sec">官网补充：它到底怎么工作</h2>
+<p>All3DP 的短讯只有一段，细节我们去 PlotMyDoc 官网核了。两条路线，殊途同归：</p>
+<ul>
+<li><b>用现成字体</b>：上传 .ttf 或 .otf 字体文件（上限 5MB），调合并、平滑、去重叠，把字体转成单线笔画。</li>
+<li><b>用自己的手写</b>：打印官方模板，逐格手写填好，扫描或拍照上传，每格变成一个字形，写错的字母可以单独调整。</li>
+</ul>
+<p>字体备好后，上传文档（支持 .docx、.pdf、.odt、.md、.txt），选纸张尺寸（A4、A5、Letter、信封、明信片或自定义），调字距、抖动、基线漂移和行倾斜——这些“不完美”正是手写感的来源——预览笔路后导出 G-code，每页一个 .gcode 文件打包下载。预设支持 GRBL 和 Marlin 固件，抬笔方式有 Z 轴抬笔和舵机抬笔两种，笔命令、进给速度、原点都能改。硬件上需要一台跑 GRBL/Marlin 的两轴绘图机，或者给 3D 打印机加个笔架；没机器也能先在浏览器里预览笔路。</p>
+<p><img src="../assets/img/blog/plotmydoc/template.jpg" alt="PlotMyDoc 手写模板填好的样子" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：打印模板逐格手写，扫描上传后每格成为一个字形。（图源：PlotMyDoc 官网）</p>
+<h2 class="sec">适合写什么</h2>
+<p>官网给的场景很实在：信封和请柬（每个信封一份短文档，机器用同一笔迹写完所有份）、明信片和感谢卡、给客户的手写便签，还有书法打稿——先让机器试版式，再自己提笔。难的从来不是写一张，而是重复写一百张，这正是机器的活。</p>
+<p><img src="../assets/img/blog/plotmydoc/ink.jpg" alt="PlotMyDoc 墨迹细节" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：墨迹细节。（图源：PlotMyDoc 官网）</p>
+<h2 class="sec">先说清一个限制：不支持中文</h2>
+<p>这是国内玩家最该先知道的：PlotMyDoc 目前只支持拉丁字母和西里尔字母，手写模板有拉丁、拉丁加西语、西里尔和组合四种，没有中文。所以现阶段它适合写英文信封、明信片和贺卡，中文手写还得等。应用免费使用，官网说如果帮你省了时间，可以小额捐赠支持它继续运行；保存自建字体需要用 Google 账号登录。</p>
+<p><img src="../assets/img/blog/plotmydoc/preview.jpg" alt="PlotMyDoc 文档预览界面" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：文档预览，导出前能看页面和笔路。（图源：PlotMyDoc 官网）</p>
+<div class="notice">原文：Carolyn Schwaar 2026-12-17 发表于 All3DP，<a href="https://all3dp.com/6/new-app-teaches-your-3d-printer-your-handwriting/" target="_blank" rel="noopener">New App Teaches Your 3D Printer Your Handwriting</a>。工具官网：<a href="https://plotmydoc.com/" target="_blank" rel="noopener">plotmydoc.com</a>，本文“官网补充”部分据官网 2026-12-18 核对。配图来自 PlotMyDoc 官网。</div>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
