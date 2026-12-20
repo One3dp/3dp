@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我改变了对食品级 3D 打印的看法 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>我改变了对食品级 3D 打印的看法</h1>
+  <div class="sub">耗材证书、黄铜喷嘴的铅、层纹里的细菌、培养皿实验，以及我自己愿意为厨房打印什么 · 造物手记 · 行业观察 · CNC Kitchen · 2026-12-19</div>
+</header>
+<div class="article">
+<p>该不该 3D 打印饼干模具？圣诞节前，这大概是很多人心里正盘算的问题。但你可千万别把照片发到网上，因为通常五分钟之内，第一条评论就会冒出来：「你知道这不食品级，对吧？」翻翻 MakerWorld 或 Printables，里面满是各种会和食物接触的设计。但用它们真的没问题吗？这大概是 3D 打印里最有争议的话题之一，而在我开始为这篇文章做研究之前，我也非常坚定地站在「食物和 3D 打印件就是不能碰」这一边。</p>
+<p><img src="../assets/img/blog/food-safe/01.webp" alt="打印台上的 3D 打印圣诞饼干模具" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：打印台上的 3D 打印圣诞饼干模具。（图源：CNC Kitchen）</p>
+<p>就在几天前，我妻子问起我这个话题，我意识到自己的看法已经变了不少。我翻了一大堆科学论文、法规和耗材证书，虽然确实有些事情需要注意，但我也觉得，我们有时候把这件事看得比实际需要的严重得多。让我们来一探究竟！</p>
+<p><img src="../assets/img/blog/food-safe/02.webp" alt="黄铜 3D 打印机喷嘴的铅试纸测试" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：黄铜 3D 打印机喷嘴的铅试纸测试。（图源：CNC Kitchen）</p>
+<p>开始之前先声明一句：我是机械工程师，不是食品安全专家，也不是毒理学家。虽然我花了不少时间研究这个话题，但今天分享的是我对现有研究的个人评估，以及我个人愿意在自己厨房里用什么。市面上流传的说法和观点太多了，我觉得值得看看真实数字。我的这些小实验都不是为了证明某个 3D 打印件确实食品级。这一点请记在心里，并自己做出知情的决定。</p>
+
+<h2 class="sec">「食品级」到底是什么意思？</h2>
+<p>首先，我觉得得先理解「食品级」到底是什么意思，因为它不像给材料贴个标签那么简单。这有点像说某种材料「儿童安全」：你可以用完全无害的塑料做儿童玩具，但如果玩具边角锋利，或者有小孩能吞下去的小零件，那它显然对儿童不安全。关键是成品本身以及它的使用方式。食品安全也是同样的道理。一只装冷水完全没问题的塑料杯，可能不适合装热咖啡。一只可以存面粉好几年的塑料容器，可能不适合存橄榄油。根据食物类型、温度、食物与塑料接触的时长，不同种类、不同数量的物质会从塑料迁移到食物里。而这正是食品接触法规试图规范的事情之一。</p>
+<p>比如在欧盟，既有允许迁移到食物中的物质总量上限，也有针对特定物质的单独上限。在这方面，3D 打印件和注塑件没有区别：两者都必须用合适的材料、以恰当的方式制造，并且适合其预定用途。</p>
+<p>那么，让我们把制作一个 3D 打印件的每一步都过一遍，看看哪里可能出问题。</p>
+
+<h2 class="sec">你的耗材食品级吗？</h2>
+<p>显然，首先要看的是耗材。你可能见过宣称食品级的耗材。但如果你真去看很多这类材料的文档，就会发现它们往往只涉及耗材所用的原料塑料。一个很常见的例子是 NatureWorks 的 Ingeo 4043D PLA，它常被用于 3D 打印耗材生产。这种牌号的 PLA 在美国被授权在特定条件下用于食品接触。但这些颗粒通常不是你耗材里唯一的东西。</p>
+<p>厂商会往材料里添加各种东西，来改善流动性、降低脆性、提高耐温性，或者只是给个好看的颜色。而所有这些额外成分同样需要适合食品接触。所以，即使厂商有一份针对其本色未染色 PLA 的声明，也不必然意味着他们的大红色或闪粉蓝色 PLA 同样适合。甚至两卷完全未染色的 PLA，来自不同厂商，用的原料也可能完全不同。</p>
+
+<h2 class="sec">拓竹 PLA Pure 与其他选择</h2>
+<p>不过，确实有不少厂商为自家部分材料提供了更详细的文档。近来一个比较突出的例子是拓竹的 PLA Pure：据拓竹称，其全部成分（包括颜料）都已验证符合欧洲食品接触法规。但即便用这种材料，拓竹也给了限制：零件不应暴露在 60°C 以上的温度，也不要用于液体食物。而你用它打印出来的东西是否真的适合食品接触，则完全是另一回事！</p>
+<p><img src="../assets/img/blog/food-safe/08.webp" alt="拓竹 PLA Pure 耗材标签" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：PLA Pure。（图源：CNC Kitchen）</p>
+<p>适合食品接触的也不只是 PLA。还有 PETG 耗材、聚丙烯、某些尼龙、柔性材料，甚至 igus 专门为食品加工机械部件设计的耐磨耗材。所以，与其简单地说「PLA 食品级、ABS 不是」，我更愿意找一家正规厂商的具体材料——它确实提供文档，最好是针对你将要打印的那个确切颜色的文档。</p>
+
+<h2 class="sec">打印机内部的污染</h2>
+<p>但即便我们假设所用耗材完全适合食品接触，它还得穿过我们的 3D 打印机。而打印机里有不少东西会和材料接触。让我们从料盘出发，沿着耗材路径走一遍。如今很多机器上，耗材要先穿过一根相当长的 PTFE 管才到达挤出机。PTFE 常被提及为食品级 3D 打印的担忧之一，尤其是在老机器上，管子一路通到滚烫的喷嘴处，会在高温下劣化。对于全金属热端，我们大概更需要考虑 PTFE 管的磨损。我没找到量化这种磨损到底有多少会进入打印件的论文，但对于普通非研磨性材料，我估计量相对较小。有意思的是，德国联邦风险评估研究所认为，意外吞下刮花不粘锅掉落的小 PTFE 颗粒不会带来健康危害，因为 PTFE 相对惰性，颗粒只会穿过消化系统。当然，这不必然意味着每根 PTFE 管及其全部添加剂都适合食品接触，但 PTFE 本身大概不是我最大的担忧。</p>
+<p>然后是挤出机齿轮。如果你拆开过一台用了一阵子的挤出机，大概见过里面能积多少耗材粉尘。如果你之前打印过碳纤维材料或各种工程塑料，其中一些颗粒现在可能沾到你的新耗材上。根据挤出机的设计，有些地方还可能有润滑脂能接触到耗材。所以，保持挤出机相对干净绝对不是坏主意。</p>
+<p>然后我们终于进入热端，塑料在这里熔化。首先，热端上几乎总有之前打印烤结的残留，应该用刷子清除，我推荐用软黄铜刷，我们商店里甚至有德国制造的无铅版本，老实说这并不常见。显然，之前打印过的材料也会有痕迹，所以在打印要接触食物的东西之前，我会把热端彻底冲料，如果热端允许，甚至做一次冷拔。</p>
+
+<h2 class="sec">黄铜喷嘴的问题</h2>
+<p>然后是热端本身的材料。根据设计，熔融塑料可能接触到铝、不锈钢、硬化钢、铜合金，当然还有黄铜。而黄铜大概是这整场讨论里争议最大的材料。</p>
+<p>许多普通黄铜喷嘴由含百分之几铅的合金制成。我们甚至可以用一个简单的铅试纸测试得到提示：它在普通黄铜喷嘴上会变成鲜红色。它不能告诉我们浓度，但至少能显示铅的存在。铅让材料更容易机加工，这在制造带极小孔洞的微小零件时尤其有用，比如我们的 3D 打印喷嘴。而铅绝对是我们不想要进食物的东西。问题是，其中有多少铅真的会进入我们的打印件。</p>
+<p><img src="../assets/img/blog/food-safe/14.webp" alt="铅试纸在黄铜喷嘴上变红" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：铅试纸在普通黄铜喷嘴上变红。（图源：CNC Kitchen）</p>
+<p>虽然仅与黄铜接触也可能有铅转移到熔融塑料中，但潜在来源之一是喷嘴的机械磨损。尤其在喷嘴尖端附近，大量材料流过一个极小的开口，喷嘴外侧也偶尔会接触到打印件。</p>
+<p>而我们都知道，用了一阵子的黄铜喷嘴能磨损成什么样。Rindelaub 及其同事 2019 年发表的一篇很有意思的论文，研究了可从医疗用途 3D 打印件中萃取出的物质。在他们专门分析的 15 种元素中，铅是唯一在打印件萃取液中被检出的，而在原始耗材的萃取液中则检不出。更有意思的是，用黄铜喷嘴打印的样品，其萃取液中的铅浓度是用钢喷嘴打印样品的 7 到 12 倍。不过，在他们特定的萃取条件下，我们谈论的仍是纳克量级。他们还发现了真正源自喷嘴的金属颗粒。所以，铅和喷嘴磨损颗粒进入我们的 3D 打印件，绝对不只是网上的传闻。</p>
+<p><img src="../assets/img/blog/food-safe/16.webp" alt="Rindelaub 等人 2019 年研究中按喷嘴类型划分的铅浓度表" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：萃取液中的铅，黄铜喷嘴 vs. 钢喷嘴（Rindelaub 等，2019）。（图源：CNC Kitchen）</p>
+
+<h2 class="sec">到底有多少铅进入你的打印件？</h2>
+<p>但让我们也用一个粗略估算把这件事放进背景里看。几年前，My Tech Fun 的 Igor 估计，一只黄铜喷嘴在打印约 10 公里耗材后会损失约 30 毫克材料。对于普通 1.75 毫米 PLA，那大约是 30 公斤。所以，如果假设这黄铜有 3% 是铅，且喷嘴磨损掉的全部材料都均匀分布进我们的打印件，那么每公斤打印塑料大约含 30 微克铅。而这个小饼干模具只有 10 克重，那么整个零件大约含 0.3 微克铅。</p>
+<p>那么，0.3 微克是多少？让我们往小浓缩咖啡杯里倒 30 毫升自来水。如果这水刚好卡在欧盟现行上限——每升 10 微克铅——那么杯中水的含铅量，恰好等于我们刚算出的整个饼干模具的含铅量。</p>
+<p>真正让我惊讶的是，我们已经从食物中摄入了多少铅。欧洲食品安全局（EFSA）在 2025 年更新了估算。对于体重 70 公斤的成人，数字折算下来大约是每天 15 到 30 微克。而在欧洲，较大的贡献者包括面包和香肠这类食物。</p>
+<p>所以，即使我把整个饼干模具吃掉，在这个例子中，喷嘴磨损带来的铅也只占当天摄入量的约 1% 到 2%。我个人更愿意吃饼干！</p>
+<p>而切饼干时，我们显然不会把全部铅转移到面团里，所以即便在最坏情况下，暴露量也基本可忽略。老实说，即便用黄铜喷嘴打印的饼干模具，我也不会担心。不过，铅暴露没有已知的「安全水平」，所以如果能轻易避免增加，我就会避免。</p>
+<p>你们中不少人可能已经在用不锈钢或硬化钢喷嘴了。那样的话，你已经避开了黄铜这一铅来源。</p>
+<p>有趣的是，这也正是几年前我们开始制造和销售无铅 V6 黄铜喷嘴的原因——据我所知，那是市面上最早的一批。遗憾的是，V6 标准在新机器上已经不怎么用了。但如果你感兴趣，可以去 CNCKitchen.STORE 看看！</p>
+
+<h2 class="sec">其他污染来源</h2>
+<p>但打印机这块我们还没说完。许多现代机器上还有硅胶套和喷嘴擦拭器，旧材料和其他污染物可能在那里积聚，并可能最终进入打印件。然后是打印床。根据你打印在什么上面，零件底部可能沾有打印板涂层、胶棒或某种更专业粘合剂的残留，这些都不必然是为食品接触而设计的。</p>
+<p>当然，在一个同时打磨金属、使用润滑剂或各种化学品的车间里打印，和在专门为生产厨具而设的受控环境中制造，也不是一回事。这也是为什么食品接触产品制造商需要遵循所谓的「良好生产规范」（Good Manufacturing Practice）。</p>
+<p>这些事情单独哪一件，都不必然意味着做出的打印件特别危险。但它们应该能让你更清楚地看到，为什么耗材厂商不能简单地保证你用他们的材料做的一切都食品级。</p>
+
+<h2 class="sec">层纹是细菌的温床吗？</h2>
+<p>即便我们让材料穿过一台完全干净的打印机，还有一个问题多少是 3D 打印方式所固有的。</p>
+<p>你大概都听过：打印件的层纹是细菌生长的完美场所。但事实真是如此吗？问题有多大？让我们在显微镜下看看一些 3D 打印件。</p>
+<p>即便在一个看起来相当不错的打印件上，我们也能看到单根挤出线以及它们之间的细小谷地。根据打印机调校的程度，我们还可能有一些小间隙，线条之间没有好好连接，尤其在接缝处、顶面，或打印过支撑的区域。</p>
+<p><img src="../assets/img/blog/food-safe/22.webp" alt="显微镜下的 3D 打印挤出线及其间隙" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：显微镜下的挤出线与间隙。（图源：CNC Kitchen）</p>
+<p>典型细菌只有几微米大小，比这些特征中的大多数都要小得多。但我担心的其实不只是细菌本身藏在这些细小间隙里，还有我们可能无法彻底洗掉的食物残渣。如果表面有水分和营养，微生物就能附着上去，形成所谓的生物膜。它们本质上在自己周围造了一层保护膜，让自己更难被清除。如果你曾忘记好好清洗水瓶，过了一阵子发现内壁摸起来有点滑腻，你大概已经遇到过类似的东西了。</p>
+<p>Hall 及其同事 2021 年的一项研究，考察了细菌生物膜在各种 3D 打印 PLA 基材料上的生长。如果我们看他们的一些显微图像，确实能看到生物膜如何在层间沟槽中积聚。所以，是的，打印件的表面结构确实能在细菌生长中起作用。</p>
+<p><img src="../assets/img/blog/food-safe/24.webp" alt="Hall 等人 2021 年研究中 3D 打印 PLA 上生物膜的表面扫描" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：层间沟槽中的生物膜（Hall 等，2021）。（图源：CNC Kitchen）</p>
+
+<h2 class="sec">手洗 vs. 洗碗机</h2>
+<p>不过，我觉得真正有意思的问题是：我们到底能不能把这些表面洗干净。匈牙利的一个研究团队 2025 年发表了一篇论文，他们研究了用 PETG 和一种叫 NonOilen 的 PLA 基材料打印的杯子，反复接触牛奶，然后或手洗、或放进洗碗机。</p>
+<p>起初，微生物数量相对接近。但在十天里，他们从手洗杯子上回收的微生物数量增加了，而洗碗机清洗的杯子上的数量下降了。有意思的是，尤其从机械工程角度看，他们还测试了洗碗机对材料力学性能的影响。反复经历 70°C 洗碗机程序后，PETG 失去了约四分之一的层间粘合强度，NonOilen PLA 共混物失去了近 85%！</p>
+<p>所以，即便洗碗机清洗效果更好，它也可能在慢慢毁掉零件。这对普通 PLA 尤其成问题，它在 55 到 60°C 左右就开始软化。而高温与水分的结合还会加速所谓的聚合物水解降解——水分打断长聚合物链，让零件变脆。PETG 虽然能承受稍高一点的温度，但它也不必然是我会自动归为「可进洗碗机」的材料。</p>
+<p><img src="../assets/img/blog/food-safe/25.webp" alt="洗碗机中的 3D 打印件" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：洗碗机中的 3D 打印件。（图源：CNC Kitchen）</p>
+
+<h2 class="sec">我的培养皿实验</h2>
+<p>我也想自己做个小实验，看看不同打印表面在清洗后还残留多少微生物污染。于是我用一种相当恶心的混合物——牛奶、酸奶和面包酵母——污染了几个打印样品，清洗后用琼脂平板把残留的微生物污染可视化。</p>
+<p><img src="../assets/img/blog/food-safe/26.webp" alt="用于污染混合物的牛奶、酸奶和面包酵母" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：污染混合物：牛奶、酸奶和面包酵母。（图源：CNC Kitchen）</p>
+<table>
+<tr><th>培养皿</th><th>样品</th><th>是否浸入混合物</th><th>清洗方式</th><th>24 / 48 / 72 小时培养结果（约 34°C）</th></tr>
+<tr><td>1</td><td>仅生理盐水棉签（阴性对照）</td><td>不适用</td><td>无</td><td>三个时间点均近乎无菌落</td></tr>
+<tr><td>2</td><td>仅接种物棉签（阳性对照）</td><td>不适用</td><td>无</td><td>菌落大量生长</td></tr>
+<tr><td>3</td><td>0.2 毫米层高侧壁</td><td>是</td><td>手洗</td><td>污染后仍长出数百个菌落</td></tr>
+<tr><td>4</td><td>0.2 毫米层高侧壁</td><td>否</td><td>手洗</td><td>几乎干净</td></tr>
+<tr><td>5</td><td>底面（纹理 PEI 面）</td><td>是</td><td>手洗</td><td>污染后仍长出数百个菌落</td></tr>
+<tr><td>6</td><td>顶面</td><td>是</td><td>手洗</td><td>琼脂上可直接看到打印纹路印出的菌落图案</td></tr>
+<tr><td>7</td><td>抗菌 PETG</td><td>是</td><td>手洗</td><td>污染后仍长出数百个菌落</td></tr>
+<tr><td>8</td><td>抗菌 PETG</td><td>否</td><td>手洗</td><td>几乎干净</td></tr>
+<tr><td>9</td><td>普通 PETG</td><td>是</td><td>洗碗机</td><td>所有平板中最差之列</td></tr>
+<tr><td>10</td><td>普通 PETG</td><td>否</td><td>洗碗机</td><td>同样是最差之列，即便从未接触混合物</td></tr>
+<tr><td>11</td><td>注塑饭团模具</td><td>未说明</td><td>未说明</td><td>明显比所有被污染的 3D 打印件干净</td></tr>
+</table>
+<p style="color:var(--muted);font-size:13px">表：琼脂平板在约 34°C 培养 24、48、72 小时后的结果（原文逐皿照片见原文链接）。</p>
+<p><img src="../assets/img/blog/food-safe/agar-06-72h-thumb.webp" alt="6 号培养皿，顶面样品，72 小时后" style="width:32%;border-radius:12px" loading="lazy"> <img src="../assets/img/blog/food-safe/agar-09-72h-thumb.webp" alt="9 号培养皿，普通 PETG 洗碗机清洗，72 小时后" style="width:32%;border-radius:12px" loading="lazy"> <img src="../assets/img/blog/food-safe/agar-11-72h-thumb.webp" alt="11 号培养皿，注塑饭团模具，72 小时后" style="width:32%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：72 小时后的 6 号（顶面）、9 号（普通 PETG，洗碗机）、11 号（注塑饭团模具）培养皿。（图源：CNC Kitchen）</p>
+<p>那些我只清洗、事先没有故意污染的打印件，结果几乎干净。但被污染的那些即便洗过，仍长出数百个菌落。其中测试顶面的那个尤其有意思，因为你真的能在琼脂上看到打印件的纹路。真正让我惊讶的是进过洗碗机的 PETG 零件：两块平板都是最差之列，甚至包括那块从未接触过混合物的零件，这与我根据查到的一些研究预期的结果大相径庭。一个有意思的点是，这些零件从洗碗机出来后明显更重了。它们不是完全实心打印的，所以一些液体可能进入了打印件的内部空腔，然后在我把样品转移到琼脂上时又被挤了出来。我没有验证这是否真的发生了，洗碗机本身也可能是污染源。但稀疏填充的零件慢慢灌满液体，绝对是 3D 打印件另一个值得记在心里的潜在问题。</p>
+<p>我还测试了我的一个注塑饭团模具，这里的差别相当显著。这块平板比任何被污染的 3D 打印件都明显干净，这与光滑表面即便简单手洗也更容易清洁相一致。不过请记住，这一切只是一个小演示，不是受控的科学实验。我也不知道这些平板上到底长了哪些微生物，或者其中是否有任何有害的。但我觉得，结果很好地说明了清洁 3D 打印件的一些挑战。</p>
+
+<h2 class="sec">塑料菜板 vs. 木菜板</h2>
+<p>说到打印件上这些细小间隙，我还想展示另一件东西。这是一块相当普通的塑料菜板，我猜你们大多数人厨房里都有类似的。</p>
+<p><img src="../assets/img/blog/food-safe/27.webp" alt="划痕累累的塑料菜板" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：一块用旧了的塑料菜板。（图源：CNC Kitchen）</p>
+<p>它最初是一块相对光滑的塑料，但切了一阵子东西之后，它也有了各种划痕、沟槽和潜在难以清洁的区域。Ak、Cliver 和 Kaspar 在 1994 年发表了两篇相当有意思的论文，研究塑料和木质菜板的细菌污染与可清洁性。虽然新塑料菜板相对容易清洁，但研究者发现，严重划伤的菜板手洗要困难得多，尤其当上面有鸡肉脂肪时。有意思的是，他们测试的木菜板表现相当好，甚至与塑料菜板相比也是如此。干燥的木材吸收含菌液体的速度如此之快，以至于在很多情况下，几分钟后研究者就再也无法从表面回收细菌了。而用热水和洗涤剂清洗木菜板，通常能去除仍可回收的细菌，新旧菜板皆然。这不意味着木材能神奇地杀死一切，因为一些细菌可能只是被吸到了够不着的地方，木菜板仍然需要好好清洁。但这又是一个提醒：厨房里一块划痕累累的塑料菜板，可能已经是一个不比 3D 打印件好多少的细菌温床。</p>
+<p>但回到我们的 3D 打印件，我觉得我们有时候在可清洁性这件事上可能是在吹毛求疵。我们在厨房里本来就经常面对多少类似的问题。这不必然意味着打印表面和旧菜板一样容易清洁，我也不会特别推荐 3D 打印一块菜板。但表面上有一些沟槽，也不自动意味着它不能用于任何与食物相关的事情。</p>
+
+<h2 class="sec">饼干模具 vs. 水瓶</h2>
+<p>这就引出了我觉得这些讨论中常常缺失的一点：我们到底拿这个零件做什么？食物之后会怎样？</p>
+<p>让我们回到圣诞饼干模具。我们用它从相对冷的面团上切出几个形状。接触时间通常只有几秒，这限制了物质从塑料迁移到面团的机会。之后，饼干会进入大概 180°C 的烤箱。把食物彻底加热，是降低有害细菌风险最有效的方法之一。</p>
+<p>所以，即便一个用过的饼干模具把几只细菌转移到我的面团上，彻底烘烤饼干也能显著降低这一特定风险。这显然不意味着我们应该用脏的饼干模具。一些细菌毒素和孢子能耐受普通烹饪温度，烤箱也不会去除任何铅或其他可能已迁移进面团的物质。我想说的是：用一个相对干净的饼干模具、用合适的材料打印、面团之后彻底烤熟，我个人不会特别担心。只是别吃生面团！</p>
+<p>但这和一只 3D 打印水瓶是完全不同的用途：我们每天早上灌满、整天喝、晚上冲一下，重复几个月。在那里，物质有更多时间迁移到液体中。我们有持续的水分、可能还有一些营养，以及相当长的时间让微生物生长。而我们在喝下液体之前，没有做任何事来减少那种微生物污染。</p>
+<p>菜板也是类似的。如果我在一块板上切鸡肉、之后把鸡肉彻底煮熟，鸡肉上的大部分微生物风险就解决了。但如果我没把板洗干净，然后在上面切别的东西生吃，那才是真正会出大问题的地方。</p>
+
+<h2 class="sec">微塑料呢？</h2>
+<p>如果你再想想塑料菜板上的切口和划痕，你觉得那些消失的塑料都去哪了？研究表明，仅仅在塑料菜板上切菜，就能释放相当数量的微塑料颗粒。当然，3D 打印件也能释放小颗粒，尤其在承受机械磨损时。较大的颗粒只会穿过消化系统，但较小的颗粒可能成为问题。</p>
+<p>现在你可能觉得，用 PLA 的话这大概不是什么大问题，因为它可生物降解，最终分解为乳酸，而我们的身体本来就产生乳酸。有意思的是，2023 年发表在《Nature Nanotechnology》上的一项研究表明，我们的一些消化酶能把 PLA 微塑料部分分解成更小的纳米颗粒，在小鼠实验中，这些颗粒在多个器官累积，并引起肠道炎症。</p>
+<p>真正让我惊讶的是，研究者在他们测试的最低剂量下就已经观察到肠道炎症迹象，那只是每只小鼠每天 10 微克 PLA 微塑料、持续一周。如果简单按体重折算，假设小鼠 20 克，对于 70 公斤的成人，那大约是每天 35 毫克 PLA。或者，为了让你更直观地理解那是多少，大约是这么长一段普通 1.75 毫米耗材，也就是约 12 毫米、半英寸。</p>
+<p>当然，你不能把小鼠研究的结果直接推到人身上，在现实暴露水平下这些发现到底有多相关，仍是一个非常开放的问题。归根结底，减少暴露肯定是正确方向，所以对承受机械磨损的东西始终要小心。但实事求是：切饼干时到底能刮下多少塑料？我看到的主要来源是潮湿耗材典型的拉丝，那在使用前绝对应该去除。用肥皂和水清洗零件，也应该能去除其他松散的东西。</p>
+
+<h2 class="sec">买的厨房用品更安全吗？</h2>
+<p>这整场讨论中还有另一件我觉得很有意思的事。我们把 3D 打印所用的材料审查到单个颜料、喷嘴可能带来的微量铅、喷嘴擦拭器的硅胶是否会进入打印件。但对于厨房里其他许多塑料和硅胶用品，我们到底了解多少？如果你在 Amazon、AliExpress 或 Temu 上买一个随机的硅胶烘焙模具或一些塑料厨具，你有时候甚至不知道是谁生产的，更不用说他们用了什么确切的聚合物、颜料和添加剂。</p>
+<p>2022 年，欧洲消费者组织 BEUC 公布了对 44 款不同硅胶烘焙模具的测试结果。其中 10 款——近四分之一——得到了最低评级，因为它们要么释放了相对大量的物质，要么在后续测试中释放量不断增加，这对于本应反复使用的东西尤其令人担忧。</p>
+<p>所以，买一件宣称是厨具的东西，遗憾地并不自动保证它真的适合食品接触。而对于一些文档更完善的 3D 打印耗材，我们作为消费者实际上能获得相当多关于所用材料的信息，可能比买某个随机塑料厨具时得到的还多。</p>
+<p>这是否意味着我们的 3D 打印件比那些产品更安全？没有测试成品，我们就是不知道。但我觉得值得意识到：3D 打印件大概不是我们厨房里唯一值得这种程度审查的东西。我不想拿这个当借口，让我们暴露在比必要更多的潜在有害物质之下，就像我不会告诉一个吸烟的人，既然你已经吸入了一堆其他恶心的东西，那就尽管整天坐在打印 ABS 的打印机旁边吧。但我确实觉得，我们在评估这些风险时应该多少保持一致，并把潜在的量、使用频率和实际用途记在心里。</p>
+
+<h2 class="sec">环氧涂层能让 3D 打印件食品级吗？</h2>
+<p>在讲我个人会和不会为厨房打印什么之前，还有一件事常被推荐用来让 3D 打印件食品级，那就是涂环氧。从纯机械角度看，这相当说得通：我们填平了层间的所有小间隙，造出一个光滑得多的表面，应该更容易清洁，还能让零件防水。也有一些研究，比如 Kailo 及其同事 2023 年的另一项研究，表明涂了环氧的 3D 打印件清洁度明显更好。</p>
+<p><img src="../assets/img/blog/food-safe/38.webp" alt="给 3D 打印件涂环氧" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：给 3D 打印件涂环氧。（图源：CNC Kitchen）</p>
+<p>但我们本质上做的是把一个存疑的表面，换成另一个可能更光滑、但不必然更好的表面。那种材料显然也需要适合食品接触。考虑到环氧某些组分的反应性、有些材料配比需要多精确、以及它们有时需要多久才能完全固化，我不会必然认为往 PLA 打印件上涂某种随机环氧是一种改进。而且涂层还会随时间被划伤或损坏。如果你有一种专门为你计划的食品接触类型设计的环氧，并且涂布和固化都得当，这可以是一个合理的选择。但我不会仅仅因为饼干模具有些层纹，或担心有什么东西从塑料中迁移，就费事去涂它。</p>
+
+<h2 class="sec">我个人会为厨房打印什么</h2>
+<p>那么，在做完所有这些研究之后，我妻子问我是否愿意在厨房里用 3D 打印件时，我到底是怎么回答的？我个人不会特别担心打印饼干模具，或其他只短暂接触之后会被彻底煮熟或烤熟的食物的工具，前提是我使用合适的材料、采取合理措施避免打印过程中污染零件，并在使用前后好好清洗。</p>
+<p><img src="../assets/img/blog/food-safe/39.webp" alt="用 3D 打印饼干模具切饼干" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：用 3D 打印饼干模具切饼干。（图源：CNC Kitchen）</p>
+<p>对于干货用途，我的担忧也小得多。比如咖啡豆勺、灌面粉的漏斗，或装糖的小分配器。这些材料通常没有足够水分供细菌繁殖，尽管这不意味着细菌不能在上面存活。而在正常干燥凉爽的条件下，化学迁移通常也不那么令人担忧。</p>
+<p>不过，对于长期储存，我仍会用传统的食品储存容器，尤其当你不确定耗材是否合适，或需要可靠密封时。我开始会更小心的是那些反复接触我们之后会直接吃掉的潮湿食物的东西。</p>
+<p>而饮水杯、水瓶、吸管、储存液体的容器，或持续接触饮料的零件，是我个人宁愿买也不愿打印的东西。接触非常热的食物的东西也是如此，尤其是奶瓶或幼儿喂食餐具。</p>
+
+<h2 class="sec">这些我会打印吗？</h2>
+<p>那么，如果你使用合适的材料并确保好好清洗，以下是我对一些 3D 打印物品的看法：</p>
+<ul>
+<li><b>饼干模具</b>：不是我会特别担心的东西。</li>
+<li><b>饺子模具</b>：为什么不呢？反正之后会把饺子煮熟，不过我肯定会确保好好清洗，尤其当你处理生肉时。</li>
+<li><b>鸡蛋收纳</b>：当然可以！</li>
+<li><b>开心果碗</b>：可以，尤其如果只是装壳。</li>
+<li><b>咖啡勺</b>：可以，用合适的材料。</li>
+<li><b>薯条碗</b>：大概不会，因为我们面对的是热的、油腻的食物，还要直接从里面吃。我宁愿用陶瓷或传统食品接触塑料做的。</li>
+<li><b>分蛋器</b>：哦，这个有意思。做这个视频之前，我会立刻说不行。如果之后把鸡蛋彻底煮熟或烤熟，风险大概较低，但生鸡蛋也需要你在厨房里对交叉污染相当小心。</li>
+<li><b>漏斗</b>：我个人会坚持只用它们处理干货。</li>
+<li><b>洗水果碗</b>：我大概不会打印，因为它可能存水、可能难以清洗，而且你大概会生吃水果。</li>
+<li><b>冰格</b>：类似。用合适的材料一次性使用可以，但如果反复使用，我担心里面会长东西。</li>
+</ul>
+<p>如果你对其中任何物品有不同看法，欢迎告诉我！</p>
+
+<h2 class="sec">如何降低风险</h2>
+<p>所以，归根结底，如果你想为厨房打印点什么，有几个相对简单的方法可以降低我们谈到的许多风险：</p>
+<ul>
+<li><b>选对耗材</b>：选择一家正规厂商的耗材，它为具体材料和颜色提供食品接触文档。</li>
+<li><b>保持打印机干净</b>：确保打印机相对干净，最好使用钢喷嘴或无铅喷嘴，并彻底冲掉旧材料。</li>
+<li><b>设计得好清洗</b>：尽量把零件设计和打印得容易清洗。避免不必要的缝隙、支撑造成的粗糙表面，以及可能存水的内部空腔。</li>
+<li><b>实心或厚壁</b>：较小的零件我大概会完全实心打印，或至少用足够厚、打印良好的壁。不过请记住，即便 100% 填充也不必然让零件防水。</li>
+<li><b>干料打印、去除拉丝</b>：用干燥材料打印，去除拉丝以避免微塑料。</li>
+<li><b>洗净晾干、及时更换</b>：使用前清洗零件，之后好好清洗，让它们完全干燥，如果开始老化或有异味就更换。</li>
+<li><b>不要拿来卖</b>：如果你打算把这些零件作为厨具出售，那就是完全不同的讨论了，因为那时你有责任证明成品确实符合适用的食品接触法规。没有做到这一点，我个人不会把它们作为食品接触产品出售。</li>
+</ul>
+
+<h2 class="sec">所以，3D 打印食品级吗？</h2>
+<p>所以，3D 打印食品级吗？一如既往，看情况。用 3D 打印机制造东西确实有一些额外挑战，我希望我让你对它们有了更多意识。但在做完所有这些研究之后，我不觉得简单地说「3D 打印件永远不该接触食物」有什么帮助。有些用途风险似乎相对较小，我们可以采取一些非常简单的预防措施进一步降低。也有一些用途我绝对会避开。</p>
+<p><img src="../assets/img/blog/food-safe/45.webp" alt="正在打印的饼干模具" style="width:100%;border-radius:12px" loading="lazy"></p>
+<p style="color:var(--muted);font-size:13px">图：正在打印的饼干模具。（图源：CNC Kitchen）</p>
+<p>所以，是的，今年圣诞节我 3D 打印了一些饼干模具。但我大概不会打印装热红酒的杯子，至少不会用塑料打。欢迎告诉我你为厨房打印过什么，以及这些年来你有没有过什么有意思的经历。</p>
+
+<h2 class="sec">来源</h2>
+<ul>
+<li>Commission Regulation (EU) No 10/2011 on plastic food contact materials</li>
+<li>colorFabb: Food safe filaments</li>
+<li>NatureWorks: Regulatory affairs</li>
+<li>Bambu Lab: Introducing PLA Pure</li>
+<li>igus: Food-safe 3D printing with filament</li>
+<li>BfR: Questions and answers on PTFE non-stick cookware</li>
+<li>Copper Development Association: Alloy C36000</li>
+<li>CPSC: Evaluation of lead test kits</li>
+<li>Rindelaub et al. (2019), PLOS ONE</li>
+<li>My Tech Fun (Igor): Nozzle wear test</li>
+<li>EU Drinking Water Directive 2020/2184</li>
+<li>EFSA (2025): Lead in food</li>
+<li>WHO: Lead poisoning and health</li>
+<li>Commission Regulation (EC) No 2023/2006 on Good Manufacturing Practice</li>
+<li>Hall et al. (2021), Frontiers in Microbiology</li>
+<li>Kailo et al. (2025): Investigating the effect of dishwasher on 3D printed food-contact material</li>
+<li>Ak et al. (1994): Cutting boards of plastic and wood contaminated experimentally with bacteria</li>
+<li>Ak et al. (1994): Decontamination of plastic and wooden cutting boards for kitchen use</li>
+<li>Yadav et al. (2023): Cutting boards: an overlooked source of microplastics in human food?</li>
+<li>EFSA (2025): Literature review on micro- and nanoplastic release from food contact materials during their use</li>
+<li>Wang et al. (2023), Nature Nanotechnology</li>
+<li>BEUC (2022): Silicone bakeware can add unwanted substances to cookies and cakes</li>
+<li>Kailo et al. (2023), Analecta Technica Szegedinensia</li>
+<li>Filamentworld: Food contact filaments</li>
+<li>Bambu Lab: PLA Pure EU food contact declaration (PDF)</li>
+<li>Extrudr: AIS datasheet (PDF)</li>
+</ul>
+<p>* 标有星号的链接为联盟链接——如果你通过它们购买，我会获得一小笔佣金，你无需额外付费。作为 Amazon Associate，我从符合条件的购买中赚取收益。感谢你支持我的工作！</p>
+<div class="notice">原文：Stefan Hermann 2026-12-19 发表于 CNC Kitchen，<a href="https://www.cnckitchen.com/blog/food-safe-3d-printing" target="_blank" rel="noopener">I Changed My Mind About Food-Safe 3D Printing</a>。配图来自原文。</div>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
