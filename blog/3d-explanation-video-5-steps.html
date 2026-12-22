@@ -108,7 +108,7 @@
 </header>
 <div class="article">
 <p class="notice">原文：Vinay soni（@AiwithVinay）2026-12-21 发表于 X，《Make a 3D explanation video in 5 step》，原文链接：<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">https://x.com/AiwithVinay/status/2134907765672104018</a>。以下为中文编译，文内提示词均为可直接使用的中文改写版。</p>
-<figure><img src="../assets/img/blog/3d-explanation-video/cover.jpg" alt="深色底上发光的橙色无线充电线圈剖面渲染图" loading="lazy"><figcaption>原文封面：发光的无线充电线圈剖面。（图源：原文）</figcaption></figure>
+<figure><img src="../assets/img/blog/3d-explanation-video/cover.jpg" alt="原文封面：人眼、手表机芯、喷气发动机三种剖面题材" loading="lazy"><figcaption>原文封面：人眼剖面、手表机芯、喷气发动机，都是这类视频的典型题材。（图源：原文）</figcaption></figure>
 <p>最近在 YouTube Shorts 和 Instagram Reels 上，常能刷到一种很干净的深色 3D 视频：一个现代感十足、微微发光的物体慢慢打开、被剖成两半，旁白不紧不慢地讲清它到底怎么工作。作者 Vinay soni 说，这类视频每天能拿到数百万播放，原因也不难理解——画面看着舒服，观众看完还真能学到一点东西，完播率自然高。</p>
 <p>他给出的做法并不依赖 Blender，也不需要多强的电脑或多年的 3D 经验。整套流程只有五步：先选题，再生成五张参考帧，接着写配音、整理文件夹，最后把素材交给 AI 编程工具，用代码把 3D 场景和动画渲染成竖屏视频。下面按他的顺序拆开讲。</p>
 
@@ -138,7 +138,7 @@
 
 <h2 class="sec">第二步：先生成 5 张参考帧，别让 AI 瞎猜</h2>
 <p>作者说，很多人第一步就错了：不给任何图片，直接让编程 AI 从零做 3D 视频。AI 只能猜一切长什么样，结果往往像 2010 年的廉价手游。他的做法是先生成 5 张参考图，当作一张“视觉地图”：之后把图交给编程 AI，让它照着复制风格、颜色、机位和布局。</p>
-<p>把选好的题目填进下面的提示词，在任意 AI 生图工具里逐张生成。五张图的统一要求是：深色背景 #0a0a0f、干净现代的 3D 渲染、单个主体居中并剖开露出内部、柔和的发光点缀色、真实材质、电影感打光；不要文字、标签、水印和人物；竖屏 9:16，上下留白。五张分别对应：</p>
+<p>把选好的题目填进下面的提示词，在任意 AI 生图工具里逐张生成。五张图的统一要求是：深色背景 #04060a、干净现代的 3D 渲染、单个主体居中并剖开露出内部、柔和的发光点缀色、真实材质、电影感打光；不要文字、标签、水印和人物；竖屏 9:16，上下留白。五张分别对应：</p>
 <ul>
 <li><b>START</b>：物体闭合、完整，还没发生任何事。</li>
 <li><b>MIDDLE 1</b>：物体开始打开或启动。</li>
@@ -151,7 +151,7 @@
 请为我生成一组 5 张风格统一的参考图，一次只生成一张。等我说「下一张」再生成下一张。
 
 5 张图统一的风格（必须 100% 一致）：
-- 深色背景（#0a0a0f），干净现代的 3D 渲染
+- 深色背景（#04060a），干净现代的 3D 渲染
 - 单个主体，居中，剖成两半（剖面视角）露出内部
 - 柔和的发光点缀色，真实材质，电影感打光
 - 不要文字、不要标签、不要水印、不要人物
@@ -165,7 +165,7 @@
 5. ENDING：最终结果 / 物体被完全讲透，微微发光
 
 现在先生成第 1 张。</pre>
-<figure><img src="../assets/img/blog/3d-explanation-video/video2-cover.jpg" alt="原文演示视频封面：用提示词生成参考帧" loading="lazy"><figcaption>原文演示视频封面（12 秒）：用第二步提示词生成参考帧，画面中可见无线充电线圈剖面图。完整视频见<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">原文链接</a>。</figcaption></figure>
+<figure><img src="../assets/img/blog/3d-explanation-video/video2-cover.jpg" alt="原文演示视频封面：用提示词生成参考帧" loading="lazy"><figcaption>原文演示视频封面（12 秒）：用第二步提示词生成参考帧，画面是粘贴进 Gemini 的参考帧提示词。完整视频见<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">原文链接</a>。</figcaption></figure>
 <p>5 张图存到电脑上，命名简单统一：<code>1_start.png</code>、<code>2_middle_1.png</code>、<code>3_middle_2.png</code>、<code>4_near_end.png</code>、<code>5_ending.png</code>。</p>
 
 <h2 class="sec">第三步：写一条 65 秒配音</h2>
@@ -209,7 +209,7 @@
 
 <h2 class="sec">第五步：让 AI 写代码，把整条视频渲染出来</h2>
 <p>打开你常用的 AI 编程应用，作者举的例子是 Google Antigravity、Claude Code 或 Cursor，在里面打开 <code>Explanation video</code> 文件夹，选你手头最强的编程模型。作者说他自己在 Antigravity 里用的是 Hydrogen（Extra High），并提醒读者选自己能用的最强模型即可。</p>
-<p>然后把主提示词里的 [你的题目] 和 [你的选题文件夹] 换成自己的，粘贴进去，让 AI 把整条视频做出来。主提示词的要点是：用 Vite + Three.js + Playwright + FFmpeg 搭一个模块化项目；成片 9:16、1080x1920、60fps；视频时长与配音音频严格一致；参考图只作风格、颜色、机位和布局依据，要在 Three.js 里重建为真正的 3D 场景；动画分 5 个阶段与 5 张参考图对应，并与配音时间对齐；镜头缓慢推进、轻柔环绕，不硬切；加辉光/泛光后期、柔和阴影和漂浮粒子；用 Playwright（无头 Chromium）逐帧渲染，再用 FFmpeg 拼帧并混入配音；输出 <code>final_video.mp4</code>（1080x1920、60fps、H.264）；先给预览，确认没问题再渲染全片。中文改写版如下：</p>
+<p>然后把主提示词里的 [你的题目] 和 [你的选题文件夹] 换成自己的，粘贴进去，让 AI 把整条视频做出来。主提示词的要点是：用 Vite + Three.js + Playwright + FFmpeg 搭一个模块化项目；成片 9:16、1080x1920、60fps；视频时长与配音音频严格一致；参考图只作风格、颜色、机位和布局依据，要在 Three.js 里重建为真正的 3D 场景；动画分 5 个阶段与 5 张参考图对应，并与配音时间对齐；镜头缓慢推进、轻柔环绕，不硬切；加辉光/泛光后期、柔和阴影和漂浮粒子；用 Playwright（无头 Chromium）逐帧渲染，再用 FFmpeg 拼帧并混入配音；成片导出到选题文件夹，文件名为 <code>final_3d_explainer.mp4</code>（1080x1920、60fps、H.264）；先给预览，确认没问题再渲染全片。中文改写版如下：</p>
 <pre>用 Vite + Three.js + Playwright + FFmpeg 搭一个完整、模块化的项目，做一条 9:16（1080x1920，60fps）的 3D 剖面讲解视频，题目是：[你的题目]
 
 使用「[你的选题文件夹]」文件夹里的这些素材：
@@ -217,13 +217,13 @@
 - 1_start.png、2_middle_1.png、3_middle_2.png、4_near_end.png、5_ending.png（参考图，用于风格、颜色、机位和布局）
 
 要求：
-1. 把参考图里的物体在 Three.js 里重建为真正的 3D 场景——尽量贴合深色背景（#0a0a0f）、发光点缀色、材质和机位。
+1. 把参考图里的物体在 Three.js 里重建为真正的 3D 场景——尽量贴合深色背景（#04060a）、发光点缀色、材质和机位。
 2. 动画分 5 个阶段，与 5 张参考图对应：闭合 → 打开 → 剖面露出 → 内部过程 → 最终发光结果。
 3. 每个动画阶段都要与配音时间对齐。用音频时长来计算时间线。
 4. 平滑的电影感镜头运动：缓慢推进、轻柔环绕，不要突然切镜。
 5. 加细腻的辉光/泛光后期、柔和阴影和漂浮粒子，提升质感。
 6. 用 Playwright（无头 Chromium）逐帧渲染，再用 FFmpeg 拼接帧并混入 voiceover.mp3。
-7. 最终视频输出为 final_video.mp4（1080x1920，60fps，H.264）。
+7. 最终视频导出到选题文件夹，文件名为 final_3d_explainer.mp4（1080x1920，60fps，H.264）。
 
 分步进行：先搭好项目并给我看实时预览，我确认预览没问题后，再渲染完整视频。</pre>
 <figure><img src="../assets/img/blog/3d-explanation-video/coding-app.jpg" alt="AI 编程应用界面截图：粘贴主提示词生成视频" loading="lazy"><figcaption>原文配图：作者在 AI 编程应用里粘贴主提示词、生成视频的界面。（图源：原文）</figcaption></figure>
@@ -234,7 +234,7 @@
 <h2 class="sec">几点提醒</h2>
 <ul>
 <li><b>“约 15 分钟做完”和“百万播放”是作者说法</b>：原文称整套流程约 15 分钟、这类视频每天数百万播放，均未核实，实际耗时取决于选题、改图和渲染轮次。</li>
-<li><b>Hydrogen 模型名未核实</b>：作者说他在 Antigravity 里用 Hydrogen（Extra High），这个模型名未经核实；照流程做时，选你能用的最强编程模型即可。</li>
+<li><b>模型名以截图为准</b>：作者截图里编程应用底部显示的模型是 Gemini Hydrogen Extra High；照流程做时，选你能用的最强编程模型即可。</li>
 <li><b>原文截图与正文的文件格式对不上</b>：正文写的是 voiceover.mp3 和 PNG 参考帧，截图里实际是 WAV 音频和 WEBP 图片。实际操作时统一命名、保证提示词里引用的文件名与文件夹里一致即可。</li>
 <li><b>原文没有展示最终成片</b>：作者发帖时模型还在构建，成片说好之后再分享，所以这套流程在原文里没有跑通到成片的实证。</li>
 <li><b>工具在国内能否直接用需自行确认</b>：Gemini、Google Flow、Antigravity、Claude Code 等工具在国内能否直接使用，请读者自行确认；也可以换同类 AI 对话、生图、编程工具，流程不变。</li>
