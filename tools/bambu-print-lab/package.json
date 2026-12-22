@@ -1,0 +1,39 @@
+{
+  "name": "bambu-print-lab",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Explore 14 Bambu Lab 3D printers in a browser. Inspect exploded views, trace filament paths and replay tool changes layer by layer.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cellinlab/bambu-print-lab.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "deploy:pages": "npm run build && sh scripts/publish-pages.sh",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:all": "npm test && npm run test:browser && node tests/nodes-browser.mjs && node tests/fleet-browser.mjs"
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/clipper-lib": "^6.4.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
