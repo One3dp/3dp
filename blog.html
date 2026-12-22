@@ -63,9 +63,10 @@
   h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
   .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
   .cats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:16px 0 20px}
-  .cat{width:150px;text-align:center;padding:10px 0;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .13s}
+  .cat{width:132px;text-align:center;padding:10px 0;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .13s}
   .cat:hover{border-color:var(--blue);color:var(--blue)}
   .cat.on{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  @media (max-width:640px){.cats{gap:10px}.cat{width:calc((100% - 20px)/3);font-size:13px}}
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); display:flex; flex-direction:column; }
   .card .imgbox { height:170px; background:#eef1f4; position:relative; overflow:hidden; }
@@ -107,7 +108,7 @@
 <header class="hero">
   <h1>造物手记</h1>
   <div class="sub">博客 · 把 3D 打印的实测、教程与思考，慢慢写下来 · 北京时间 UTC+8</div>
-  <div class="statbar"><div class="stat"><b id="statCount">0</b><span>篇文章</span></div><div class="stat"><b>4</b><span>个分类（评测 / 教程 / 模型玩法 / 行业观察）</span></div><div class="stat"><b>2026-12-16</b><span>最新更新</span></div></div>
+  <div class="statbar"><div class="stat"><b id="statCount">0</b><span>篇文章</span></div><div class="stat"><b>5</b><span>个分类（评测 / 教程 / 模型玩法 / 行业观察 / AI+3DP）</span></div><div class="stat"><b>2026-12-22</b><span>最新更新</span></div></div>
   <div class="btns"></div>
 </header>
 
@@ -120,17 +121,18 @@
   <button class="cat" data-cat="tutorial">教程</button>
   <button class="cat" data-cat="model">模型玩法</button>
   <button class="cat" data-cat="insight">行业观察</button>
+  <button class="cat" data-cat="ai3dp">AI+3DP</button>
 </div>
 
 <div class="grid" id="plist">
-  <article class="card" data-cat="insight">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/claude-3d-builds/cover.jpg" alt="Claude 3D Builds：一句话生成可打印零件" loading="lazy"><span class="tag">行业观察</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/claude-3d-builds/cover.jpg" alt="Claude 3D Builds：一句话生成可打印零件" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body"><div class="date">2026-12-22 · 宝玉 @dotey / Anthropic</div>
       <h3><a href="blog/claude-3d-builds.html">Claude 下场做参数化 CAD：一句话生成可打印零件，3D Builds 上线</a></h3><p>Anthropic 12 月 21 日发布 3D Builds beta：对话设计、物理仿真、应力估算、导出打印一体。和外观型 AI 3D 的区别、需求单五项、打印四检、导出选型与国内可用性一次讲清；尚未实测，内部细节据宝玉长文。</p>
       <a class="src" href="blog/claude-3d-builds.html">阅读全文 →</a></div>
   </article>
-  <article class="card" data-cat="tutorial">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/beat-story/cover.jpg" alt="Beat Story：故事踩着鼓点走，20 秒二维动画" loading="lazy"><span class="tag">教程</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/beat-story/cover.jpg" alt="Beat Story：故事踩着鼓点走，20 秒二维动画" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body"><div class="date">2026-12-22 · QuadeFlux</div>
       <h3><a href="blog/beat-story-intro.html">把故事做成踩鼓点的动画：Beat Story 开源工具介绍</a></h3><p>给一段故事和一首本地音乐，引擎分析节拍，Codex / Claude Code 编排分镜字幕，本地渲染成无旁白二维动画。三种音乐编排、四种节奏结构、两段可复制提示词与限制清单；尚未实测，基于官方 README。</p>
       <a class="src" href="blog/beat-story-intro.html">阅读全文 →</a></div>
@@ -147,8 +149,8 @@
       <h3><a href="blog/surface-blobs-troubleshooting.html">表面总有小凸点？别乱调参数，按这个顺序排查</a></h3><p>凸点、料滴、接缝鼓包看着像一回事，成因完全不一样。先看凸点长在哪分诊，再按烘干定温度、流量率、压力提前、回抽、接缝、速度冷却、卡顿的顺序排查，一次只改一个变量。</p>
       <a class="src" href="blog/surface-blobs-troubleshooting.html">阅读全文 →</a></div>
   </article>
-  <article class="card" data-cat="tutorial">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/3d-explanation-video/cover.jpg" alt="原文封面：人眼、手表机芯、喷气发动机剖面题材" loading="lazy"><span class="tag">教程</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/3d-explanation-video/cover.jpg" alt="原文封面：人眼、手表机芯、喷气发动机剖面题材" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body"><div class="date">2026-12-22 · Vinay soni</div>
       <h3><a href="blog/3d-explanation-video-5-steps.html">5步做一条3D剖面讲解视频：不用Blender，让AI写代码渲染</a></h3><p>选题、5 张参考帧、65 秒配音、整理文件夹，再让 AI 用 Three.js + Playwright + FFmpeg 渲染竖屏剖面视频。提示词已改成中文版可直接用，另附未核实项提醒。</p>
       <a class="src" href="blog/3d-explanation-video-5-steps.html">阅读全文 →</a></div>
@@ -177,8 +179,8 @@
       <h3><a href="blog/all3dp-unsafe-toys-seized.html">数千件不安全 3D 打印玩具被查扣：卖家须知</a></h3><p>All3DP 全文翻译：康沃尔查扣数千件玩具与约 30 台打印机；CPSC 研究 398 件中 37% 机械测试不合格；美/欧/英玩具安全规则与小批量减负一次讲清。</p>
       <a class="src" href="blog/all3dp-unsafe-toys-seized.html">阅读全文 →</a></div>
   </article>
-  <article class="card" data-cat="insight">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/all3dp-ai/head.jpg" alt="AI 3D 模型生成器" loading="lazy"><span class="tag">行业观察</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/all3dp-ai/head.jpg" alt="AI 3D 模型生成器" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body"><div class="date">2026-12-16 · All3DP</div>
       <h3><a href="blog/all3dp-ai-3d-generators.html">新的 AI 3D 模型生成器突然到处都是，但它们到底有多不同？</a></h3><p>All3DP 全文翻译：近 60 个 AI 模型平台大多转售 Meshy/Tripo/Rodin 同一引擎，拓竹 Aimia 一套积分合并五家，没理由忠于任何一家；附 59 个平台四张表。</p>
       <a class="src" href="blog/all3dp-ai-3d-generators.html">阅读全文 →</a></div>
@@ -189,8 +191,8 @@
       <h3><a href="blog/solidcraft-cad-tutorial-01.html">【1 小时实操】AI 时代的免费 3D CAD「SolidCraft」入门</a></h3><p>FabScene 全文翻译：不画一条线，靠 AI 智能体对话约 6 分钟建出 iPhone 支架，30 分钟导出打印数据。</p>
       <a class="src" href="blog/solidcraft-cad-tutorial-01.html">阅读全文 →</a></div>
   </article>
-  <article class="card" data-cat="insight">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/nk-fillet/02.jpg" alt="变速箱壳体倒角求解" loading="lazy"><span class="tag">行业观察</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/nk-fillet/02.jpg" alt="变速箱壳体倒角求解" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body"><div class="date">2026-12-16 · nk</div>
       <h3><a href="blog/nk-fillet-solver.html">我让 GPT-6.3 Astra 为一个零件写了专用倒角求解器</a></h3><p>Plasticity 作者 nk 全文：AI 写几何算法的经济账变了，8500 行 C++ 求解器在 NIST 集上从 18/72 做到 63/72。</p>
       <a class="src" href="blog/nk-fillet-solver.html">阅读全文 →</a></div>
@@ -260,8 +262,8 @@
       <a class="src" href="blog/h3c-engineering-filament.html">阅读全文 →</a>
     </div>
   </article>
-  <article class="card" data-cat="tutorial">
-    <div class="imgbox"><img class="card-img" src="assets/img/blog/ai-tools.jpg" alt="9 款 AI 3D 建模工具" loading="lazy"><span class="tag">教程</span></div>
+  <article class="card" data-cat="ai3dp">
+    <div class="imgbox"><img class="card-img" src="assets/img/blog/ai-tools.jpg" alt="9 款 AI 3D 建模工具" loading="lazy"><span class="tag">AI+3DP</span></div>
     <div class="body">
       <div class="date">2026-12-14 · 原文</div>
       <h3><a href="blog/ai-3d-model-tools-2026.html">9 款轻松创建 3D 模型的 AI 工具 · 2026 年概览</a></h3>
@@ -289,7 +291,7 @@
         <a class="src" href="blog/xxxx.html">阅读全文 →</a>
       </div>
     </article>
-    分类 data-cat 取值：review 评测 / tutorial 教程 / model 模型玩法 / insight 行业观察
+    分类 data-cat 取值：review 评测 / tutorial 教程 / model 模型玩法 / insight 行业观察 / ai3dp AI+3DP
     无封面图时把 img 换成标题块：
     <div class="imgbox"><div class="ph-img"><span class="ph-cat">评测</span><span class="ph-title">文章标题</span></div></div>
   -->
