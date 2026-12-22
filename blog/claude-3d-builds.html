@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 下场做参数化 CAD：一句话生成可打印零件，3D Builds 上线 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>Claude 下场做参数化 CAD：一句话生成可打印零件，3D Builds 上线</h1>
+  <div class="sub">造物手记 · 行业观察 · 宝玉 @dotey / Anthropic · 2026-12-22</div>
+</header>
+<div class="article">
+<p class="notice">先说清口径：本文基于 Anthropic 官方发布页与宝玉 @dotey 的公开长文整理介绍，我们尚未实测 3D Builds。官方已确认的内容和「据宝玉长文」的内部细节在文中分开标注；效果、额度消耗与国内可用性，请以自己账号实际开通情况为准。来源：<a href="https://claude.com/es/resources/articles/claude-3d-builds" target="_blank" rel="noopener">Anthropic 官方发布页</a>；宝玉《From One Sentence to a Printable Part: A Guide to Claude 3D Builds》，<a href="https://x.com/dotey/status/2135254179459530759" target="_blank" rel="noopener">原文链接</a>。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds/cover.jpg" alt="Claude 3D Builds：一句话生成可打印零件" loading="lazy"><figcaption>Claude 3D Builds 的定位不是再做一个外观生成器，而是把参数化 CAD 搬进聊天窗口。</figcaption></figure>
+
+<h2 class="sec">这是什么</h2>
+<p>12 月 21 日，Anthropic 发布了 Claude 3D Builds，一种新的 artifact 类型：你在聊天里描述想做的东西，或者附上照片、草图、CAD 文件，Claude 生成 3D 模型，你再对话修改、调整尺寸，最后导出文件去 3D 打印或手工制作。官方说它建立在 Opus 5.6 与 Sonnet 5.6 的视觉推理和空间感知升级之上，目前以 beta 形式向 Pro、Max、Ultra 套餐开放，不需要 CAD 基础就能开始。</p>
+<p>官方给的例子很能说明定位：一个壁挂 LED 显示盒，可以拉开爆炸图看零件怎么装配，还能对应力测试估算哪里会弯；一个推着走的带翼独角兽玩具，齿轮让腿小跑、翅膀扇动；还有窗下双层矮书架，写明宽高、锯和钻、五金店木料，附购物清单和装配步骤。注意这些例子的共同点：都要真实做出来、装得上、用得住。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds/official-led-case.jpg" alt="官方示例：壁挂 LED 显示盒的成品、爆炸图与应力测试" loading="lazy"><figcaption>官方示例壁挂 LED 显示盒：成品、拆开看装配、应力测试三视图。图源：Anthropic 官方发布页。</figcaption></figure>
+
+<h2 class="sec">和外观型 AI 3D 的区别</h2>
+<p>过去两年刷屏的 AI 3D 生成器，大多做的是游戏道具和装饰手办：外观像样，但常常是空心壳，尺寸没法信任，改一个孔距就得重生成。打个摆件没问题，要做一个能夹在桌边的耳机挂钩、一个能在家电里真正啮合的替换齿轮，就完全是另一回事——零件要带毫米尺寸、材料、配合间隙和制造方式。</p>
+<p>3D Builds 瞄准的正是后者。按宝玉长文的拆解，它的底层不是网格而是精确实体：钻孔是真圆柱，不是多边形面环；零件源文件是纯文本的参数化「配方」，关键尺寸声明为可调参数，配合关系写成表达式，比如孔径等于销径加 0.2 毫米间隙，改销径，孔自动跟随。这些内部实现细节——长文里提到的 Partdown 建模语言、ShapeKit 几何内核等——官方发布页没有展开，本文只作转述，标注为据宝玉长文。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds/fit.jpg" alt="配合关系写成表达式：孔径等于销径加间隙" loading="lazy"><figcaption>参数化 CAD 的核心价值：改一个数，配合关系不散架。本文自制示意图。</figcaption></figure>
+<p>这条思路我们其实不陌生。本地装的 text-to-cad 走的就是同一条线：用参数化脚本写零件，改参数重算，导出 STEP、STL、3MF。之前做沙滩椅脚垫替代件、球头螺丝的球窝试配片，都是先量尺寸、留间隙、打试配片验证，再打整件。3D Builds 的新意在于把这套流程装进浏览器聊天，并配上仿真和装配指南，让没装过 CAD 的人也能走完闭环。</p>
+
+<h2 class="sec">怎么用：需求单五项</h2>
+<p>官方的入门方式很简单：打开聊天，让 Claude 用 3D Builds，描述你想做的东西；也可以从 artifacts 菜单新建。描述时带上关键尺寸和打算怎么制造，效果会实用得多。我们把功能件需求整理成五项，缺哪项就先补哪项，不要指望一句话里没说的尺寸它能猜对：</p>
+<ul>
+<li><b>用途与配合对象</b>：装在哪、和什么卡合或啮合，配合件的实测尺寸。</li>
+<li><b>关键尺寸</b>：长宽高上限、孔距、壁厚，单位毫米，注明卡尺实测还是估算。</li>
+<li><b>材料与制造方式</b>：FDM 打印、树脂、CNC、木料还是纸板，手头有什么工具。</li>
+<li><b>载荷与环境</b>：承重多少、力的方向、持续还是冲击、用在什么温度下。</li>
+<li><b>交付物</b>：切片就绪的 3MF、STEP、装配清单，还是 1:1 纸模板。</li>
+</ul>
+<p>可直接复制改的中文提示词模板：</p>
+<pre>用 3D Builds 设计一个【零件名】。
+用途：【装在哪、和什么配合、实现什么动作】
+配合对象实测尺寸：【孔径/销径/卡槽宽，mm，卡尺实测】
+关键尺寸：【长×宽×高上限、孔距、最小壁厚，mm】
+材料与制造：【FDM PETG 打印 / 木料 / 纸板；我有打印机和卡尺】
+载荷：【承重约 X kg，方向向下，长期挂载】
+可调参数：【长度希望能在 55–110 mm 之间调】
+配合间隙：孔径 = 销径 + 0.2 mm，卡扣做通常档松紧
+交付：切片就绪 3MF + 装配步骤，先给我试配片版本</pre>
+<p>第一版出来后，官方支持在聊天里提修改、直接在设计上点选标注、调整尺寸规格，版本可以回退。据宝玉长文，已有 STEP、STL、3MF、OBJ 文件也能拖进去改造，DXF、SVG 图纸可作输入。</p>
+
+<h2 class="sec">Design、Try、Build 闭环</h2>
+<figure><img src="../assets/img/blog/claude-3d-builds/workflow.jpg" alt="Design Try Build 三步闭环示意图" loading="lazy"><figcaption>官方三步：设计、试、造。本文自制示意图，内部求解器细节据宝玉长文。</figcaption></figure>
+<ul>
+<li><b>Design（设计）</b>：文本、照片、草图或 CAD 文件起步，对话改、点选改、滑杆改尺寸，版本可回退。</li>
+<li><b>Try（试）</b>：在物理仿真里推一推、拽一拽看机构怎么动，再跑应力测试估算哪里会弯、会断。据宝玉长文，物理部分由 MuJoCo 引擎驱动，应力部分是内置有限元求解器。官方同时提醒：承重或影响安全的零件，必须再做实物测试。</li>
+<li><b>Build（造）</b>：给出零件清单、五金购物单、工具和逐步装配说明，下载文件进切片软件，或继续在其他 CAD 里改；没有打印机时可以出可打印模板，用剪刀和纸板做。</li>
+</ul>
+<p>这套闭环最值得注意的，是把软件工程里「写代码—跑测试—自己修」的反馈环搬进了硬件设计：设计规则可以写成可执行检查，比如无碰撞、最小间隙、最小壁厚，生成后自动验，不合格就改。据宝玉长文，零件、装配、场景、测试都是短文本文件，这对 AI 智能体非常友好——它能读、能改、能自检，而不是对着二进制 CAD 文件干瞪眼。</p>
+
+<h2 class="sec">打印前四项检查</h2>
+<figure><img src="../assets/img/blog/claude-3d-builds/print-checks.jpg" alt="打印前四项检查：悬垂朝向、公差配合、层间蠕变、切片就绪导出" loading="lazy"><figcaption>据宝玉长文，3D Builds 把 FDM 打印当一等工程目标，导出前过四关。本文自制示意图。</figcaption></figure>
+<ul>
+<li><b>悬垂与底面朝向</b>：比较六个面贴床，尽量减少支撑，同时让强度高的连续层和载荷方向对齐；太大的件拆分并加定位销孔。</li>
+<li><b>公差配合</b>：桌面 FDM 成品通常比名义尺寸大 0.05–0.1 毫米，孔、销、卡扣上会累积。长文说它会按紧、通常、松三档打印机仿真配合。我们的经验一致：先打试配片，再打整件。</li>
+<li><b>层间强度与蠕变</b>：打印件不是各向同性实体，层间结合更弱，载荷别横着拉层线；壁数、填充率要进强度估算；PLA 持续受力会蠕变，长期承重别只看短期强度。</li>
+<li><b>切片就绪导出</b>：导出的 3MF 带壁数、填充、层高、支撑和多色槽位设置，Bambu Studio、OrcaSlicer、PrusaSlicer 打开就能切。导出后回读一遍文件，确认设置真的在里面。</li>
+</ul>
+
+<h2 class="sec">导出格式怎么选</h2>
+<div class="tblwrap"><table>
+<tr><th>格式</th><th>适合什么</th><th>注意</th></tr>
+<tr><td><b>3MF</b></td><td>3D 打印首选，带颜色、耗材分配和切片设置</td><td>导出后回读核对设置</td></tr>
+<tr><td><b>STL</b></td><td>通用网格，兼容最广</td><td>只有形状，没有颜色和打印设置</td></tr>
+<tr><td><b>STEP</b></td><td>精确实体进桌面 CAD 或 CNC 加工</td><td>不带参数化历史；纯网格模型导不出 STEP；据宝玉长文，STEP 可能残留已删零件数据，保密件改用 STL 或 3MF</td></tr>
+<tr><td><b>SVG / DXF</b></td><td>激光切割板材排版</td><td>注意切缝补偿</td></tr>
+<tr><td><b>PDF 1:1</b></td><td>纸、纸板折叠模板</td><td>打印时关掉缩放，核对比例尺</td></tr>
+</table></div>
+
+<h2 class="sec">和 Blender、传统 CAD、text-to-cad 的关系</h2>
+<figure><img src="../assets/img/blog/claude-3d-builds/tools-compare.jpg" alt="Blender、传统 CAD、3D Builds、text-to-cad 四条路线对比" loading="lazy"><figcaption>四条线各管一段，不是谁替代谁。本文自制示意图。</figcaption></figure>
+<ul>
+<li><b>Blender</b>：雕塑与渲染，人物、有机外观、影视画面是它的主场；布尔之后改孔距常常要返工，物理偏特效，不作结构评级。</li>
+<li><b>传统 CAD</b>：SolidWorks、Fusion 360 这类重型工程工具，大装配、工程图、公差标注无敌；代价是体积大、菜单密、二进制格式对 AI 不友好。</li>
+<li><b>3D Builds</b>：为 AI 设计的轻量路线，对话生成、仿真、导出一体，门槛最低；代价是套餐与额度、云端依赖、beta 阶段的不确定性。</li>
+<li><b>text-to-cad（本地）</b>：参数化脚本写零件，源码可留、可复现、离线不耗云额度；代价是要自己搭流程，交互调参和装配指南不如托管产品顺手。</li>
+</ul>
+<p>组合用法也成立：Blender 雕有机外观导出网格，再进参数化 CAD 给它加精密卡扣底座和沉头安装孔。外观和功能本来就是两件事，分开做反而都做得好。</p>
+
+<h2 class="sec">短板与风险</h2>
+<ul>
+<li><b>仿真通过不等于实物安全</b>：应力测试是估算，单件、静态假设，忽略冲击、倾覆和关节失效。承重件、失效会伤人的件，必须实物测试，必要时请合格人员审查。官方发布页同样这样提醒。</li>
+<li><b>套餐与额度门槛</b>：官方确认 beta 只对 Pro、Max、Ultra 开放，且每次构建消耗的额度明显高于普通聊天。免费账号暂时用不了，复杂机构多轮迭代的额度成本要先有心理准备。</li>
+<li><b>大装配与自由曲面不是它的领域</b>：数千零件的汽车、航空装配，Class-A 自由曲面，仍是桌面 CAD 的活；大文件在移动设备上可能加载慢甚至打不开。</li>
+<li><b>内容政策边界</b>：官方明说不允许武器及武器组件、受版权保护的角色，Claude 会拒绝这类请求。日常功能件、定制外壳、木工和机构原型不在此列。</li>
+<li><b>内部细节未经官方证实</b>：Partdown、ShapeKit、求解器构成、打印检查的具体实现，目前主要来自宝玉长文的拆解，官方只公布了产品层面的能力。引用这些细节时要标来源，不要当官方规格。</li>
+<li><b>分享不等于保密</b>：据宝玉长文，只读或公开链接访客不能直接导出原文件，但有访问权的用户可以复制一份再改再导出；STEP 还可能残留已删零件。真要保密的零件，别把源文件放进分享链接。</li>
+</ul>
+
+<h2 class="sec">国内用户能不能用</h2>
+<p>先把能确认的说清：套餐门槛是 Pro、Max、Ultra，额度消耗高于普通聊天，这两点官方写明了。据宝玉长文，编辑器按钮和菜单目前是英文，聊天支持多语言；Free、Team、Enterprise 和 API 暂不可用，托管版还需要在设置里开启云代码执行与文件创建。</p>
+<p>不能确认的也说清：我们没有实测，国内账号的开通情况、支付与地区可用性，本文不下结论，更不编国内价格。手里已有 Claude 付费账号的，可以先看 artifacts 菜单里有没有 3D Builds 入口；没有的，不必为了它专门折腾——本地 text-to-cad 路线今天就能跑同样的参数化方法论，需求单五项、试配片、四项打印检查，一样适用。</p>
+
+<h2 class="sec">一言判断</h2>
+<p>我对这件事的判断是：信号比产品本身重要。过去 AI 3D 的叙事是「生成一个好看的模型」，3D Builds 把叙事换成了「生成一个能制造的零件」，而且是 Anthropic 亲自下场，把参数化实体、物理仿真、应力估算和制造导出装进一个浏览器页面。这意味着功能件这条线——挂钩、支架、齿轮、外壳、替换件——正式成为大模型厂商的主战场。</p>
+<p>对普通玩家，真正的门槛从来不是画不出形状，而是尺寸、配合和强度：孔差 0.2 毫米装不上，朝向选错层间撕裂，PLA 挂三个月慢慢弯下去。谁把这三件事做成自动检查，谁就把「会建模」从手艺变成了流程。3D Builds 是不是最终答案，要等实测和更多人用过才知道；但方向是对的，我们接下来会找机会真机试一轮——同一个脚垫零件，本地 text-to-cad 和 3D Builds 各做一遍，比尺寸、比配合、比额度消耗，到时候再回来补实测记录。</p>
+<p>来源：Anthropic 官方发布页 <a href="https://claude.com/es/resources/articles/claude-3d-builds" target="_blank" rel="noopener">https://claude.com/es/resources/articles/claude-3d-builds</a>；宝玉 @dotey 长文 <a href="https://x.com/dotey/status/2135254179459530759" target="_blank" rel="noopener">https://x.com/dotey/status/2135254179459530759</a>。文中官方示例图源自 Anthropic 发布页，其余示意图为本文自制。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
