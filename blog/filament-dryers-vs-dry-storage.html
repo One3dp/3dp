@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烘干机还是除湿柜？SUNLU S4、创想 Space Pi X4 与 FilaDC i10 对比评测 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>烘干机还是除湿柜？SUNLU S4、创想 Space Pi X4 与 FilaDC i10 对比评测</h1>
+  <div class="sub">造物手记 · 评测 · Printer Hub · 2026-12-19</div>
+</header>
+<div class="article">
+<p class="notice">原文：Printer Hub《SUNLU S4 vs. Creality Space Pi X4 vs. FilaDC i10》，2026 年 12 月 19 日发布。<a href="https://printer-hub.com/posts/filament-dryers-vs-dry-storage" target="_blank" rel="noopener">原文链接</a></p>
+<p>耗材受潮了，就用加热烘干机；想让已经干燥的料卷保持干燥，就用除湿柜或密封盒。SUNLU 三绿 S4 是单腔设计（最高 70°C），适合把四卷同一种 PETG 的不同颜色放在一起烘。需要同时跑两个不同的烘干程序时，创想三维 Space Pi X4 有两个独立腔体，最高可达 85°C。FilaDC i10 除湿柜最多能放十卷料。</p>
+<p>昨天你的 PETG 还打得干干净净，今天喷嘴处传来轻微的噼啪声，墙面上出现凸点，立柱之间还挂着细细的拉丝。把这个零件的 G-code 留好。如果你现在同时又去调喷嘴温度和回抽，之后就很难判断到底是不是烘干起了作用。</p>
+<figure><img src="../assets/img/blog/filament-dryers/stringing.jpg" alt="灰色打印件墙面之间的细拉丝与粗糙层纹特写" loading="lazy"><figcaption>CNC Kitchen 的这张照片显示，连很小的开口之间都会出现拉丝。仅凭拉丝并不能证明耗材受潮了，还要看墙面光洁度，并听一听喷嘴处有没有噼啪声。</figcaption></figure>
+<p>一位 FlyingBear Reborn 用户在 iXBT 上分享了一个很有用的测试。他在相对湿度 48% 的房间里，用 240°C 打印灰色 PETG。料卷在设定为 55°C 的 SUNLU S2 里放了 6 小时之后，用同一个打印配置挤出变得更稳定，他还报告层间附着力也有改善。</p>
+<p>这个测试的关键，是不改任何设置再打一遍。对于你自己手里的 Polymaker 或 eSUN 料卷，请按该具体产品线的烘干说明来操作。我们的俄罗斯耗材品牌对比和烘干温度与时间表可以提供更多参考。</p>
+
+<h2 class="sec">三台机器对比表</h2>
+<div class="tblwrap"><table>
+<tr><th>项目</th><th>SUNLU FilaDryer S4</th><th>创想三维 Space Pi X4</th><th>SUNLU × INSLOGIC FilaDC i10</th></tr>
+<tr><td>最适合</td><td>一次烘干一批料</td><td>同时运行两个烘干程序</td><td>除湿储存</td></tr>
+<tr><td>容量</td><td>单腔 4 × 1 kg</td><td>4 × 1 kg，每腔两卷</td><td>两层搁板最多 10 × 1 kg（料卷直径不超过 200 mm、宽度不超过 67 mm）</td></tr>
+<tr><td>额定加热能力</td><td>最高 70°C</td><td>每腔最高 85°C</td><td>只在再生干燥剂时加热</td></tr>
+<tr><td>独立实测</td><td>湿海绵测试中峰值 67°C</td><td>设定 85°C、20 分钟后空气温度为 86.2°C 和 85.5°C</td><td>独立数据记录仪测得相对湿度 15–16%</td></tr>
+<tr><td>能否直接从设备进料打印</td><td>能，最多供四台打印机</td><td>能，内置出料口</td><td>没有内置出料口或滚轮</td></tr>
+<tr><td>美国售价</td><td>2026 年 12 月 9 日为 116.99 美元；已售罄</td><td>2026 年 12 月 19 日为 159 美元</td><td>公布的预售价 199.99 美元</td></tr>
+<tr><td>每个烘干位的成本</td><td>29.25 美元</td><td>39.75 美元</td><td>—</td></tr>
+<tr><td>每个储存位的成本</td><td>—</td><td>—</td><td>约 20 美元</td></tr>
+</table></div>
+<p>S4 的价格由 The Printer Review 记录。X4 和 i10 的价格来自创想三维和 INSLOGIC 的美国商店。按这些价格算，X4 每卷料的成本高出 <b>10.50 美元</b>，不过 S4 在该标价下已经售罄。X4 多给你一个温度区，额定最高温度也高出 15°C。对于 i10，可以把它每个料位约 20 美元的成本，和一个带干燥剂的单卷干燥盒的成本作比较。</p>
+
+<h2 class="sec">单腔还是双腔：看你的批次怎么分</h2>
+<p>标准版 S4 有两个盖子，但打开后是同一个腔体。你没法把左边设成 45°C 烘 PLA、右边设成 80°C 烘尼龙。S4 Pro 用的是另一种设计。创想三维的型号也很容易混淆，这里有 Space Pi、Plus、X4 和 X4L 的区别说明。</p>
+<ul>
+<li><b>四卷料用同样的烘干设置：</b>如果 S4 的温度能满足需求，就选 S4。对小型打印农场来说，一次装入四种颜色、全部从同一个腔体进料，很方便。</li>
+<li><b>两卷 PLA 加两卷 PA：</b>X4 可以用不同温度、不同时长同时运行两个程序。用 S4 的话，除非两种材料能共用一个合适的烘干方案，否则你得分批烘。</li>
+<li><b>三卷 PA 加一卷 PLA：</b>如果它们需要的设置不同，就连 X4 也没法一次全部烘完。较热的腔体里只能放下两卷 PA，第三卷只能等着，哪怕 PLA 旁边还有一个空位。</li>
+</ul>
+<figure><img src="../assets/img/blog/filament-dryers/x4-samples.jpg" alt="创想三维 Space Pi X4 前面垫子上成对摆放的矩形测试件和绿色小船" loading="lazy"><figcaption>创想三维内测用户 IRON3Dad 把样品摆在 X4 前面，对比烘干前后的打印效果。显示屏上显示着每个腔体各自的设置。</figcaption></figure>
+<p>在 MyTechFun 的测试中，S4 里放了一块含 2 ml 水的海绵。房间温度 24°C、湿度 45% 时，腔内峰值温度达到 67°C。一位使用 Testo 温度计的 X4 用户把烘干机设为 85°C，20 分钟后测得两个腔体的空气温度分别为 86.2°C 和 85.5°C。</p>
+<p>你不能简单地用 86.2 减去 67，就说 X4 领先 19.2°C。那位用户只测试了一台 X4，也没有说明负载情况和探头位置。两个测试都没有测到缠绕料卷深处的温度。</p>
+<ol>
+<li><b>像平时一样装载腔体：</b>留出空气循环的空间，并按说明书打开通风口。加热后的耗材释放出的水分需要有地方排出去。</li>
+<li><b>把探头放在缠绕的耗材附近：</b>使用量程适合该温度范围的温度计。让探头远离腔壁，也不要正对热风气流。</li>
+<li><b>等读数稳定下来：</b>比较外侧料卷和中间位置的温度。用 X4 时，两个腔体都要测。如果一端已经过热，再靠提高整体温度去补偿冷点，是有风险的。</li>
+</ol>
+<p>在 3DToday 上，一位自制四卷烘干机的作者讲述了热风如何把一个 PETG 打印的传感器支架吹变形。腔体本身在大约 15 分钟内达到了 70°C。运行高温程序之前，也要检查料卷的耐温等级。变形的料盘边缘可能会卡住滚轮。</p>
+<p>3D Printing Industry 在其创想三维 Space Pi X4 评测中发现，他们的 PA6 在设定温度 80°C 下烘 10 小时后打印效果更好。评测者为他们测试的 PAHT-CF 选择了同样的 80°C、烘 12 小时。其他品牌的碳纤维尼龙可能需要超出这两台烘干机能力范围的温度。</p>
+<p>同一份数据表还列出了另一项重要要求：储存和打印期间，相对湿度要保持在 20% 以下。如果要打一个长时间的活儿，要提前规划好整个打印过程中如何让正在进料的耗材保持干燥。我们的碳纤维耗材指南涵盖了这类材料的进料和喷嘴选择。</p>
+
+<h2 class="sec">i10 除湿柜：保干，不是烘干</h2>
+<p>看第一张照片里 PolyDryer 的计时器：这个程序还剩 11 小时 59 分钟。3DWithUs 的测试就是从这里开始的。这种柔性 TPU 先在加热烘干机里待了 12 小时，然后又进 i10 柜子里放了 48 小时。</p>
+<figure><img src="../assets/img/blog/filament-dryers/polydryer-timer.jpg" alt="PolyDryer 湿度计读数 40%，计时器还剩 11 小时 59 分钟" loading="lazy"></figure>
+<figure><img src="../assets/img/blog/filament-dryers/tpu-benchy.jpg" alt="两只白色 TPU Benchy，左边小船的窗口里有明显拉丝" loading="lazy"><figcaption>右边那只 Benchy 显示的是两个阶段叠加的结果。要单独分离出柜子的贡献，你需要另一只在 PolyDryer 程序结束后立刻用同一卷料打印的 Benchy。在家里的打印机旁留一个这样的样品，一周之后，它就能成为你储存后第一次打印的基准。</figcaption></figure>
+<p>在 i10 内部，分子筛会吸附空气中的水分。当干燥剂需要再生时，柜子会自动加热它，并把潮湿空气排到外面。料卷就留在搁板上，你也省去了给十个独立袋子逐个换硅胶的麻烦。</p>
+<figure><img src="../assets/img/blog/filament-dryers/i10-open.jpg" alt="打开的黑色 FilaDC i10 柜子，里面两排彩色料卷" loading="lazy"><figcaption>购买前先量一下料卷边缘的外径。要想十卷全放进去，料卷最大直径以 200 mm 为目标，宽度不超过 67 mm。照片：3DWithUs。</figcaption></figure>
+<p>在 3D Printing Industry 12 月 10 日的测试中，他们把目标相对湿度（RH）设为 10%。空柜在 6–7 小时内达到了目标；装满料之后，用了 10–11 小时。之后在 23°C 下，湿度保持在约 11% RH。评测者事先把 PA6-CF、TPU 98A 和聚碳酸酯都烘干了，再做打印测试。</p>
+<figure><img src="../assets/img/blog/filament-dryers/i10-hygrometer.jpg" alt="i10 搁板上的湿度计读数 12%，柜外手持仪表读数 54%" loading="lazy"><figcaption>在 3DWithUs 的另一项测试中，48 小时后一只湿度计测得柜内相对湿度 12%，另一只测得房间里为 54%。</figcaption></figure>
+<p>一只独立的湿度计能帮你追踪开门之后湿度恢复正常的速度。把它放在料卷旁边的搁板上，在相近的温度下比较读数。把它用在加热腔体里之前，先确认仪表的额定工作温度范围。</p>
+<p>在 CNC Kitchen 一项由 SUNLU 赞助的测试中，十卷一直敞放在外面的料被放进了柜子。一台独立的数据记录仪测得相对湿度约 15–16%。评测者估计，在如此低的湿度下可能有 ±5 个百分点的误差，所以打印件本身能告诉我们的更多。</p>
+<figure><img src="../assets/img/blog/filament-dryers/petg-cf-benchy.jpg" alt="两只红色 PETG-CF Benchy，左边小船驾驶舱立柱之间有细拉丝" loading="lazy"></figure>
+<figure><img src="../assets/img/blog/filament-dryers/nylon-benchy.jpg" alt="两只灰色尼龙小船，船体不平整、开口处有拉丝" loading="lazy"><figcaption>12 天之后，PETG 打得更好了。受潮的尼龙仍然需要加热烘干，加热烘干让料卷重量又下降了将近 2%。而一卷预先烘干的尼龙，在柜子里放了一周后反而增重了。给耗材称重时，要把料盘本身算进去：纸板也会吸收和释放水分。</figcaption></figure>
+<p>在 3D Printing Industry 那次成功的测试中，PA6-CF 是在已经干燥的状态下进柜的。让尼龙保持干燥两天，和把一卷受潮的料恢复过来，完全是两码事。如果你明天要打一个尼龙齿轮，就要留出材料数据表规定的完整加热烘干程序的时间。</p>
+
+<h2 class="sec">干燥盒怎么选：按使用频率分开存</h2>
+<p>如果你每天都用黑色 PETG 打印，其他颜色一个月才用一次，那就把你的库存分开。日常用的那卷放在打印机旁边的滚轮上，其他的分别存在密封袋或带密封圈的盒子里。这样，拿红色耗材的时候，就不会把其他每一卷都暴露在室内空气里。</p>
+<figure><img src="../assets/img/blog/filament-dryers/dry-box.jpg" alt="单个料卷放在高高的透明容器里，底部附近有一只小湿度计" loading="lazy"><figcaption>独立盒子便于监控每一卷料。把湿度计贴着透明的盒壁放，这样不用开盖就能读数。照片：CNC Kitchen。</figcaption></figure>
+<ul>
+<li><b>很少用的颜色：</b>每卷都用密封袋加干燥的硅胶封起来。一位 3DToday 用户分享了一个小窍门：在普通硅胶里混入一些变色指示珠，这样就能看出干燥剂什么时候需要再生。</li>
+<li><b>日常打印：</b>选一个带滚轮和 PTFE 管出口的盒子。用手把耗材沿着整条进料路径拉到打印机。如果料盘边缘蹭到盖子，或者管子弯得太急，耗材进料就会不均匀。</li>
+<li><b>收藏量大：</b>如果你厌倦了逐个检查每个盒子里的干燥剂，i10 就很合适。不过，最常用的那卷还是值得单独放在打印机旁边，因为这个封闭的柜子没有内置的进料路径。</li>
+</ul>
+<p>如果你在自制单卷干燥盒，先检查料卷宽度和直径是否都放得下。拓竹的示例用的是一个约 4 L 的容器，配湿度计和干燥剂。我们的耗材储存指南还介绍了其他密封方案和储存袋。</p>
+<p>在对一台预生产版 SUNLU S4 的评测中，Creality Experts 的评测者用一卷 TPU 把同一份 G-code 跑了两遍。在设定温度 55°C 下烘了 5 小时之后，驾驶舱开口处明显干净了许多。不过，另一卷放了很久的 TPU，始终没能打出干净的件。</p>
+<figure><img src="../assets/img/blog/filament-dryers/tpu-before-after.jpg" alt="两只绿色 Benchy 并排，左边驾驶舱开口有拉丝，右边窗口干净" loading="lazy"><figcaption>Creality Experts 评测中的两只 Benchy。对比侧窗和驾驶舱拱门：左边小船的开口处横着细细的拉丝。</figcaption></figure>
+<ol>
+<li><b>烘干前：</b>打印出问题零件的一小段，要包含两根立柱和一面实心墙。用侧面打光拍照。记下喷嘴处的噼啪声或表面的气泡。</li>
+<li><b>烘干后立刻：</b>用同一卷料跑同一份 G-code。如果噼啪声停了、墙面看起来光滑了，但立柱之间还剩几根拉丝，那就先检查喷嘴温度和回抽，再考虑要不要再加热耗材。</li>
+<li><b>储存之后：</b>在你两次打印之间通常的间隔之后，重复这个测试。如果缺陷只在这个阶段重新出现，先检查盖子的密封和硅胶的状态。更热的烘干机多半帮不上忙。</li>
+</ol>
+
+<h2 class="sec">常见问题</h2>
+<p><b>问：打 PETG 该买哪台四卷耗材烘干机？</b></p>
+<p>答：对于四卷烘干设置相同的 PETG 来说，SUNLU S4 是个不错的选择，前提是它能在料卷周围维持所需的温度。它的额定最高温度是 70°C。如果你经常把 PETG 和另一种需要更高或更低温度的材料一起烘，创想三维 Space Pi X4 多花的钱就值得。</p>
+<p><b>问：我能在创想三维 Space Pi X4 里同时烘 PLA 和 PETG 吗？</b></p>
+<p>答：能。把它们放在不同的腔体里，按各自厂商的烘干说明操作。比如一卷要求 45°C 烘 6 小时，另一卷要求 55°C 烘 6 小时，你就不用在两个温度之间取一个折中值了。</p>
+<p><b>问：我能直接从 FilaDC i10 进料打印吗？</b></p>
+<p>答：不能，至少开箱状态下不能。i10 没有滚轮，也没有出料口。长时间打印时，把料卷移到带进料出口的干燥盒或烘干机里。确保盖子关上时耗材能自由退绕。</p>
+<p><b>问：封闭式的拓竹 AMS 能替代耗材烘干机吗？</b></p>
+<p>答：原版 AMS 用硅胶帮助保持耗材干燥，但没有内置加热烘干功能。AMS 2 Pro 有。购买前，确认具体型号的烘干设置，以及加热烘干所需的连接条件。</p>
+<p><b>问：耗材干燥盒里的硅胶多久换一次？</b></p>
+<p>答：在它饱和时更换或再生。观察指示珠的颜色，并检查关上盖子后湿度是否恢复到平常水平。按你所用干燥剂规定的再生温度操作。</p>
+<p><b>问：我能用微波炉或烤箱快速烘干耗材吗？</b></p>
+<p>答：不要用微波炉烘耗材。加热很难控制。没有独立温度计和过热保护的家用烤箱同样危险。即使旋钮设到了正确的温度，加热元件附近的热点也可能让料盘边缘变形，并把相邻的耗材丝粘在一起。</p>
+<p>来源：Printer Hub，<a href="https://printer-hub.com/posts/filament-dryers-vs-dry-storage" target="_blank" rel="noopener">https://printer-hub.com/posts/filament-dryers-vs-dry-storage</a>（2026 年 12 月 19 日发布）。文中图片来源见各图注（CNC Kitchen、3DWithUs、IRON3Dad、Creality Experts 等）。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
