@@ -380,6 +380,15 @@ function App() {
         <div className="brand">
           <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
           <span>{title} Print Lab</span>
+          <a
+            href="https://github.com/cellinlab/bambu-print-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="开源项目 Bambu Print Lab，原作者 cellinlab（MIT 协议）"
+            style={{ fontSize: 12, fontWeight: 500, letterSpacing: 0, color: '#6b7280', textDecoration: 'none', whiteSpace: 'nowrap' }}
+          >
+            原作者 cellinlab ↗
+          </a>
         </div>
         <nav>
           <button aria-pressed={!mode} onClick={() => switchMode(false)}>

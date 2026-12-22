@@ -70,12 +70,22 @@ function makeSide(g: T.Group, sign: number) {
     side,
     'h3-body-hatch-' + (sign > 0 ? 'r' : 'l'),
     (sign > 0 ? '右' : '左') + '侧检修板',
-    '顶角通风槽及四处内六角固定点。',
+    '透明黑检修板，与前舱玻璃门同材质；顶角通风槽及四处内六角固定点。',
     [sign * 245.16, 483, 0],
     [sign * 72, 42, -50]
   )
   access.rotation.y = (sign * Math.PI) / 2
-  slab(access, 421, 155, 1.6, 14, 0.4, [0, 0, -3.5], seal, false)
+  // Transparent black service panel, same material as the front glass door.
+  const hatchGlass = new T.MeshStandardMaterial({
+    color: 0x152026,
+    metalness: 0.22,
+    roughness: 0.23,
+    transparent: true,
+    opacity: 0.26,
+    depthWrite: false,
+    side: T.DoubleSide,
+    forceSinglePass: true,
+  })
   const cuts = Array.from({ length: 6 }, (_, i) => {
     const slit = new T.Path(),
       x = -177 + 8 * i
@@ -84,7 +94,7 @@ function makeSide(g: T.Group, sign: number) {
     slit.closePath()
     return slit
   })
-  slab(access, 416, 149, 3.4, 13, 0.32, [0, 0, -0.9], pearl, false, cuts)
+  slab(access, 416, 149, 3.4, 13, 0.32, [0, 0, -0.9], hatchGlass, false, cuts).renderOrder = 4
   for (const x of [-198, 198]) for (const y of [-63, 63]) fastener(access, [x, y, 0.8], 'z', 2.4, false, 7, true)
 
   for (let i = 0; i < 6; i++) box(access, [2.85, 27, 2.9], [-177 + i * 8, 53, -1.18], seal, 0.5)
