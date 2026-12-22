@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把故事做成踩鼓点的动画：Beat Story 开源工具介绍 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>把故事做成踩鼓点的动画：Beat Story 开源工具介绍</h1>
+  <div class="sub">造物手记 · 教程 · 原作者 QuadeFlux · 2026-12-22</div>
+</header>
+<div class="article">
+<p class="notice">原作者：QuadeFlux。仓库：<a href="https://github.com/QuadeFlux/beat-story" target="_blank" rel="noopener">github.com/QuadeFlux/beat-story</a>（MIT 协议，2026-12-21 建仓，当前版本 3.0.0）。先说清口径：这是一篇介绍文，我们尚未实际运行验证，以下内容基于官方 README 整理，效果与稳定性请以自己试跑为准。</p>
+<figure><img src="../assets/img/blog/beat-story/cover.jpg" alt="Beat Story：故事踩着鼓点走，20 秒二维动画" loading="lazy"><figcaption>Beat Story 的一句话定位：把一段故事和一首音乐，做成踩着鼓点的二维动画。</figcaption></figure>
+
+<h2 class="sec">它解决什么问题</h2>
+<p>做过卡点视频的人都知道，难的不是画面，是对齐：动作落下的那一帧，要正好听见对应的那一拍。手动在剪辑软件里一帧一帧挪，20 秒的片子能挪一下午。</p>
+<p>Beat Story 的思路是把这件事拆开：音乐交给引擎分析，故事交给编程助手编排。引擎先测出音乐的速度、起音（每个声音开始的瞬间）和乐段变化，再把镜头、人物动作、拟音和字幕全部放到同一张时间表上；Codex 或 Claude Code 根据你的创意设计分镜和字幕，需要时为这一集单独写绘制代码。绘制和渲染都在本地完成，默认不需要额外的生图或视频生成 API。</p>
+<ul>
+<li><b>输入</b>：一句创意或现成剧本，加一首本地音乐文件。</li>
+<li><b>输出</b>：有声 MP4、带时间点的关键帧拼图、卡点表（每个动作落在哪一帧、依据是实测起音还是推算拍）。</li>
+<li><b>叙事方式</b>：无旁白，靠中文叙事字幕踩点出现讲清故事，先让观众看到反转，再用字幕点题。</li>
+</ul>
+
+<h2 class="sec">示例：《熄灯以后》</h2>
+<p>仓库内置的可编辑示例叫《熄灯以后》：20 秒、10 个镜头、32 个拟音。故事很简单——熄灯后对面只剩一扇亮着的窗，少年闪了两下台灯，对面也回了两下；再闪一下，整栋楼的窗户一起亮了。</p>
+<figure><img src="../assets/img/blog/beat-story/storyboard.jpg" alt="《熄灯以后》分镜：闪台灯、对方回应、整栋楼亮灯" loading="lazy"><figcaption>《熄灯以后》分镜拼图：试探、回应、等待，最后整栋楼一起亮。（图源：Beat Story 仓库）</figcaption></figure>
+<p>这条片子的排法很能说明工具的用法：作者先把「整栋楼亮灯」这个瞬间留给配乐《Chaikovsky》第 91.634 秒，再向前倒推安排试探、回应和等待；成片播到 15.450 秒，鼓组进来，窗户一起亮。也就是说，编排的起点不是第一帧，而是高潮那一拍。</p>
+<figure><img src="../assets/img/blog/beat-story/climax.jpg" alt="整栋楼窗户一起亮起的高潮画面" loading="lazy"><figcaption>高潮帧：整栋楼的窗灯在鼓组进入的瞬间一起亮起。（图源：Beat Story 仓库示例动画）</figcaption></figure>
+<p>也要提醒一句：README 写明，官网案例是单独打磨的，包内示例的人物和镜头不会自动达到官网成片的精修程度。第一版更像有声预演，确认故事和节奏后再精修。</p>
+
+<h2 class="sec">怎么工作</h2>
+<figure><img src="../assets/img/blog/beat-story/workflow.png" alt="Beat Story 工作流程：准备、编程助手、引擎对拍、本地渲染" loading="lazy"><figcaption>四步分工：你给故事和音乐，编程助手编排，引擎对拍，本地渲染。</figcaption></figure>
+<ul>
+<li><b>你准备</b>：一句创意或完整剧本，一首有权使用的本地音乐（FLAC、WAV、MP3、M4A 都可以）。</li>
+<li><b>编程助手编排</b>：Codex 或 Claude Code 安排动机、线索、分镜与反转，选角色和道具，写字幕；画面不够用时，在单片工程里补写二维绘制代码。</li>
+<li><b>引擎对拍</b>：分析音乐速度、起音和乐段变化，把人物反应、道具、环境、运镜和拟音对齐到节拍，给停顿留出时间。</li>
+<li><b>本地渲染与返修</b>：输出 MP4 和卡点表；改一处动作、换歌、保留节奏重做美术，都可以按镜头或时间点下指令，旧版保留在 v01、v02 目录里。</li>
+</ul>
+<p>默认人物是轻量二维动漫侧影，可以换发型、眼镜、连帽衫，瞳孔会跟着视线走；场景有书房、办公室、咖啡馆等起点，配桌椅、书本、手机、雨伞等道具。想做自己的角色或画风，给助手参考图和文字设定，让它在工程里扩展。</p>
+
+<h2 class="sec">三种音乐编排模式</h2>
+<figure><img src="../assets/img/blog/beat-story/music-modes.png" alt="三种音乐编排：自动选段、指定高潮、指定起点" loading="lazy"><figcaption>三种编排模式示意：秒数都从原曲开头算。</figcaption></figure>
+<ul>
+<li><b>自动选段</b>：引擎自己挑一段连续音乐，把最精彩的剧情变化留给合适的重拍。第一次用选这个。</li>
+<li><b>指定高潮</b>：把反转第一次出现的画面对准原曲某个时间点（比如第 50 秒），倒推起点，保持音乐连续，给结尾反应留时间。</li>
+<li><b>指定起点</b>：从原曲某个时间点（比如第 32 秒）开始连续播放，按这段音乐的节奏安排动作和揭晓。</li>
+</ul>
+<p>选歌有个实用判断：先听高潮前的十几秒。想演连续动作，找鼓点清楚的段落；想让观众屏住呼吸，找音乐先收住、再突然爆发的段落。指定高潮时，先确认那个时间点前后容得下铺垫和结尾。</p>
+
+<h2 class="sec">四种节奏结构与模板</h2>
+<figure><img src="../assets/img/blog/beat-story/rhythm-structures.png" alt="四种节奏结构：短篇反转、等待揭晓、持续升级、重复与反差" loading="lazy"><figcaption>四种节奏结构和初始时长，时长可改。</figcaption></figure>
+<ul>
+<li><b>short 短篇反转（12 秒）</b>：一次尝试，出现意外结果。</li>
+<li><b>wait-reveal 等待揭晓（19 秒）</b>：担心了很久，答案出乎意料。</li>
+<li><b>build-drop 持续升级（20 秒）</b>：东西越堆越多，人物越来越忙。</li>
+<li><b>repeat 重复与反差（35 秒）</b>：连续几次落空，最后换个做法。</li>
+</ul>
+<p>另有三个可运行模板可以直接看效果：homework《写不完的作业》、window《玻璃上的黑点》、umbrella《伞》。其中《伞》依赖指定版本《Chaikovsky》的固定选段，另外两个没有这个限制。</p>
+
+<h2 class="sec">上手：依赖与提示词</h2>
+<p>系统依赖不重：Python 3.10+（推荐 3.12）、带 ass 字幕滤镜和 libx264、AAC 编码器的 FFmpeg 与 ffprobe、中文字体；Python 依赖只有 numpy 和 Pillow。下载 ZIP 解压后，用 Codex 或 Claude Code 打开包含 README.md、requirements.txt 和隐藏目录 .claude 的那一层文件夹，再把下面任意一段提示词发给它。</p>
+<p><b>先跑内置示例</b>（不用准备音乐，确认电脑能做出有声动画）：</p>
+<pre>请读取并遵循当前项目的 .claude/skills/beat-story/SKILL.md。
+
+检查运行环境，优先复用项目虚拟环境。缺少 Python 依赖时，在项目虚拟环境里按 requirements.txt 安装。
+
+用内置的 homework 模板新建工程，做一条 20 秒、16:9 的《写不完的作业》有声预演。
+
+优先用我放在 music/ 里的本地音乐，有多首就先让我选。
+
+没有自备音乐时，用项目的 Python 运行 tests/gen_music.py music/demo，
+选用生成的 music/demo/paper-rain-92.wav。
+
+自动选取连续乐段，保留模板的故事、动作和中文叙事字幕，不加旁白。
+
+让书落桌、学生停笔和最后拉远揭晓跟着音乐走。
+
+请直接渲染，给我可播放的有声 MP4、关键帧拼图和卡点表。
+
+保留可编辑工程，等我确认故事和节奏后再精修。</pre>
+<p><b>用自己的故事</b>（把一首有权使用的本地音乐放进 music/，只替换故事那一行）：</p>
+<pre>请读取并遵循当前项目的 .claude/skills/beat-story/SKILL.md。
+
+检查运行环境，优先复用项目虚拟环境。缺少 Python 依赖时，在项目虚拟环境里按 requirements.txt 安装。
+
+请新建工程，制作一条 20 秒、16:9 的原创无旁白二维动画。
+
+【故事】
+[把这一行替换成你的一句话创意或完整剧本]
+
+【音乐】
+用我放在 music/ 里的本地音乐。找不到或有多首可选时，先问我。
+请根据故事自动选择一段连续的音乐，把最精彩的剧情变化留给合适的重拍。
+
+【第一版】
+先用简约的二维人物，根据故事设计场景、分镜和动作。
+让人物反应、道具、环境、运镜和拟音跟着音乐走，给停顿留出时间。
+用中文叙事字幕把故事讲清楚，每句踩点出现。先让观众看到反转，再用字幕点题。
+请直接渲染，给我可播放的有声 MP4、关键帧拼图和卡点表。
+保留可编辑工程，等我确认故事和节奏后再精修。</pre>
+<p>第一版出来后，返修可以直接说时间点，比如「第六次落书之前，让他愣半秒，抬头看一眼天花板。其他落点不动，保留旧版」。想指定高潮或起点，把【音乐】最后一句换成对应说法即可。</p>
+
+<h2 class="sec">限制与短板</h2>
+<ul>
+<li><b>音乐必须是本地文件</b>：播放链接没法排拍。默认用一个连续选段，不拼接、不循环、不变速，选段要够长；音乐版权自理，发布前确认使用权。</li>
+<li><b>节拍有可信度分级</b>：自由速度、频繁变速或起音稀少的音乐可能要手动指定高潮；低可信度时会优先用实测起音和剧情时间，连续书写这类动作会在一段时间内细分，每一笔未必对应真实鼓点。</li>
+<li><b>人物场景以预演为主</b>：精细手指、自然步态、复杂打斗、多人接触需要额外开发；没有三维建模、任意角色自动绑定，也不能从已有视频里提取角色再驱动。</li>
+<li><b>原生 16:9 横版</b>：默认 960×540，可输出 1920×1080，30 或 60 fps；9:16 竖版需要另做构图。支持字幕、音乐和拟音，暂不提供配音或口型同步。</li>
+<li><b>成片要人看人听</b>：自动检查能提示部分遮挡、笔尖偏移、音量问题，但笑点成不成立、音效舒不舒服，仍要自己过一遍。合成曲和示例曲测过，其他曲风的适配程度会有差异。</li>
+<li><b>需要编程助手</b>：编排靠 Codex 或 Claude Code，会消耗模型额度；复杂画面、长故事和多轮返修都会增加用量。单集的 custom.py 会执行本地代码，只在可信项目里运行脚本。</li>
+</ul>
+
+<h2 class="sec">一言点评</h2>
+<p>这个工具最打动我的不是画风，是顺序：先定高潮落在哪一拍，再倒推整个故事。很多卡点视频不好看，就是因为先剪画面、后找音乐，鼓点成了装饰；它把音乐当骨架，动作和字幕往骨架上挂，这个顺序是对的。</p>
+<p>适合的用法很明确：无旁白的踩点小故事、给长视频做卡点片头或转场段落、把一个梗做成 12 到 35 秒的横版小动画。替代不了的也明确：没有配音和口型，口播评测用不上；原生横版，抖音小红书的竖版短视频要另做构图，不能直接套。加上仓库刚建一天、版本还新，稳定性要自己跑过才算数——我们这次也还没实测，先把方法和边界写清楚，真跑出第一条再回来补实测记录。</p>
+<p>来源：QuadeFlux《Beat Story》，<a href="https://github.com/QuadeFlux/beat-story" target="_blank" rel="noopener">https://github.com/QuadeFlux/beat-story</a>。文中分镜与高潮帧图源自该仓库示例，其余示意图为本文自制。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
