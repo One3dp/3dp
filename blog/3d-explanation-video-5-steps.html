@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5步做一条3D剖面讲解视频：不用Blender，让AI写代码渲染 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>5步做一条3D剖面讲解视频：不用Blender，让AI写代码渲染</h1>
+  <div class="sub">造物手记 · 教程 · 原文 Vinay soni（@AiwithVinay）· 2026-12-22</div>
+</header>
+<div class="article">
+<p class="notice">原文：Vinay soni（@AiwithVinay）2026-12-21 发表于 X，《Make a 3D explanation video in 5 step》，原文链接：<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">https://x.com/AiwithVinay/status/2134907765672104018</a>。以下为中文编译，文内提示词均为可直接使用的中文改写版。</p>
+<figure><img src="../assets/img/blog/3d-explanation-video/cover.jpg" alt="深色底上发光的橙色无线充电线圈剖面渲染图" loading="lazy"><figcaption>原文封面：发光的无线充电线圈剖面。（图源：原文）</figcaption></figure>
+<p>最近在 YouTube Shorts 和 Instagram Reels 上，常能刷到一种很干净的深色 3D 视频：一个现代感十足、微微发光的物体慢慢打开、被剖成两半，旁白不紧不慢地讲清它到底怎么工作。作者 Vinay soni 说，这类视频每天能拿到数百万播放，原因也不难理解——画面看着舒服，观众看完还真能学到一点东西，完播率自然高。</p>
+<p>他给出的做法并不依赖 Blender，也不需要多强的电脑或多年的 3D 经验。整套流程只有五步：先选题，再生成五张参考帧，接着写配音、整理文件夹，最后把素材交给 AI 编程工具，用代码把 3D 场景和动画渲染成竖屏视频。下面按他的顺序拆开讲。</p>
+
+<h2 class="sec">五步总览</h2>
+<ul>
+<li><b>第一步，挑一个适合剖开的题</b>：让 AI 一次给出 25 个候选，再选最想做的那个。</li>
+<li><b>第二步，生成 5 张参考帧</b>：先定风格、颜色、机位和构图，不让编程 AI 凭空猜。</li>
+<li><b>第三步，写 65 秒配音</b>：钩子、铺垫、原理、收尾，四段讲完一件事。</li>
+<li><b>第四步，整理文件夹并检查</b>：配音和 5 张图放进同一个选题文件夹，命名统一。</li>
+<li><b>第五步，让 AI 写代码渲染</b>：Three.js 做场景，Playwright 逐帧截图，FFmpeg 合成成片。</li>
+</ul>
+
+<h2 class="sec">第一步：先挑一个“剖开好看”的题</h2>
+<p>动手之前先选题。作者的经验是：带活动部件、分层结构、隐藏内部或看不见的力的东西，最适合做剖面讲解，比如“人眼是怎么看东西的”“发动机是怎么工作的”。题选对了，后面的画面才有东西可剖。</p>
+<p>他给的选题提示词要点是：一次要 25 个 60 秒 3D 剖面讲解视频的想法，每个想法都要给出标题、一句话钩子、主 3D 物体是什么、为什么剖开好看，并明确避开无聊或被用烂的题。中文改写版如下，复制到任意 AI 对话工具里即可：</p>
+<pre>给我 25 个适合做 60 秒 3D 剖面讲解视频的选题想法（比如「人眼是怎么看东西的」「发动机是怎么工作的」）。
+
+每个想法请给我：
+1. 标题
+2. 一句话钩子
+3. 主 3D 物体会是什么
+4. 为什么把它剖开会很好看
+
+避开无聊或被用烂的题。</pre>
+<figure><img src="../assets/img/blog/3d-explanation-video/video1-cover.jpg" alt="原文演示视频封面：在 Gemini 里粘贴选题提示词" loading="lazy"><figcaption>原文演示视频封面（13 秒）：把选题提示词粘贴进 Gemini 生成 25 个选题。完整视频见<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">原文链接</a>。</figcaption></figure>
+<p>从清单里挑一个最让你兴奋的。原文举的例子是“无线充电是怎么传电的”，后面的截图也都围绕这个题。选好后把题目留着，后面每一步都要用。</p>
+
+<h2 class="sec">第二步：先生成 5 张参考帧，别让 AI 瞎猜</h2>
+<p>作者说，很多人第一步就错了：不给任何图片，直接让编程 AI 从零做 3D 视频。AI 只能猜一切长什么样，结果往往像 2010 年的廉价手游。他的做法是先生成 5 张参考图，当作一张“视觉地图”：之后把图交给编程 AI，让它照着复制风格、颜色、机位和布局。</p>
+<p>把选好的题目填进下面的提示词，在任意 AI 生图工具里逐张生成。五张图的统一要求是：深色背景 #0a0a0f、干净现代的 3D 渲染、单个主体居中并剖开露出内部、柔和的发光点缀色、真实材质、电影感打光；不要文字、标签、水印和人物；竖屏 9:16，上下留白。五张分别对应：</p>
+<ul>
+<li><b>START</b>：物体闭合、完整，还没发生任何事。</li>
+<li><b>MIDDLE 1</b>：物体开始打开或启动。</li>
+<li><b>MIDDLE 2</b>：完全剖开，内部结构清楚可见。</li>
+<li><b>NEAR END</b>：关键过程正在内部发生，比如能量、运动或流动。</li>
+<li><b>ENDING</b>：最终结果，物体被讲透并微微发光。</li>
+</ul>
+<pre>我要做一条 65 秒、9:16 竖屏的 3D 剖面讲解视频，题目是：[把你的题目粘贴在这里]
+
+请为我生成一组 5 张风格统一的参考图，一次只生成一张。等我说「下一张」再生成下一张。
+
+5 张图统一的风格（必须 100% 一致）：
+- 深色背景（#0a0a0f），干净现代的 3D 渲染
+- 单个主体，居中，剖成两半（剖面视角）露出内部
+- 柔和的发光点缀色，真实材质，电影感打光
+- 不要文字、不要标签、不要水印、不要人物
+- 竖屏 9:16 构图，上下留白
+
+5 张图分别是：
+1. START：物体闭合 / 完整，还没发生任何事
+2. MIDDLE 1：物体开始打开或启动
+3. MIDDLE 2：完全剖开，内部结构清楚可见
+4. NEAR END：关键过程正在内部发生（能量、运动、流动）
+5. ENDING：最终结果 / 物体被完全讲透，微微发光
+
+现在先生成第 1 张。</pre>
+<figure><img src="../assets/img/blog/3d-explanation-video/video2-cover.jpg" alt="原文演示视频封面：用提示词生成参考帧" loading="lazy"><figcaption>原文演示视频封面（12 秒）：用第二步提示词生成参考帧，画面中可见无线充电线圈剖面图。完整视频见<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">原文链接</a>。</figcaption></figure>
+<p>5 张图存到电脑上，命名简单统一：<code>1_start.png</code>、<code>2_middle_1.png</code>、<code>3_middle_2.png</code>、<code>4_near_end.png</code>、<code>5_ending.png</code>。</p>
+
+<h2 class="sec">第三步：写一条 65 秒配音</h2>
+<p>画面有了，还需要一条紧凑、好懂的配音。作者把时长定在约 65 秒，英文约 160–170 词，正好塞进一条 Short 或 Reel，又不显得赶。结构是四段：钩子（头 3 秒抛一个出人意料的问题或事实）→ 铺垫 → 原理（一步步讲清怎么工作）→ 收尾句。要求短句、口语化、术语必须顺带解释，用“……”标出需要画面切换的停顿，且只给要说出口的话，不带舞台指示、时间戳和场景说明。</p>
+<p>中文适配换算：英文 160–170 词对应中文约 260–300 字（这是按语速做的适配换算，不是原文数字）。中文改写版提示词如下：</p>
+<pre>为一条 3D 讲解视频写 65 秒配音稿，题目是：[把你的题目粘贴在这里]
+
+严格遵守以下规则：
+- 全文约 260–300 字
+- 结构：钩子（头 3 秒，一个出人意料的问题或事实）→ 铺垫 → 原理（一步步讲清）→ 收尾句
+- 短句、简单句。出现术语必须顺带一句话解释
+- 按真人说话的口吻写
+- 画面需要切换停顿的地方，用「……」标出
+- 不要舞台指示、不要时间戳、不要场景说明。只要说出口的话</pre>
+<figure><img src="../assets/img/blog/3d-explanation-video/voiceover-script.jpg" alt="AI 对话截图：为无线充电选题生成的配音稿" loading="lazy"><figcaption>原文配图：作者为自己的选题“无线充电是怎么传电的”生成的配音稿截图。（图源：原文）</figcaption></figure>
+<p>稿子定下来后，自己录音或用任意 AI 配音工具生成，音频文件保存为 <code>voiceover.mp3</code>。</p>
+
+<h2 class="sec">第四步：整理文件夹，动手前先检查</h2>
+<p>写代码之前，先把素材收拾干净，方便自己也方便 AI：</p>
+<ul>
+<li><b>建主文件夹</b>：在电脑上新建一个文件夹，名叫 <code>Explanation video</code>。</li>
+<li><b>建选题文件夹</b>：在里面按题目再建一个文件夹，比如 <code>Wireless Power Video</code>。</li>
+<li><b>放素材</b>：把配音音频和 5 张参考图都放进选题文件夹。</li>
+</ul>
+<pre>Explanation video/
+└── [你的选题文件夹]/
+    ├── voiceover.mp3
+    ├── 1_start.png
+    ├── 2_middle_1.png
+    ├── 3_middle_2.png
+    ├── 4_near_end.png
+    └── 5_ending.png</pre>
+<figure><img src="../assets/img/blog/3d-explanation-video/folder.png" alt="文件资源管理器截图：选题文件夹里的音频和参考帧" loading="lazy"><figcaption>原文配图：作者选题文件夹的截图，里面是生成的音频和 5 张参考帧。（图源：原文）</figcaption></figure>
+<p>继续之前做一次快速检查，作者列了三条：</p>
+<ul>
+<li><b>配音能完整播放吗</b>：从头到尾播放干净、时长在 60 秒以上；上下差 3 秒左右可以，不要超过 5 秒。</li>
+<li><b>5 张参考图齐了吗</b>：是不是都在同一个选题文件夹里。</li>
+<li><b>文件夹名简单且拼对了吗</b>：名字越简单，后面提示词里引用越不容易出错。</li>
+</ul>
+<p>三条都过，就可以进入最后一步。</p>
+
+<h2 class="sec">第五步：让 AI 写代码，把整条视频渲染出来</h2>
+<p>打开你常用的 AI 编程应用，作者举的例子是 Google Antigravity、Claude Code 或 Cursor，在里面打开 <code>Explanation video</code> 文件夹，选你手头最强的编程模型。作者说他自己在 Antigravity 里用的是 Hydrogen（Extra High），并提醒读者选自己能用的最强模型即可。</p>
+<p>然后把主提示词里的 [你的题目] 和 [你的选题文件夹] 换成自己的，粘贴进去，让 AI 把整条视频做出来。主提示词的要点是：用 Vite + Three.js + Playwright + FFmpeg 搭一个模块化项目；成片 9:16、1080x1920、60fps；视频时长与配音音频严格一致；参考图只作风格、颜色、机位和布局依据，要在 Three.js 里重建为真正的 3D 场景；动画分 5 个阶段与 5 张参考图对应，并与配音时间对齐；镜头缓慢推进、轻柔环绕，不硬切；加辉光/泛光后期、柔和阴影和漂浮粒子；用 Playwright（无头 Chromium）逐帧渲染，再用 FFmpeg 拼帧并混入配音；输出 <code>final_video.mp4</code>（1080x1920、60fps、H.264）；先给预览，确认没问题再渲染全片。中文改写版如下：</p>
+<pre>用 Vite + Three.js + Playwright + FFmpeg 搭一个完整、模块化的项目，做一条 9:16（1080x1920，60fps）的 3D 剖面讲解视频，题目是：[你的题目]
+
+使用「[你的选题文件夹]」文件夹里的这些素材：
+- voiceover.mp3（配音——视频时长必须与这段音频严格一致）
+- 1_start.png、2_middle_1.png、3_middle_2.png、4_near_end.png、5_ending.png（参考图，用于风格、颜色、机位和布局）
+
+要求：
+1. 把参考图里的物体在 Three.js 里重建为真正的 3D 场景——尽量贴合深色背景（#0a0a0f）、发光点缀色、材质和机位。
+2. 动画分 5 个阶段，与 5 张参考图对应：闭合 → 打开 → 剖面露出 → 内部过程 → 最终发光结果。
+3. 每个动画阶段都要与配音时间对齐。用音频时长来计算时间线。
+4. 平滑的电影感镜头运动：缓慢推进、轻柔环绕，不要突然切镜。
+5. 加细腻的辉光/泛光后期、柔和阴影和漂浮粒子，提升质感。
+6. 用 Playwright（无头 Chromium）逐帧渲染，再用 FFmpeg 拼接帧并混入 voiceover.mp3。
+7. 最终视频输出为 final_video.mp4（1080x1920，60fps，H.264）。
+
+分步进行：先搭好项目并给我看实时预览，我确认预览没问题后，再渲染完整视频。</pre>
+<figure><img src="../assets/img/blog/3d-explanation-video/coding-app.jpg" alt="AI 编程应用界面截图：粘贴主提示词生成视频" loading="lazy"><figcaption>原文配图：作者在 AI 编程应用里粘贴主提示词、生成视频的界面。（图源：原文）</figcaption></figure>
+<p>预览出来后先完整看一遍，想改的地方直接提，比如辉光再亮一点、镜头再慢一点、物体再大一点；确认后再让它渲染最终 MP4。</p>
+<figure><img src="../assets/img/blog/3d-explanation-video/working-mode.jpg" alt="AI 编程应用界面截图：模型仍在构建中" loading="lazy"><figcaption>原文配图：作者发帖时模型仍在 working mode 构建中。（图源：原文）</figcaption></figure>
+<p>作者在文末说，他自己的 Hydrogen 还在 working mode，成片做好后再分享；并把选择权交回读者：几乎任何题都能这样做成讲解视频，先挑哪个，由你决定。</p>
+
+<h2 class="sec">几点提醒</h2>
+<ul>
+<li><b>“约 15 分钟做完”和“百万播放”是作者说法</b>：原文称整套流程约 15 分钟、这类视频每天数百万播放，均未核实，实际耗时取决于选题、改图和渲染轮次。</li>
+<li><b>Hydrogen 模型名未核实</b>：作者说他在 Antigravity 里用 Hydrogen（Extra High），这个模型名未经核实；照流程做时，选你能用的最强编程模型即可。</li>
+<li><b>原文截图与正文的文件格式对不上</b>：正文写的是 voiceover.mp3 和 PNG 参考帧，截图里实际是 WAV 音频和 WEBP 图片。实际操作时统一命名、保证提示词里引用的文件名与文件夹里一致即可。</li>
+<li><b>原文没有展示最终成片</b>：作者发帖时模型还在构建，成片说好之后再分享，所以这套流程在原文里没有跑通到成片的实证。</li>
+<li><b>工具在国内能否直接用需自行确认</b>：Gemini、Google Flow、Antigravity、Claude Code 等工具在国内能否直接使用，请读者自行确认；也可以换同类 AI 对话、生图、编程工具，流程不变。</li>
+</ul>
+<div class="notice">原文：Vinay soni（@AiwithVinay），<a href="https://x.com/AiwithVinay/status/2134907765672104018" target="_blank" rel="noopener">Make a 3D explanation video in 5 step</a>（2026-12-21）。配图与演示视频封面均来自原文。</div>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
