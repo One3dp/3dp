@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>表面总有小凸点？别乱调参数，按这个顺序排查 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>表面总有小凸点？别乱调参数，按这个顺序排查</h1>
+  <div class="sub">造物手记 · 教程 · 一言智造 · 2026-12-22</div>
+</header>
+<div class="article">
+<figure><img src="../assets/img/blog/surface-blobs/cover.jpg" alt="表面凸点排查：先看凸点长在哪，圆柱接缝示意" loading="lazy"><figcaption>凸点先分诊：长在哪，决定查什么。</figcaption></figure>
+<p>很多人打印表面不干净，第一反应就是去网上抄一组参数：回抽改多少、温度降多少、风扇开多少。抄回来打一次，好像好一点，再换个模型又不行了。</p>
+<p>原因很简单：凸点、料滴、接缝鼓包看着像一回事，成因完全不一样。参数抄得再准，病没分清，等于乱吃药。</p>
+<p>这篇不讲「完美打印」，就讲一件事：表面有小凸点时，怎么分清是哪来的，再按什么顺序动手。顺序对了，改两三个地方就能解决；顺序错了，越调越乱。</p>
+<h2 class="sec">先分诊：凸点长在哪</h2>
+<p>动手之前，先把件拿起来看一圈，对号入座：</p>
+<ul>
+<li><b>凸点排成一条竖线</b>：这是接缝，每层起止点叠在一起了，先看第 5 步。</li>
+<li><b>只在拐角、线条末端鼓出来</b>：挤出压力收不住，重点是第 3 步压力提前。</li>
+<li><b>随机分布，表面还发暗、粗糙，打印时有噼啪声</b>：耗材受潮，先烘干，别急着校准。</li>
+<li><b>移动落点处有料滴，件与件之间拉丝</b>：回抽和温度的问题，看第 1、4 步。</li>
+<li><b>整面墙都发胖、顶面粗糙</b>：不是凸点，是流量整体偏大，看第 2 步。</li>
+<li><b>只在曲面上出现，打印头还有一顿一顿的感觉</b>：可能是卡顿，看第 7 步。</li>
+</ul>
+<p>分不清的时候，就按下面 1 到 7 的顺序完整走一遍。记住一条规矩：<b>一次只改一个变量，打同一个小测试件验证。</b> 我建议备三个小件：一根圆柱看接缝和曲面，一个方盒看拐角，两根小柱看拉丝。每次改完打同一组，前后一对比就知道有没有用。</p>
+<h2 class="sec">动手前，先花两分钟查硬件</h2>
+<p>切片参数救不了硬件问题。先快速过一遍：喷嘴有没有半堵或磨损，挤出机齿轮有没有料渣，料盘转动顺不顺、耗材有没有打结，PTFE 管有没有被折出死弯，热床板面干不干净。</p>
+<p>还有一句提醒：现在主流的成品机都是自动调平，新手别去动 E 步数，闭源机器也动不了。流量不对调流量率，首层不对看板面和喷嘴状态，别一上来就拆机器。</p>
+<h2 class="sec">1. 先烘干，再定温度</h2>
+<p>这是所有校准的地基。受潮的耗材进了喷嘴，水分变蒸汽往外顶，凸点、气泡、拉丝、表面发暗全来了。更麻烦的是，拿受潮的料去校准压力提前和流量，校出来的数值本身就是歪的，烘干之后还得重来。</p>
+<p>烘干用专用干燥盒，别用家用烤箱，烤箱温控误差大，PLA 容易软化，还跟食物混在一起。温度给个常见起点，具体以耗材厂家标注为准：</p>
+<ul>
+<li><b>PLA</b>：约 45–55°C</li>
+<li><b>PETG</b>：约 60–65°C</li>
+<li><b>TPU</b>：约 50–55°C</li>
+<li><b>尼龙（PA）</b>：约 70–80°C，时间也要给足</li>
+</ul>
+<p>尼龙、PETG、TPU 最怕潮，PLA 也不是不吸水，只是症状轻一些。南方回南天，料在外面裸放一周，状态就明显不一样了。</p>
+<p>温度同理，先定下来再校准。用温度塔，或者每次降 5°C 打同一个测试件，看拉丝和表面。温度越高料越稀，越容易渗；但别无脑降，太冷了层间结合先垮，件一掰就分层，那比几个凸点严重得多。守住耗材标称温度范围，在里面找平衡点。</p>
+<h2 class="sec">2. 校准流量率：先管「总量」</h2>
+<p>流量率决定总共挤多少料。偏大了，整面墙发胖、顶面粗糙、尺寸偏大，表面到处是小疙瘩，这时候调压力提前、调回抽都没用，因为总量就是多的。</p>
+<p>Bambu Studio 里有流量校准，OrcaSlicer 校准菜单里有流量率测试，做法都一样：打一组编号块，选顶面最平整光滑的那一档。换品牌、换批次耗材时值得重跑一次；同品牌换颜色一般不用，除非表面状态明显变了。</p>
+<p>记住分工：<b>流量率管总量，压力提前管时机。</b> 总量先对了，下一步才有意义。</p>
+<h2 class="sec">3. 压力提前 / K 值：拐角鼓包的主力</h2>
+<p>喷嘴里的压力是有滞后的。打印头加速时压力跟不上，线条变细；减速、拐弯时残压还在往外挤，就鼓出一个包。压力提前就是提前补偿这个滞后：加速时多推一点，减速时提前收。</p>
+<p>不同叫法是同一个东西：Klipper 叫 Pressure Advance，Marlin 叫 Linear Advance（M900），拓竹叫动态流量，数值就是 K 值。K 值是机器、耗材、喷嘴三者的组合值，换料、换喷嘴、改温度或最大体积流量之后，都应该重校，千万别照抄别人的数字。</p>
+<p>判断方法很直观：</p>
+<ul>
+<li><b>拐角圆鼓、线条末端有料滴</b>：数值偏小。</li>
+<li><b>拐角出现缺口、线条末端变细断开</b>：数值偏大。</li>
+<li><b>拐角尖锐、粗细均匀</b>：就是它。</li>
+</ul>
+<p>拓竹带自动校准的机型直接跑自动；手动校准选图案模式，比直线模式更接近真实拐角。OrcaSlicer 用校准菜单里的压力提前测试。</p>
+<p>补一个坑：压力提前校准好之后，滑行（Coasting）一般就不用开了。两个都在「提前停挤」，叠在一起容易在接缝处留缺口，直驱机尤其明显。</p>
+<h2 class="sec">4. 回抽：放在压力提前之后调</h2>
+<p>回抽管的是移动时喷嘴渗不渗料。太弱，落点有料滴、拉丝；太强，起点留缝，甚至把料磨坏、堵头。</p>
+<p>顺序上一定要排在压力提前后面，因为压力提前校准好之后，残压小了，需要的回抽量也跟着变小。先调回抽再调压力提前，等于白调。</p>
+<p>调法就三条：</p>
+<ul>
+<li><b>先用预设值</b>，直驱机回抽距离每次只加 0.1–0.2mm，打两根小柱看拉丝。远程挤出（Bowden）需要的量大得多，同样小步加。</li>
+<li><b>回抽速度别乱拉高</b>。网上那种「提高 25%、上限 65mm/s」的说法不能套所有机器，太快磨料、堵头。预设速度通常够用。</li>
+<li><b>Z 跳跃默认关着</b>。它经常让拉丝和料滴更严重，只有喷嘴明显刮擦表面时才考虑开。</li>
+</ul>
+<p>另外两个小设置：OrcaSlicer 的「外墙前擦拭」能把落点的小料痕藏到内侧，值得试；「避免跨越外墙」能减少表面拖痕，但会拉长移动路径、可能加重拉丝，不是无脑开的选项，开了要打测试件对比。</p>
+<h2 class="sec">5. 接缝：先藏好，曲面件试试斜拼接缝</h2>
+<p>每一层墙都有起点和终点，交界处多少会积一点料，层层叠起来就是一条竖线，这就是 Z 接缝。先说清：接缝位置设置只能决定它长在哪，不能让它消失。</p>
+<ul>
+<li><b>有明确正面的模型</b>：接缝放背面。</li>
+<li><b>有尖角的模型</b>：对齐到尖角里，藏得最自然。</li>
+<li><b>随机接缝慎用</b>：它把一条线打散成满圈小麻点，光线一照更显脏，一般不推荐。</li>
+<li>切片软件的接缝绘制工具可以直接在模型上画，告诉它接缝放哪，展示件很实用。</li>
+</ul>
+<p>这两年有个新东西值得试：<b>斜拼接缝（Scarf joint seam）</b>，OrcaSlicer 和新版 Bambu Studio 都有，在质量设置里的接缝一栏。它把起止点斜着叠过去过渡，不再是硬碰硬的一个点，圆柱、花瓶这类没尖角可躲的平滑曲面，接缝能淡到几乎看不见。</p>
+<p>用的时候注意：先只选「轮廓」模式，其他参数用默认，只对比开和关的效果；斜接速度别超过外墙速度，一般控制在 100mm/s 以内；尖角和大悬垂上效果有限，可以开条件式斜接，只让它用在平滑曲面上。还有，斜接依赖压力提前先校准好，前面第 3 步没做，这一步效果打折。</p>
+<h2 class="sec">6. 速度看一致性，冷却别乱吹</h2>
+<p>速度这件事，很多人理解反了。放大料滴的不是速度本身，是速度突变：外墙一会儿快一会儿慢，加减速越频繁，压力波动越大。与其整体降速，不如让外墙速度保持一致，检查一下最小层时间是不是把小件的速度压得忽高忽低。整体降速还有副作用，小件散热跟不上，反而更容易渗料、变形。</p>
+<p>冷却同理，风扇只能把已经挤出来的料冻住定型，消除不了多挤的料。吹太猛，层间结合变差，ABS、ASA 还容易翘边开裂。给个起点，边打边微调：</p>
+<ul>
+<li><b>PLA</b>：可以高冷却，80–100% 常见。</li>
+<li><b>PETG</b>：中等，约 30–60%，悬垂处再适当加。</li>
+<li><b>ABS / ASA</b>：少吹，约 0–30%，优先保仓温。</li>
+</ul>
+<p>每次调整以 10% 为一步，看悬垂和层间强度，别一次拉满。</p>
+<h2 class="sec">7. 还不对，查卡顿和特殊原因</h2>
+<p>前面六步都做完，曲面上还是有凸点，而且打印头有一顿一顿的感觉，那就不是挤出参数的事了，是打印头在短暂停顿，停顿期间残压把料挤了出来。</p>
+<p>现在的机器很少因为 G 代码处理不过来卡顿，先查这几个：延时摄影的平滑模式开着没有，断电续打开着没有，圆弧拟合开着没有，模型面数是不是高得离谱、曲面被切成无数小线段。老机器用 USB 串口联机打印的，换 SD 卡或本地打印试试。</p>
+<p>如果凸点伴随挤出机咔咔响、料一截一截出，那是半堵或挤出阻力过大，回到硬件检查，别在切片里找答案。</p>
+<h2 class="sec">最后收个尾</h2>
+<p>排查顺序就这一条线：<b>烘干定温度 → 流量率 → 压力提前 → 回抽 → 接缝 → 速度与冷却 → 卡顿。</b></p>
+<p>每次只改一处，打同一个测试件，拍照留档。改对了就停手，别顺手再「优化」三个参数——表面干净了就是干净了，剩下的时间拿去打真正想打的东西。</p>
+<p>你表面最常见的凸点是哪一种？评论区说说你的机器和耗材，我看看是不是同一个毛病。</p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
