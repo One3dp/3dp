@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聊天框里画完图，直接导出 3MF 和 STEP：Claude 3D Builds 的前端闭环与真机边界 · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>聊天框里画完图，直接导出 3MF 和 STEP：Claude 3D Builds 的前端闭环与真机边界</h1>
+  <div class="sub">造物手记 · AI+3DP · AM易道 · 2026-12-23</div>
+</header>
+<div class="article">
+<p class="notice">本文为原创编译：论点与案例据 AM易道 2026-12-23 原文概括改写，关键数字另行核对并标注口径，案例均标「原文引用的实测案例」；配图为原文配图。原文出处：AM易道，原文链接：<a href="https://mp.weixin.qq.com/s/ipwZ78PUnFTWeod2f3MqKg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/ipwZ78PUnFTWeod2f3MqKg</a></p>
+<figure><img src="../assets/img/blog/claude-3d-builds-frontend/01-cover.jpg" alt="Claude Opus 5.6 与 Sonnet 5.6 发布题图" loading="lazy"><figcaption>Opus 5.6 与 Sonnet 5.6 同日发布，3D Builds 是这代模型空间能力的一个落点（原文配图）。</figcaption></figure>
+
+<h2 class="sec">先说清：这篇和本站前两篇有什么不同</h2>
+<p>Claude 3D Builds 本站已经写过两次：一篇是<a href="claude-3d-builds.html">功能介绍与使用方法</a>，一篇是<a href="claude-3d-builds-vs-neural-mesh.html">参数化 CAD 与神经网格的路线之争</a>。AM易道这篇的角度不一样，它盯的是流程前端——从在聊天框里说一句话，到手里拿到能进切片软件的 3MF、能进 CAD 继续改的 STEP，中间这段路是不是第一次被一个对话界面走通了；以及走通之后，真机实测的边界落在哪里。</p>
+<p>背景先对齐：Anthropic 于 2026-12-21 发布 Opus 5.6 与 Sonnet 5.6，3D Builds 作为 beta 功能同日上线，面向 Pro、Max、Ultra 付费套餐（美国定价分别为 20、100、200 美元/月，无国内价，不换算）。官方口径是对话设计、物理与应力仿真、导出 STL/3MF/STEP 一体，其中应力分析只算单个零件、不算整个装配体。模型名与发布时间已核 Anthropic 官方发布页，无误。</p>
+
+<h2 class="sec">闭环长什么样：设计、试跑、制作三页</h2>
+<p>原文把整个流程拆成三步，值得借这个框架理解它和以往 AI 3D 工具的差别：</p>
+<ul>
+<li><b>设计页</b>：输入不止打字，文字描述、参考图、已有图纸都可以作为起点，模型在对话里生成参数化结构，尺寸用毫米说话，改一处参数相关结构跟着联动。</li>
+<li><b>试用页</b>：生成之后先在虚拟环境里跑一遍物理——机构能不能动、零件会不会干涉、受力大致落在哪，先在屏幕里暴露问题，而不是等打印完才发现装不上。</li>
+<li><b>制作页</b>：多零件项目会自动摆盘排版，并生成组装说明，最后导出 3MF、STL 或 STEP。3MF 面向切片打印，STEP 保留解析曲面、能回 CAD 继续编辑，这一步是它和「生成一个网格文件」类工具最实质的区别。</li>
+</ul>
+<figure><img src="../assets/img/blog/claude-3d-builds-frontend/02-led-shell.jpg" alt="LED 外壳爆炸图与应力估算界面" loading="lazy"><figcaption>原文引用的实测案例：LED 外壳的爆炸视图与单零件应力估算（原文配图）。</figcaption></figure>
+<p>原文引用的实测案例里，LED 外壳展示了多零件拆分加应力估算，机械飞马独角兽则展示了带活动机构的复杂装配体最终真机打出来的样子；还有一个 38 个零件自动摆盘、附组装说明的案例，说明它的野心不止单个零件，而是整套可装配的项目。原文同时点出导出环节仍有缺憾；结合本站已核口径，最明确的一条是应力只算单零件——装配体整体受力、卡扣长期蠕变这类问题，仍然得靠人自己判断。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds-frontend/03-plate-assembly.jpg" alt="38 个零件自动摆盘与组装说明" loading="lazy"><figcaption>原文引用的实测案例：38 零件自动摆盘与组装说明（原文配图）。</figcaption></figure>
+<figure><img src="../assets/img/blog/claude-3d-builds-frontend/04-pegasus.jpg" alt="机械飞马独角兽实物照片" loading="lazy"><figcaption>原文引用的实测案例：机械飞马独角兽真机成品（原文配图）。</figcaption></figure>
+
+<h2 class="sec">91.4% 这个分数，怎么读才不被带偏</h2>
+<p>原文用 BenchCAD 2.1 的成绩解释这代模型为什么突然能做这件事：Opus 5.6 在该基准上拿到 91.4%。这个数字我们核过，属实，但读法有讲究：</p>
+<ul>
+<li><b>是 Anthropic 自跑的成绩</b>：91.4% 为带工具（Claude Code）配置、标准配置为 89.5%，Sonnet 5.6 带工具 82.0%，均出自 Anthropic 系统卡，BenchCAD 官网 12 月 21 日已收录并注明提交方。</li>
+<li><b>独立榜单尚无此成绩</b>：Kaggle 独立运行的 BenchCAD 2.1 Core 榜单上目前还没有 Opus 5.6 的条目，榜首是 GPT-6.2 Astra 的 86.2%。91.4% 也不是「100 个零件对 91 个」，而是逐题部分得分的平均。</li>
+<li><b>考的是代码化 CAD</b>：BenchCAD 测的是看图写 CadQuery 程序重建零件、装配体与电路板，考空间推理与几何表达，不考 SolidWorks 特征树，也不考二维图纸公差。它能证明模型「想得清三维结构」，不能直接证明「打出来一定装得上」。</li>
+</ul>
+<p>原文还提到 RoboDojo Sim 机器人仿真基准与 PCB 定子电机图纸任务（图中可见 70 项检查）、操控 Blender 等案例。RoboDojo 本身真实存在，是 2026 年 7 月发表的机器人操作 sim-and-real 基准；但 Anthropic 表格中 82.2% 一类数字来自厂商自报，且 Epoch AI 曾审计其 LLM 榜单口径并给出负面评价，这类分数当趋势参考即可，别当定论。PCB 电机与 Blender 案例标为原文引用的实测案例，本站未独立复现。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds-frontend/05-pcb-motor.jpg" alt="PCB 定子电机板图纸任务与 70 项检查" loading="lazy"><figcaption>原文引用的实测案例：PCB 定子电机板图纸任务，界面显示 70 项检查（原文配图）。</figcaption></figure>
+<p>抛开分数，原文的底层判断是成立的：这代模型补上的是空间推理——把「一个带孔位的支架」这类描述稳定地翻译成带尺寸的代码几何，再交给确定性的 CAD 内核与物理仿真执行。代码化三维加仿真试跑，是它和神经网格生成最根本的分野，这一点与本站上一篇路线对比的结论一致。</p>
+
+<h2 class="sec">真机实测的边界：能打出来，不等于随便打</h2>
+<p>原文第三部分汇总了真机案例：珍珠奶茶抓珠机、糖果老虎机这类带机构的小机器，TPU 手机壳这类柔性件，摇柄驱动的开花机构。它们共同说明两件事：一是活动机构与多零件装配已经能从对话走到实物；二是成功案例背后都有人的迭代——改间隙、换朝向、调材料，模型给的是起点，不是免检成品。</p>
+<p>成本与权限的边界同样实在：</p>
+<ul>
+<li><b>订阅门槛</b>：3D Builds 只对 Pro、Max、Ultra 开放，免费版没有；国内用户还要面对账号与地区可用性问题，本站尚未实测开通。</li>
+<li><b>用量消耗</b>：复杂项目多轮迭代吃额度很快，原文实测了 API 路径的成本；API 定价 Opus 5.6 为输入 4 美元、输出 20 美元/百万 token，Sonnet 5.6 为 2 与 10 美元（官方定价，无国内价）。拿它当日常建模工具之前，先算一笔迭代次数的账。</li>
+<li><b>能力边界</b>：有机造型、雕塑感、贴图质感仍是神经网格的强项；精确配合、机构、参数联动才是 3D Builds 的主场。用错边，两边都难受。</li>
+</ul>
+
+<h2 class="sec">两条物理 AI 路径，和打印玩家的实际关系</h2>
+<p>原文结尾把同一天的发布放进更大的图景：一条是企业级路径，模型进 CAD、进仿真、进制造链，服务工程团队；另一条是消费级路径，聊天框里做东西、导出就打，服务普通玩家。3D Builds 恰好横跨两条——底层是工程级的参数化与仿真，前端却是一个谁都会用的对话窗。</p>
+<p>对 3D 打印玩家，我的判断和原文大体一致，但落点更具体：变化不在打印机，而在「谁能把想法变成可打印文件」。过去这道门槛是建模软件的学习成本，现在被压缩成「能不能把需求说清楚」——尺寸、配合对象、受力、材料，需求单写得越工程化，出来的东西越靠谱；反过来，指望一句话生成免检成品，现阶段仍会失望。切片、材料、公差这些打印侧的基本功，一样都省不掉。</p>
+<p>所以这篇的结论可以收成一句：前端闭环确实被打通了，边界也确实还在。值得盯的是独立基准复现与国内可用性这两件事，有实测条件时本站再做真机验证。</p>
+<p>原文出处：AM易道《Claude 3D Builds让3D打印前端变天：聊天框画完图直接导出3MF和STEP》，原文链接：<a href="https://mp.weixin.qq.com/s/ipwZ78PUnFTWeod2f3MqKg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/ipwZ78PUnFTWeod2f3MqKg</a></p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
