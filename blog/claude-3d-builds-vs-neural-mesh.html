@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 3D Builds 出来后，其他 AI 3D 工具都要凉了吗？ · 造物手记</title>
+<style>
+:root{
+    --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
+    --accent:#ea580c; --accent2:#2563eb; --card:#ffffff;
+    --blue:#2563eb; --blue2:#4f8bfb; --blue-soft:#eaf1fe;
+    --purple:#7c3aed; --purple2:#a78bfa; --purple-soft:#f2ecfd;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --shadow-s:0 1px 2px rgba(15,23,42,.05);
+    --shadow-m:0 12px 32px rgba(15,23,42,.08);
+    --r:16px;
+  }
+  body[data-theme="dark"]{
+    --ink:#e7edf5; --muted:#93a3b8; --line:#26303f; --bg:#0b1220;
+    --accent:#fb923c; --accent2:#4d8dff; --card:#141a2b;
+    --blue:#4d8dff; --blue2:#8ab1ff; --blue-soft:rgba(77,141,255,.14);
+    --purple:#a78bfa; --purple-soft:rgba(167,139,250,.16);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.15);
+    --shadow-s:0 1px 2px rgba(0,0,0,.35);
+    --shadow-m:0 12px 32px rgba(0,0,0,.4);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a{color:inherit;text-decoration:none}
+  .topnav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .topnav .inner{display:flex;align-items:center;gap:20px;height:64px;max-width:1280px;margin:0 auto;padding:0 28px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;white-space:nowrap;color:var(--ink)}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--blue),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+  .navtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navtabs::-webkit-scrollbar{display:none}
+  .navtabs a{font-size:34px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:10px;white-space:nowrap;transition:all .15s}
+  .navtabs a:hover{color:var(--blue);background:var(--blue-soft)}
+  .navtabs a.active{color:var(--blue);font-weight:700;background:var(--blue-soft)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .tbtn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s;background:transparent}
+  .tbtn:hover{transform:scale(1.12)}
+  .tbtn.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .tbtn.t-light{background:linear-gradient(135deg,#fff 50%,var(--blue) 50%)}
+  .tbtn.t-dark{background:linear-gradient(135deg,#10182f 50%,#58a6ff 50%)}
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 18px 60px; }
+  header.hero { background:linear-gradient(135deg,#2563eb 0%,#4f8bfb 52%,#7c3aed 125%); color:#fff; border-radius:16px; padding:26px 30px 20px; margin-bottom:18px; box-shadow:var(--shadow-m); }
+  header.hero .btns{text-align:right;margin-top:10px}
+  .pbtn{font-size:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block;transition:background .15s}
+  .pbtn:hover{background:rgba(255,255,255,.3)}
+  @media (max-width:640px){
+    .topnav .inner{flex-wrap:wrap;row-gap:4px;height:auto;padding:12px 16px 8px}
+    .navtabs{order:3;width:100%;flex:none}
+    .nav-right{gap:8px}
+    .navtabs a{padding:8px 12px}
+  }
+  header.hero h1 { font-size:26px; letter-spacing:.5px; line-height:1.35; }
+  header.hero .sub { opacity:.85; margin-top:6px; font-size:14px; }
+  .statbar { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 4px; }
+  .stat { flex:1 1 180px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:10px 14px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { font-size:12px; opacity:.8; }
+  h2.sec { display:flex; align-items:center; gap:10px; font-size:21px; margin:30px 0 6px; }
+  h2.sec .no { background:var(--accent); color:#fff; border-radius:8px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:none; }
+  .lead { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .article p{font-size:15px;line-height:1.85;margin:10px 0}
+  .article ul{margin:8px 0 12px 20px}
+  .article li{font-size:15px;line-height:1.8;margin:4px 0}
+  .article a{color:var(--accent2)}
+  .article a:hover{text-decoration:underline}
+  h3.platform{font-size:18px;margin:24px 0 4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .chip { font-size:11px; background:var(--blue-soft); color:var(--accent2); border:1px solid var(--line); padding:2px 8px; border-radius:14px; }
+  .notice { background:var(--amber-bg); border:1px solid rgba(200,160,60,.45); border-left:4px solid var(--amber); border-radius:8px; padding:12px 14px; font-size:13px; margin:12px 0; color:var(--amber); line-height:1.8; }
+  .notice a{color:var(--amber);text-decoration:underline}
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; }
+  .tblwrap{overflow-x:auto;margin:12px 0}
+  .article table{width:100%;border-collapse:collapse;font-size:14px}
+  .article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;line-height:1.6;vertical-align:top}
+  .article th{background:var(--blue-soft);font-weight:700}
+  .article figure{margin:14px 0}.article figure img{width:100%;border-radius:12px;display:block}.article figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+  .article pre{background:#141414;color:#f6f6f3;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.8;margin:12px 0;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .article code{background:var(--blue-soft);color:var(--accent2);padding:1px 6px;border-radius:6px;font-size:13.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%23e64b23' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-theme="light">
+<nav class="topnav">
+  <div class="inner">
+    <a class="logo" href="../index.html"><span class="mark">⬡</span>一言智造</a>
+    <div class="navtabs">
+      <a href="../weekly.html">每周热点</a>
+      <a href="../weekly-trends.html">每周趋势</a>
+      <a href="../blog.html" class="active">造物手记</a>
+      <a href="../new3dp.html">新机速测</a>
+    </div>
+    <div class="nav-right">
+      <button class="tbtn t-light on" data-t="light" title="浅色模式" aria-label="浅色模式"></button>
+      <button class="tbtn t-dark" data-t="dark" title="深色模式" aria-label="深色模式"></button>
+    </div>
+  </div>
+</nav>
+<div class="wrap">
+<header class="hero">
+  <h1>Claude 3D Builds 出来后，其他 AI 3D 工具都要凉了吗？</h1>
+  <div class="sub">造物手记 · AI+3DP · Yanhua @yanhua1010 · 2026-12-23</div>
+</header>
+<div class="article">
+<p class="notice">本文为中文编译，整理自 Yanhua @yanhua1010 于 2026-12-22 发表的长文《Claude 3D Builds 出来后，其他 AI 3D 工具都要凉了吗？》。观点与实测数据归原作者，文中标注「作者实测 / 作者观点」；配图为本文自制示意图。原文链接：<a href="https://x.com/yanhua1010/status/2135296038064029858" target="_blank" rel="noopener">https://x.com/yanhua1010/status/2135296038064029858</a></p>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/01-cover.jpg" alt="参数化 CAD 与神经网格两条路线对比示意" loading="lazy"><figcaption>一边是代码驱动的参数化 CAD，一边是端到端神经网格生成——作者认为两者不在同一条路线上。本文自制示意图。</figcaption></figure>
+
+<h2 class="sec">先说结论：不在同一条路线上</h2>
+<p>Anthropic 在 2026-12-21 推出 Claude 3D Builds 测试版，面向 Pro、Max、Ultra 套餐；据作者说法，它依托 Opus 5.6 与 Sonnet 5.6 的视觉能力。宝玉 @dotey 已经写过它的使用方法与底层拆解，本文不再重复功能介绍，而是回答一个更尖锐的问题。</p>
+<p>作者 Yanhua 本人是图生 3D 工具 to3dmodel.com 的开发者。他问的是：3D Builds 会不会取代 Meshy、Tripo、混元 3D、Rodin、Trellis 这些现有的 AI 3D 工具？他的结论先行——不会直接取代，因为底层数据结构根本不同。一边是代码驱动的参数化 CAD，存的是 B-Rep 解析实体，面向精确毫米尺寸、可装配、能进 CNC 的功能零件；另一边是端到端神经网格生成，存的是 Triangle Mesh 三角网格，面向宠物、手办、游戏资产这类视觉造型。问「谁取代谁」，其实问错了问题。</p>
+<p>为什么这个区别对 3D 打印用户尤其重要？因为打印的终点是物理世界。一件摆件尺寸差 5 毫米，无非大一点小一点；但一个要套进现有设备、要和螺丝配合、要卡进桌沿的零件，差 0.5 毫米就是装不上。过去两年 AI 3D 的演示大多停留在屏幕里——转一圈、看贴图、惊叹于造型——真正把文件送进切片软件、打出来、往实物上装的人，很快就会撞上尺寸、厚度和拓扑这三堵墙。作者这篇长文的价值，正在于他不是站在任何一边的营销话术里，而是拿同一批图、同一套脚本检查，把两条路线的边界量了出来。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/02-routes.jpg" alt="路线 A 参数化 CAD 与路线 B 神经网格对比流程" loading="lazy"><figcaption>两条路线的分工：功能零件与视觉造型，底层存的东西就不一样。本文自制示意图。</figcaption></figure>
+
+<h2 class="sec">路线 A：代码驱动的参数化 CAD</h2>
+<p>过去 AI 做 3D，大多是扩散模型生成带贴图的模型，做游戏道具和手办很合适；但要做一个严丝合缝卡在桌沿的耳机挂钩，就力不从心了。3D Builds 换了一种范式：大模型负责写结构化的参数建模脚本，几何、布尔运算和物理计算交给确定性的本地 CAD 内核执行。</p>
+<p>这条路线本身并不新。CadQuery、build123d、OpenSCAD 这些开源生态已经运行多年，真正的门槛是普通人不会写建模代码——大模型把这个门槛降了下来。作者总结了它三个工程特性：</p>
+<ul>
+<li><b>原生毫米尺寸与公式联动</b>：尺寸不是估出来的，而是写进参数的。螺丝从 M4 换成 M5，只改一个变量 bolt_d=5.0，两个安装孔会自动扩到 5.2mm，保留 0.2mm 的装配间隙，不用重新建模。</li>
+<li><b>确定性重算，可验证</b>：改了变量，内核按公式重新计算，结果可复现、可检查。这和生成模型「抽卡」式地碰运气完全不同——同样的输入，永远得到同样的几何。</li>
+<li><b>接入工业制造链</b>：输出的 .step 文件保留解析曲面，可以直接发给 CNC 工厂加工，或者导入 SolidWorks、Fusion 360 继续编辑特征，而不是拿到一个只能看不能改的壳。</li>
+</ul>
+
+<h2 class="sec">分水岭：解析方程实体 vs 离散三角面</h2>
+<p>两条路线真正的分水岭，在于模型在计算机里「存」的是什么。</p>
+<p>在 B-Rep（边界表示）里，一个圆柱孔存的是轴线方向、圆心坐标和直径表达式——它是一个由方程定义的实体。无论放大多少倍，孔壁都是连续光滑的曲面，改直径就是改一个数。</p>
+<p>而路线 B——混元 3D 3.1、Tripo H3.5、Meshy 7.1、Rodin 2.5、Trellis 等——输出的是 Triangle Mesh。GLB、STL 文件里只有顶点坐标和三角形索引：没有圆心和半径，没有「这是个孔、那是一堵墙」的语义，甚至没有毫米单位，坐标大多被归一化到 0–1 之间。想局部改一个特征，比如把孔挪 2 毫米，几乎无从下手，只能重新生成。</p>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/03-brep-mesh.jpg" alt="B-Rep 解析实体与三角网格示意图" loading="lazy"><figcaption>同一个孔：B-Rep 存的是方程，网格存的是一圈三角面。本文自制示意图。</figcaption></figure>
+
+<p>换个角度理解：参数化 CAD 里的模型更像一份「配方」，网格模型更像一张「照片」。配方可以改分量、换食材、按比例放大缩小，每一步都可追溯；照片只能整体缩放或重新拍一张，拍糊了的地方没法靠后期把细节变回来。3D Builds 让大模型来写配方，神经网格则把拍照这件事做到了极致。两者解决的从来不是同一个问题，这也是作者说「不在同一条路线上」的真正含义。</p>
+<h2 class="sec">路线 B 的真实边界：作者实测</h2>
+<p>作者为 to3dmodel.com 做过多模型选型，方法是用同一批测试图——柯基、蜡笔恐龙、陶瓷杯、猫头鹰——经 fal 接口跑主流 7 款神经网格模型，加上快速对照共 9 种配置，再把生成的 GLB 逐个做脚本几何检查。以下数字均为作者实测。</p>
+<p>先说路线 B 最强的地方：没有数学公式的有机造型。柯基的毛发、微张的嘴和舌头、孩子画的蜡笔恐龙、风格化的角色与生物雕塑——这些东西用 box()、extrude() 这类参数化原语根本表达不出来，神经网格却能直接从图片里长出来。这是它不可替代的地盘。</p>
+<p>但实测也暴露了三个短板：</p>
+<ul>
+<li><b>面数预算失控</b>：同一张柯基图，Meshy 7.1 生成 30,000 面、5.8MB；混元 3.1 Rapid 是 49,600 面、12.7MB；混元 3.1 Pro 则到了约 186 万面的量级。面数差出几十倍，后续处理、传输和打印切片的成本完全不在一个量级。</li>
+<li><b>缺物理与厚度约束</b>：蜡笔恐龙用 Tripo v2.5 生成 95,166 面，正面贴图几乎一比一还原；但看侧面白模，最薄处与最长边的厚度比极低——平面图很容易被压成一张纸片，正面好看，侧面没法打。</li>
+<li><b>拓扑脆弱</b>：原始 GLB 做水密性检查，连混元 3.1 Pro 都报出 63,418 条开口边。焊接顶点后重扫，混元 3.1 Pro（6/6 全封闭）与 Meshy 7.1 过关；但 Trellis 2 那只 48.8 万面的恐龙，仍有 11 条开口边等拓扑缺陷。</li>
+</ul>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/04-corgi.jpg" alt="同一张柯基图在三个模型下的面数对比" loading="lazy"><figcaption>同一张柯基图，三个模型的面数与文件大小（作者实测数据，本文绘图）。</figcaption></figure>
+<p>这三个短板对实际打印意味着什么，也可以逐条翻译一下。面数失控，意味着切片软件加载慢、文件难分享、细节被浪费在看不见的地方；厚度失控，意味着打出来可能是一片立不住的薄壳，支撑加多少都救不回来；拓扑不水密，意味着切片软件要先猜哪里是内、哪里是外，猜错了就是破面和空腔。作者实测里焊接顶点后能过关的模型说明，问题不是不能修，而是修复本身成了工作流里必须预留的一步——选工具时要把这一步的成本算进去。</p>
+<p>同时也要公平地说，这些短板并不否定神经网格的价值。它的强项恰恰是参数化路线几十年都没解决的：从一张照片、一段涂鸦里，理解「这是一只柯基、这是一只恐龙」，并长出有神态、有风格的形体。让 CAD 工程师用脚本写出一只微张着嘴的柯基，几乎不可能；让神经网格生成一个孔距精确到 0.1 毫米的安装座，同样不现实。认清边界，比站队有用。</p>
+<p>原文还附了一段 14 秒的白模对比视频，直观展示各模型侧面厚度的差异，感兴趣可以去原文看。</p>
+
+<h2 class="sec">一张表看清两条路线怎么选</h2>
+<p>把上面的要点归纳成一张对照表（按原文要点整理，非逐字转录原表）：</p>
+<div class="tblwrap"><table>
+<tr><th>对比维度</th><th>参数化 CAD（路线 A）</th><th>神经网格（路线 B）</th></tr>
+<tr><td><b>核心数据结构</b></td><td>B-Rep 解析实体，存方程与特征</td><td>Triangle Mesh，存顶点与三角形索引</td></tr>
+<tr><td><b>AI 参与方式</b></td><td>大模型写参数建模脚本，内核确定性执行</td><td>端到端神经网络直接生成网格与贴图</td></tr>
+<tr><td><b>尺寸与公差</b></td><td>原生毫米尺寸，公式联动，间隙可控</td><td>坐标多归一化 0–1，无毫米单位概念</td></tr>
+<tr><td><b>局部修改</b></td><td>改变量重算，可复现</td><td>无特征语义，改局部极难，多靠重生成</td></tr>
+<tr><td><b>物理与打印约束</b></td><td>厚度、装配关系可写进参数验证</td><td>缺厚度约束，易压成纸片，拓扑需修复</td></tr>
+<tr><td><b>工业交付格式</b></td><td>.step 保留解析曲面，可进 CNC / SolidWorks</td><td>GLB / STL，面向展示、游戏与打印</td></tr>
+</table></div>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/05-table.jpg" alt="两条路线如何选择示意" loading="lazy"><figcaption>先看你要做的东西，再选路线。本文自制示意图。</figcaption></figure>
+
+<p>对普通用户，选型其实可以简化成两个问题。第一，这个东西要不要和现实世界里的其他东西配合——螺丝、桌沿、现有设备、另一半零件？要配合，优先参数化。第二，它的好看是不是来自有机造型——毛发、表情、雕塑感、风格化？是，优先神经网格。两个问题都答「是」的，比如一个带精确底座的宠物摆件，那就是作者说的串联工作流：主体归网格，接口归 CAD。</p>
+<h2 class="sec">不是替代，而是合流</h2>
+<p>作者的判断是：3D Builds 补上了 AI 3D 一直缺席的那半边——有尺寸、能承重、可装配的功能实体。过去的需求是错位的：人们拿为视觉展示而生的三角网格，硬去打挂钩、外壳、齿轮转接件，结果孔位装不上、尺寸改不动、支撑难拆，还以为是工具不够好。</p>
+<p>反过来，宠物摆件、涂鸦变玩具、游戏批量道具，神经网格依然更直接——这些场景里「像不像」比「准不准」重要得多。</p>
+<p>作者展望的未来工作流是串联而非二选一：先用神经网格从照片或草图生成有机主体，导出水密 STL；再进参数化 CAD，给它加上带精确间隙、M4 沉头孔或卡扣结构的底座。判断一个新工具属于哪边，方法也很简单：看它底层存的是代码公式，还是三角面。</p>
+<p>文末作者推广了自己的工具 <a href="https://to3dmodel.com" target="_blank" rel="noopener">to3dmodel.com</a>（作者自己的图生 3D 工具），并留了一个互动问题：你用 AI 做 3D 时，卡得最多的是尺寸公差，还是造型不像？</p>
+<p>原文作者：Yanhua @yanhua1010，原文链接：<a href="https://x.com/yanhua1010/status/2135296038064029858" target="_blank" rel="noopener">https://x.com/yanhua1010/status/2135296038064029858</a></p>
+</div>
+</div>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+var THEME_KEY='ONE3DP_theme';
+function applyTheme(t){
+  document.body.dataset.theme=t;
+  document.querySelectorAll('.tbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
+}
+document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.t);});});
+try{var sv=localStorage.getItem(THEME_KEY);if(sv)applyTheme(sv);}catch(e){}
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
