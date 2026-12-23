@@ -107,14 +107,14 @@
   <div class="sub">造物手记 · AI+3DP · Yanhua @yanhua1010 · 2026-12-23</div>
 </header>
 <div class="article">
-<p class="notice">本文为中文编译，整理自 Yanhua @yanhua1010 于 2026-12-22 发表的长文《Claude 3D Builds 出来后，其他 AI 3D 工具都要凉了吗？》。观点与实测数据归原作者，文中标注「作者实测 / 作者观点」；配图为本文自制示意图。原文链接：<a href="https://x.com/yanhua1010/status/2135296038064029858" target="_blank" rel="noopener">https://x.com/yanhua1010/status/2135296038064029858</a></p>
-<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/01-cover.jpg" alt="参数化 CAD 与神经网格两条路线对比示意" loading="lazy"><figcaption>一边是代码驱动的参数化 CAD，一边是端到端神经网格生成——作者认为两者不在同一条路线上。本文自制示意图。</figcaption></figure>
+<p class="notice">本文为中文编译，整理自 Yanhua @yanhua1010 于 2026-12-22 发表的长文《Claude 3D Builds 出来后，其他 AI 3D 工具都要凉了吗？》。观点与实测数据归原作者，文中标注「作者实测 / 作者观点」；配图为原文配图。原文链接：<a href="https://x.com/yanhua1010/status/2135296038064029858" target="_blank" rel="noopener">https://x.com/yanhua1010/status/2135296038064029858</a></p>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/01-cover.jpg" alt="参数化 CAD 与神经网格两条路线对比示意" loading="lazy"><figcaption>原文封面图。</figcaption></figure>
 
 <h2 class="sec">先说结论：不在同一条路线上</h2>
 <p>Anthropic 在 2026-12-21 推出 Claude 3D Builds 测试版，面向 Pro、Max、Ultra 套餐；据作者说法，它依托 Opus 5.6 与 Sonnet 5.6 的视觉能力。宝玉 @dotey 已经写过它的使用方法与底层拆解，本文不再重复功能介绍，而是回答一个更尖锐的问题。</p>
 <p>作者 Yanhua 本人是图生 3D 工具 to3dmodel.com 的开发者。他问的是：3D Builds 会不会取代 Meshy、Tripo、混元 3D、Rodin、Trellis 这些现有的 AI 3D 工具？他的结论先行——不会直接取代，因为底层数据结构根本不同。一边是代码驱动的参数化 CAD，存的是 B-Rep 解析实体，面向精确毫米尺寸、可装配、能进 CNC 的功能零件；另一边是端到端神经网格生成，存的是 Triangle Mesh 三角网格，面向宠物、手办、游戏资产这类视觉造型。问「谁取代谁」，其实问错了问题。</p>
 <p>为什么这个区别对 3D 打印用户尤其重要？因为打印的终点是物理世界。一件摆件尺寸差 5 毫米，无非大一点小一点；但一个要套进现有设备、要和螺丝配合、要卡进桌沿的零件，差 0.5 毫米就是装不上。过去两年 AI 3D 的演示大多停留在屏幕里——转一圈、看贴图、惊叹于造型——真正把文件送进切片软件、打出来、往实物上装的人，很快就会撞上尺寸、厚度和拓扑这三堵墙。作者这篇长文的价值，正在于他不是站在任何一边的营销话术里，而是拿同一批图、同一套脚本检查，把两条路线的边界量了出来。</p>
-<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/02-routes.jpg" alt="路线 A 参数化 CAD 与路线 B 神经网格对比流程" loading="lazy"><figcaption>两条路线的分工：功能零件与视觉造型，底层存的东西就不一样。本文自制示意图。</figcaption></figure>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/02-routes.jpg" alt="路线 A 参数化 CAD 与路线 B 神经网格对比流程" loading="lazy"><figcaption>路线 A 参数化 CAD 与路线 B 神经网格对比（原文配图）。</figcaption></figure>
 
 <h2 class="sec">路线 A：代码驱动的参数化 CAD</h2>
 <p>过去 AI 做 3D，大多是扩散模型生成带贴图的模型，做游戏道具和手办很合适；但要做一个严丝合缝卡在桌沿的耳机挂钩，就力不从心了。3D Builds 换了一种范式：大模型负责写结构化的参数建模脚本，几何、布尔运算和物理计算交给确定性的本地 CAD 内核执行。</p>
@@ -129,7 +129,7 @@
 <p>两条路线真正的分水岭，在于模型在计算机里「存」的是什么。</p>
 <p>在 B-Rep（边界表示）里，一个圆柱孔存的是轴线方向、圆心坐标和直径表达式——它是一个由方程定义的实体。无论放大多少倍，孔壁都是连续光滑的曲面，改直径就是改一个数。</p>
 <p>而路线 B——混元 3D 3.1、Tripo H3.5、Meshy 7.1、Rodin 2.5、Trellis 等——输出的是 Triangle Mesh。GLB、STL 文件里只有顶点坐标和三角形索引：没有圆心和半径，没有「这是个孔、那是一堵墙」的语义，甚至没有毫米单位，坐标大多被归一化到 0–1 之间。想局部改一个特征，比如把孔挪 2 毫米，几乎无从下手，只能重新生成。</p>
-<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/03-brep-mesh.jpg" alt="B-Rep 解析实体与三角网格示意图" loading="lazy"><figcaption>同一个孔：B-Rep 存的是方程，网格存的是一圈三角面。本文自制示意图。</figcaption></figure>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/03-brep-mesh.jpg" alt="B-Rep 解析实体与三角网格示意图" loading="lazy"><figcaption>同样一块带安装孔的支架：左侧记录解析圆柱与特征树，右侧只记录三角面顶点坐标（原文配图）。</figcaption></figure>
 
 <p>换个角度理解：参数化 CAD 里的模型更像一份「配方」，网格模型更像一张「照片」。配方可以改分量、换食材、按比例放大缩小，每一步都可追溯；照片只能整体缩放或重新拍一张，拍糊了的地方没法靠后期把细节变回来。3D Builds 让大模型来写配方，神经网格则把拍照这件事做到了极致。两者解决的从来不是同一个问题，这也是作者说「不在同一条路线上」的真正含义。</p>
 <h2 class="sec">路线 B 的真实边界：作者实测</h2>
@@ -137,11 +137,11 @@
 <p>先说路线 B 最强的地方：没有数学公式的有机造型。柯基的毛发、微张的嘴和舌头、孩子画的蜡笔恐龙、风格化的角色与生物雕塑——这些东西用 box()、extrude() 这类参数化原语根本表达不出来，神经网格却能直接从图片里长出来。这是它不可替代的地盘。</p>
 <p>但实测也暴露了三个短板：</p>
 <ul>
-<li><b>面数预算失控</b>：同一张柯基图，Meshy 7.1 生成 30,000 面、5.8MB；混元 3.1 Rapid 是 49,600 面、12.7MB；混元 3.1 Pro 则到了约 186 万面的量级。面数差出几十倍，后续处理、传输和打印切片的成本完全不在一个量级。</li>
+<li><b>面数预算失控</b>：同一张柯基图，Meshy 7.1 生成 30,000 面、5.8MB；混元 3.1 Rapid 是 49,600 面、12.7MB；Tripo H3.5 则到了 1,867,052 面的量级。面数差出几十倍，后续处理、传输和打印切片的成本完全不在一个量级。</li>
 <li><b>缺物理与厚度约束</b>：蜡笔恐龙用 Tripo v2.5 生成 95,166 面，正面贴图几乎一比一还原；但看侧面白模，最薄处与最长边的厚度比极低——平面图很容易被压成一张纸片，正面好看，侧面没法打。</li>
 <li><b>拓扑脆弱</b>：原始 GLB 做水密性检查，连混元 3.1 Pro 都报出 63,418 条开口边。焊接顶点后重扫，混元 3.1 Pro（6/6 全封闭）与 Meshy 7.1 过关；但 Trellis 2 那只 48.8 万面的恐龙，仍有 11 条开口边等拓扑缺陷。</li>
 </ul>
-<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/04-corgi.jpg" alt="同一张柯基图在三个模型下的面数对比" loading="lazy"><figcaption>同一张柯基图，三个模型的面数与文件大小（作者实测数据，本文绘图）。</figcaption></figure>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/04-corgi.jpg" alt="同一张柯基图在五个模型下的面数对比" loading="lazy"><figcaption>同一张柯基图，五个模型的面数从 3 万到约 187 万（作者实测，原文配图；上排带贴图，下排白模）。</figcaption></figure>
 <p>这三个短板对实际打印意味着什么，也可以逐条翻译一下。面数失控，意味着切片软件加载慢、文件难分享、细节被浪费在看不见的地方；厚度失控，意味着打出来可能是一片立不住的薄壳，支撑加多少都救不回来；拓扑不水密，意味着切片软件要先猜哪里是内、哪里是外，猜错了就是破面和空腔。作者实测里焊接顶点后能过关的模型说明，问题不是不能修，而是修复本身成了工作流里必须预留的一步——选工具时要把这一步的成本算进去。</p>
 <p>同时也要公平地说，这些短板并不否定神经网格的价值。它的强项恰恰是参数化路线几十年都没解决的：从一张照片、一段涂鸦里，理解「这是一只柯基、这是一只恐龙」，并长出有神态、有风格的形体。让 CAD 工程师用脚本写出一只微张着嘴的柯基，几乎不可能；让神经网格生成一个孔距精确到 0.1 毫米的安装座，同样不现实。认清边界，比站队有用。</p>
 <p>原文还附了一段 14 秒的白模对比视频，直观展示各模型侧面厚度的差异，感兴趣可以去原文看。</p>
@@ -157,7 +157,7 @@
 <tr><td><b>物理与打印约束</b></td><td>厚度、装配关系可写进参数验证</td><td>缺厚度约束，易压成纸片，拓扑需修复</td></tr>
 <tr><td><b>工业交付格式</b></td><td>.step 保留解析曲面，可进 CNC / SolidWorks</td><td>GLB / STL，面向展示、游戏与打印</td></tr>
 </table></div>
-<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/05-table.jpg" alt="两条路线如何选择示意" loading="lazy"><figcaption>先看你要做的东西，再选路线。本文自制示意图。</figcaption></figure>
+<figure><img src="../assets/img/blog/claude-3d-builds-vs-mesh/05-table.jpg" alt="两条路线如何选择示意" loading="lazy"><figcaption>两条路线的工程选型对照表（原文配图）。</figcaption></figure>
 
 <p>对普通用户，选型其实可以简化成两个问题。第一，这个东西要不要和现实世界里的其他东西配合——螺丝、桌沿、现有设备、另一半零件？要配合，优先参数化。第二，它的好看是不是来自有机造型——毛发、表情、雕塑感、风格化？是，优先神经网格。两个问题都答「是」的，比如一个带精确底座的宠物摆件，那就是作者说的串联工作流：主体归网格，接口归 CAD。</p>
 <h2 class="sec">不是替代，而是合流</h2>
