@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每周趋势 · 2026-12-12 ~ 2026-12-19 · 3D打印工作台</title>
+<title>每周趋势 · 2026-12-19 ~ 2026-12-26 · 3D打印工作台</title>
 <style>
 :root{
     --ink:#111827; --muted:#64748b; --line:#e4eaf2; --bg:#f3f6fb;
@@ -136,86 +136,85 @@
 <div class="wrap">
 <header class="hero">
   <h1>每周趋势</h1>
-  <div class="sub">覆盖窗口：<b style="color:#141414;font-size:1.15em">2026-12-12 ~ 2026-12-19</b>（近一周）· 每周六更新 · 北京时间 UTC+8</div>
+  <div class="sub">覆盖窗口：<b style="color:#141414;font-size:1.15em">2026-12-19 ~ 2026-12-26</b>（近一周）· 每周六更新 · 北京时间 UTC+8</div>
 </header>
 
 <h2 class="sec">行业趋势</h2>
-<div class="lead">本周只挑三个真正值得说的：AI 进切片软件、社区把换头机扩到 12 头、IP 方主动进社区。</div>
+<div class="lead">本周只挑三个真正值得说的：AI 开始写参数化图纸、众筹的钱往多色多头挤、八工具头把价格打到 1499 美元。</div>
 <div class="grid">
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261219/n01-prusaslicer.jpg" alt="PrusaSlicer 3.0 beta1 内置 MCP：AI 能在本机操控切片" loading="lazy"><span class="tag">切片软件 · AI</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261226/n06-claude-3d-builds.jpg" alt="Claude 3D Builds 公测：聊天设计、仿真并导出 STEP" loading="lazy"><span class="tag">AI建模 · 软件</span></div>
     <div class="body">
-      <div class="date">📅 2026-12-17 · All3DP</div>
-      <h3>PrusaSlicer 3.0 beta1 内置 MCP：AI 能在本机操控切片</h3>
-      <p>PrusaSlicer 3.0 首个 beta 内置本地 MCP，AI 可改参数、涂色、切片并检查 G-code；默认关闭、仅限本机，也不能直接启动打印。</p>
-      <div class="review"><b>一言点评：</b>切片软件第一次把操作台正式开放给 AI。这条的看点不在「能聊」，在边界划得清楚：默认关闭、只连本机、要 API 密钥、不能直接启动打印——参数改错了浪费一盘料，远程误启动是安全问题，厂商显然分得清。对新手，以后调参、涂色可能一句话搞定；对老手，批量改参数、检查 G-code 才是真省时间。但它还是 beta，AI 改了什么、为什么改，必须能回看，别把演示当稳定工作流。</div>
-      <div class="pts"><span class="chip">默认关闭，需手动开启</span><span class="chip">仅 127.0.0.1 本机连接，默认要 API 密钥</span><span class="chip">不能直接启动打印</span></div>
-      <a class="src" href="https://all3dp.com/6/prusaslicer-3-0-beta1-available-now-adds-mcp-server-for-claude-and-chatgpt-to-pilot-the-slicer-for-you/" target="_blank" rel="noopener">来源 ↗</a>
+      <div class="date">📅 2026-12-22 · All3DP</div>
+      <h3>Claude 3D Builds 公测：聊天设计、仿真，直接导出 STEP</h3>
+      <p>Anthropic 的 Claude 3D Builds 进入 beta，可在对话中改尺寸、测机械装配，并为多零件项目准备打印文件，导出 STL、3MF、STEP；需 Pro/Max/Ultra 付费计划，20 美元/月起，未核到国内价。</p>
+      <div class="review"><b>一言点评：</b>这条和图生模型不是一回事：它走的是参数化图纸路线，改的是尺寸和结构，导出的是能继续编辑的 STEP，不是捏个样子就完。对功能件玩家，门槛从学 CAD 降到把需求说清楚；但边界也写明了——应力分析只算单个零件、不算整个装配，beta 阶段仿真结果只能当参考，真要上机承重还得自己验。先看它能不能把公差和配合说准，再谈替代建模软件。</div>
+      <div class="pts"><span class="chip">导出 STL、3MF、STEP</span><span class="chip">应力分析只算单个零件</span><span class="chip">Beta，需付费计划</span></div>
+      <a class="src" href="https://all3dp.com/4/anthropics-new-claude-3d-builds-lets-you-design-simulate-3d-print-via-chat/" target="_blank" rel="noopener">来源 ↗</a>
     </div>
   </div>
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261219/n03-u1x12.jpg" alt="Snapmaker U1 X12：社区魔改把 4 头扩到 12 头" loading="lazy"><span class="tag">社区改装 · 换头机</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261226/news-01.png" alt="2026 海外众筹 3D 打印机回顾：12 款筹得约 5260 万美元" loading="lazy"><span class="tag">行业 · 众筹</span></div>
     <div class="body">
-      <div class="date">📅 2026-12-15 · All3DP</div>
-      <h3>Snapmaker U1 X12：社区魔改把 4 头扩到 12 头</h3>
-      <p>Sidecar MMU 作者 Dcan 给 U1 加了两排共 8 个工具头，600mm 高塔架在机身上方，总头数达 12；独立电源、单根 USB 连接，成型体积不变。视频称换头约 1.5 秒（作者口径），BOM 与文档称将开源，仍在开发中。</p>
-      <div class="review"><b>一言点评：</b>换头机的头数竞赛，厂商还没打完，社区先动手了。U1 原厂 4 头已经够多数多色场景，扩到 12 头解决的是多材料、多喷嘴直径混打的极端需求，代价是机身上面再架一座 600mm 的塔，桌面空间和维护成本都翻倍。真正的信号在生态：开源固件加社区改装，让一台机器的上限不再由厂商定义。想跟改的先等 BOM 和文档落地，开发中项目别拿主力机练手。</div>
-      <div class="pts"><span class="chip">额外 8 头分两排，可独立收起</span><span class="chip">独立电源 + 单根 USB，体积不变</span><span class="chip">BOM 与文档将开源，开发中</span></div>
-      <a class="src" href="https://all3dp.com/6/snapmaker-u1-x12-adds-two-extra-rows-of-toolheads/" target="_blank" rel="noopener">来源 ↗</a>
+      <div class="date">📅 2026-12-25 · 南极熊</div>
+      <h3>2026 海外众筹回顾：12 款打印机筹了约 5260 万美元</h3>
+      <p>南极熊统计，2026 年 Kickstarter 与 Indiegogo 共有 12 款 3D 打印机众筹达标，合计约 5260 万美元，黑格 G1 系列约 1870 万美元居首，SPARKX i8 约 575 万美元排第三（南极熊统计口径）。</p>
+      <div class="review"><b>一言点评：</b>钱往哪走，赛道就往哪挤。12 款里多色多头是最挤的一条，价格 289 美元起——众筹榜基本就是明年新品的价格锚：多色不再是旗舰专属，入门机先拼谁的多色方案便宜又稳。但众筹金额只证明会讲故事，不证明能按时交货、品控过关，10 款已收官、2 款还在进行中，真正见分晓的是发货后的口碑。看热闹可以，真金白银等量产评测。</div>
+      <div class="pts"><span class="chip">黑格 G1 约 1870 万美元居首</span><span class="chip">SPARKX i8 约 575 万美元排第三</span><span class="chip">多色多头最挤，289 美元起</span></div>
+      <a class="src" href="https://www.nanjixiong.com/thread-184271-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
     </div>
   </div>
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261219/news-04.jpg" alt="英雄联盟手游 15 位英雄免费上 MakerWorld：IP 方主动进社区" loading="lazy"><span class="tag">应用 · IP 联动</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261226/n01-axiloop-mc8.jpg" alt="Axiloop MC8 八工具头上手：1499 美元对位拓竹 H3C" loading="lazy"><span class="tag">新品 · 换头机</span></div>
     <div class="body">
-      <div class="date">📅 2026-12-16</div>
-      <h3>英雄联盟手游 15 位英雄免费上 MakerWorld：IP 方主动进社区</h3>
-      <p>《英雄联盟手游》15 位「大头英雄」官方模型 12 月 16 日免费上线 MakerWorld，玩家可下载二创打印，同步开启创意挑战赛，并联动游戏称号语音包与线下门店展示。</p>
-      <div class="review"><b>一言点评：</b>以前 IP 模型多是粉丝二创、擦边球，这次是官方授权、免费下载、还能改表情姿势，性质完全变了：平台拿正版内容引流，IP 方拿打印社区当线下触点。对创作者，官方模型是现成的流量入口，但二创边界以活动规则为准，别默认能商用；对平台，谁先把 IP 库做成常态，谁先锁住游戏和动漫人群。这比再多一台多色机更影响内容生态。</div>
-      <div class="pts"><span class="chip">15 位英雄官方授权免费下载</span><span class="chip">可改表情姿势做摆件、配饰</span><span class="chip">创意挑战赛 + 线下门店展示</span></div>
-      <a class="src" href="https://www.nanjixiong.com/thread-184108-1-1.html" target="_blank" rel="noopener">来源 ↗</a>
+      <div class="date">📅 2026-12-20 · Tom's Hardware</div>
+      <h3>Axiloop MC8 八工具头上手：1499 美元对位拓竹 H3C</h3>
+      <p>Tom's Hardware 上手 Axiloop MC8 早期样机：八工具头、Klipper 加 OrcaSlicer 分支，Pro 版 Kickstarter 价 1499 美元、无外壳版 1099 美元，计划 2027 年 3 月发货，未核到国内价。</p>
+      <div class="review"><b>一言点评：</b>八个工具头卖到 1499 美元，换头机的价格锚又被往下拉了一截，这对想玩多材料、多喷嘴直径的人是好事。但要泼冷水：上手的是 alpha 样机，自动送料等功能还没齐，2027 年 3 月发货也只是计划。换头机拼的不只是头数，换头可靠性、切片适配、售后备件哪样掉链子都白搭。这台先记下名字，等量产机评测出来再判断值不值。</div>
+      <div class="pts"><span class="chip">300×300×300mm，喷嘴最高 350℃</span><span class="chip">无外壳版 1099 美元</span><span class="chip">alpha 样机，功能未齐</span></div>
+      <a class="src" href="https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000" target="_blank" rel="noopener">来源 ↗</a>
     </div>
   </div>
 </div>
 <h2 class="sec">模型趋势</h2>
-<div class="lead">本期把 MakerWorld 国内区 Top 12 与国际榜整合挑三条：国内真打王、国际收纳功能件、国内拼装套卡各一（快照 2026-12-19）。</div>
+<div class="lead">国内榜被 2027 羊年占了大半，国际榜圣诞礼盒与 No AMS 生成器各占一头（快照 2026-12-26）。</div>
 <div class="grid">
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261219/mw03.webp" alt="不倒翁猫猫-2种猫猫姿势" loading="lazy"><span class="tag">模型 · 国内榜</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261226/mw01.webp" alt="祥绵绵 2027年 羊年 春晚 吉祥物 摆件 手办 模型 拆件分色 NO AMS" loading="lazy"><span class="tag">模型 · 国内榜 #1</span></div>
     <div class="body">
-      <div class="date">📅 MakerWorld 国内区热门 · 快照 2026-12-19</div>
-      <h3>不倒翁猫猫下载 4.2k、打印 2.6k：国内榜的真打王是萌宠</h3>
-      <p>菜包包菜的「不倒翁猫猫-2种猫猫姿势」居国内热门前列，下载 4.2k、点赞 751、打印 2.6k，是国内 Top 12 里下载与打印双最高（快照 2026-12-19）。</p>
-      <div class="review"><b>一言点评：</b>国内榜和国际榜口味不同：这边萌宠加小机关最能打。不倒翁不用支撑、不用多色，一盘出货送人自用都行，打印量占下载六成以上，说明下载的人真动手了。做国内选题别只盯复杂结构，能摆、能晃、能拍照的小件，传播和真打率都更高。</div>
-      <div class="pts"><span class="chip">下载 4.2k · 点赞 751 · 打印 2.6k</span><span class="chip">作者：菜包包菜</span><span class="chip">国内 Top 12 下载打印双最高</span></div>
-      <a class="src" href="https://makerworld.com.cn/zh/models/3324021-bu-dao-weng-mao-mao-2chong-mao-mao-zi-shi" target="_blank" rel="noopener">模型页 ↗</a>
+      <div class="date">📅 MakerWorld 国内区热门 · 快照 2026-12-26</div>
+      <h3>祥绵绵下载 6.3k：国内榜先被 2027 羊年占了</h3>
+      <p>😇God😈Devil神魔造物的「祥绵绵 2027年 羊年 春晚 吉祥物」居国内热门第一，拆件分色、NO AMS，下载 6.3k、点赞 1.8k；国内 Top 12 里羊年/新年题材占了 7 席（快照 2026-12-26）。</p>
+      <div class="review"><b>一言点评：</b>离 2027 羊年还有一年多，国内榜已经提前过年了。榜首打法很清楚：拆件分色加 NO AMS，单色机也能打出彩色成品，把多色门槛直接拆掉；下载 6.3k 明显高于其他上榜模型，说明节日题材加低门槛就是国内流量密码。想蹭这波的别等年底，生肖、窗花、冰箱贴这类小件现在上架，正好赶上大家提前备货和练手。</div>
+      <div class="pts"><span class="chip">下载 6.3k · 点赞 1.8k</span><span class="chip">作者：😇God😈Devil神魔造物</span><span class="chip">拆件分色 · NO AMS</span></div>
+      <a class="src" href="https://makerworld.com.cn/zh/models/3487632-xiang-mian-mian-2027nian-yang-nian-chun-wan-ji-xia" target="_blank" rel="noopener">模型页 ↗</a>
     </div>
   </div>
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261219/mw02.jpg" alt="Customizable PIP Storage Box" loading="lazy"><span class="tag">模型 · 国际榜 #2</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261226/mw01.jpg" alt="Snowman Maze Box – a gift box with a secret" loading="lazy"><span class="tag">模型 · 国际榜 #1</span></div>
     <div class="body">
-      <div class="date">📅 2026-12-10 发布 · MakerWorld 国际区 Trending #2</div>
-      <h3>可定制 PIP 收纳盒下载 3,183：国际榜爱的是能改尺寸的工具件</h3>
-      <p>BLACK PUNK 的 Customizable PIP Storage Box 居国际区 Trending 第二，下载 3,183、点赞 2,152、打印 734，尺寸和隔板可定制（快照 2026-12-19）。</p>
-      <div class="review"><b>一言点评：</b>国际榜的收纳件打法很清楚：不卖造型，卖「正好卡进我抽屉」。可定制尺寸加隔板，下载的人各取所需，点赞占下载近七成，认可度极高；打印量相对低，是因为定制件要先量尺寸、调参数。做功能件选题记住：参数化入口比固定尺寸更能吃长尾，但要在页面把调参步骤写到小白能跟。</div>
-      <div class="pts"><span class="chip">下载 3,183 · 点赞 2,152 · 打印 734</span><span class="chip">作者：BLACK PUNK</span><span class="chip">尺寸/隔板可定制</span></div>
-      <a class="src" href="https://makerworld.com/en/models/3785872-customizable-pip-storage-box-size-dividers" target="_blank" rel="noopener">模型页 ↗</a>
+      <div class="date">📅 2026-12-18 发布 · MakerWorld 国际区 Trending #1</div>
+      <h3>Snowman Maze Box 下载 5,537、打印 3,377：圣诞礼盒真打率过六成</h3>
+      <p>KL Worx 的 Snowman Maze Box 是带机关的雪人礼盒，居国际区 Trending 第一，下载 5,537、点赞 1,834、打印 3,377（快照 2026-12-26）。</p>
+      <div class="review"><b>一言点评：</b>国际榜这周是圣诞主场，榜首赢在「能装东西的机关盒」：送礼有面子，打印量占下载约六成，说明下载的人真打了、还多半赶在节前。节日模型拼的不是造型多复杂，是能不能装、能不能藏、送出去有没有惊喜。做同类选题记住提前量：节日件要提前三四周上架，等节日到了再发，流量窗口已经关了。</div>
+      <div class="pts"><span class="chip">下载 5,537 · 点赞 1,834 · 打印 3,377</span><span class="chip">作者：KL Worx</span><span class="chip">带机关的礼盒</span></div>
+      <a class="src" href="https://makerworld.com/en/models/3848840-snowman-maze-box-a-gift-box-with-a-secret" target="_blank" rel="noopener">模型页 ↗</a>
     </div>
   </div>
   <div class="card">
-    <div class="imgbox"><img class="card-img" src="assets/img/domestic-20261219/mw12.webp" alt="99A主战坦克拼装套卡" loading="lazy"><span class="tag">模型 · 国内榜</span></div>
+    <div class="imgbox"><img class="card-img" src="assets/img/intl-20261226/mw02.jpg" alt="ROOK | Utility Case Generator – No AMS" loading="lazy"><span class="tag">模型 · 国际榜 #2</span></div>
     <div class="body">
-      <div class="date">📅 MakerWorld 国内区热门 · 快照 2026-12-19</div>
-      <h3>99A 坦克拼装套卡进国内热门：一盘直出、免胶快拼的套卡打法</h3>
-      <p>梦创DreamCraft 的「99A主战坦克拼装套卡 免胶快拼 一盘直出 1/72」下载 723、点赞 351、打印 428，打印占下载近六成（快照 2026-12-19）。</p>
-      <div class="review"><b>一言点评：</b>套卡是国内榜里很稳的打法：一盘打印、掰下来拼、不用胶，成品感和参与感都有，送人也拿得出手。打印率近六成说明下载即真打，不是收藏。军事题材自带人群，但要注意题材尺度别踩线；把比例、零件数、拼装难度写清楚，转化会更好。</div>
-      <div class="pts"><span class="chip">下载 723 · 点赞 351 · 打印 428</span><span class="chip">作者：梦创DreamCraft</span><span class="chip">免胶快拼 · 一盘直出</span></div>
-      <a class="src" href="https://makerworld.com.cn/zh/models/3353061-99azhu-zhan-tan-ke-pin-zhuang-tao-qia-mian-xiao-ku" target="_blank" rel="noopener">模型页 ↗</a>
+      <div class="date">📅 2026-12-20 发布 · MakerWorld 国际区 Trending #2</div>
+      <h3>ROOK 收纳盒生成器下载 3,379：No AMS 加参数化，点赞占下载六成半</h3>
+      <p>3D Mieks 的 ROOK | Utility Case Generator 居国际区第二，No AMS 的收纳盒生成器，下载 3,379、点赞 2,213、打印 622（快照 2026-12-26）。</p>
+      <div class="review"><b>一言点评：</b>这条把两个打法叠在一起了：No AMS 降低设备门槛，生成器让每个人按自己的尺寸出盒子。点赞占下载约六成半，认可度很高；打印量相对低，是因为定制件要先量尺寸、调参数，不像礼盒下载就能打。做功能件选题，这就是模板：一个参数化入口吃长尾，但页面上必须把调参步骤写到小白能跟，不然下载再多也转化不成打印。</div>
+      <div class="pts"><span class="chip">下载 3,379 · 点赞 2,213 · 打印 622</span><span class="chip">作者：3D Mieks</span><span class="chip">No AMS · 尺寸可生成</span></div>
+      <a class="src" href="https://makerworld.com/en/models/3862231-rook-utility-case-generator-no-ams" target="_blank" rel="noopener">模型页 ↗</a>
     </div>
   </div>
 </div>
-
 <footer>
-每周趋势 · 覆盖窗口 <b style="color:#141414;font-size:1.15em">2026-12-12 ~ 2026-12-19</b> · 只挑重要的点评，行业趋势 3 条 + 模型趋势 3 条<br>由 一言智造 ONE3DP 每周六生成</footer>
+每周趋势 · 覆盖窗口 <b style="color:#141414;font-size:1.15em">2026-12-19 ~ 2026-12-26</b> · 只挑重要的点评，行业趋势 3 条 + 模型趋势 3 条<br>由 一言智造 ONE3DP 每周六生成</footer>
 </div>
 <div class="pv-bar" style="text-align:center;color:#8a919c;font-size:12px;margin:16px auto 8px;line-height:1.8;">
   <span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv">-</span> 次 · 今日访客 <span id="busuanzi_value_site_uv">-</span> 人</span>
