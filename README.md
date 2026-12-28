@@ -15,6 +15,7 @@
 | 每周趋势 | `weekly-trends.html` | 每周六 11:00 更新；硬件/软件 3 条 + 模型 3 条卡片点评，每条带「一言点评」与覆盖窗口 |
 | 造物手记 | `blog.html` | 中文长文博客，分类 review / tutorial / model / notes，单篇在 `blog/` 下，转载编译注明原作者与出处 |
 | 新机速测 | `new3dp.html` | 新机介绍与评测卡片入口，机器子页面如 `new3dp-h3c.html`、`new3dp-p3c.html` |
+| 模型比赛 | `contests.html` | 跨平台模型比赛汇总（进行中/评审中、截止时间、每奖竞争），数据来自 MakerStats，`tools/contests-data.json` + `tools/build_contests.py` 生成 |
 | 打印工具 | `index.html#tools` | 报价计算器、耗材管理等创作者小工具 |
 | 资源中心 | `index.html#resources` | 耗材资料、模型比赛汇总等 |
 | 社区交流 | `index.html#community` | 社区入口 |
